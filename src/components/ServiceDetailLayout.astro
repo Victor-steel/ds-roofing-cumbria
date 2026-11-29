@@ -450,46 +450,10 @@ const relatedServices = services.filter((s) => s.slug !== currentSlug);
       });
     }
 
-    // Exclusive hover-to-open FAQ accordion (guards against layout-shift cascade under stationary cursor)
+    // Native click/tap/keyboard FAQ accordion (no hover-to-open)
     document.querySelectorAll<HTMLElement>('[data-faq-list]').forEach((faqList) => {
       const faqItems = Array.from(faqList.querySelectorAll<HTMLDetailsElement>('details.faq'));
-      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      let hoverLockUntil = 0;
-      let lastX = -1;
-      let lastY = -1;
-
-      if (canHover) {
-        faqList.addEventListener(
-          'pointermove',
-          (e) => {
-            lastX = e.clientX;
-            lastY = e.clientY;
-          },
-          { passive: true }
-        );
-      }
-
-      function openOnly(target: HTMLDetailsElement, fromHover = false) {
-        if (target.open) return;
-        if (fromHover) {
-          if (performance.now() < hoverLockUntil) return;
-          hoverLockUntil = performance.now() + 200;
-        }
-        faqItems.forEach((item) => {
-          if (item !== target && item.open) item.open = false;
-        });
-        target.open = true;
-      }
-
       faqItems.forEach((item) => {
-        if (canHover) {
-          item.addEventListener('pointerenter', (e) => {
-            if (performance.now() < hoverLockUntil && Math.hypot(e.clientX - lastX, e.clientY - lastY) < 2) {
-              return;
-            }
-            openOnly(item, true);
-          });
-        }
         item.addEventListener('toggle', () => {
           if (item.open) {
             faqItems.forEach((other) => {

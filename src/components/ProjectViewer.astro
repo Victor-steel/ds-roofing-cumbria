@@ -151,7 +151,9 @@ const serializedProjects = await Promise.all(
 
       <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
         <div class="max-w-3xl space-y-1.5">
-          <h3 id={`${viewerId}-title`} data-pv-title class="text-lg font-extrabold text-white sm:text-xl"></h3>
+          <h3 id={`${viewerId}-title`} data-pv-title class="text-lg font-extrabold text-white sm:text-xl">
+            {projects[0]?.title ?? ''}
+          </h3>
           <p data-pv-caption class="text-sm font-semibold text-white/95"></p>
           <p data-pv-summary class="text-sm leading-relaxed text-navy-100"></p>
         </div>

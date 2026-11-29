@@ -6,7 +6,7 @@
  * Stage 3: Contact details + optional photo upload + consent.
  * Preserves answers across Back/Forward navigation and displays only the active stage.
  */
-import { business } from '../data/site';
+import { business, quoteServices } from '../data/site';
 import Icon from './Icon.astro';
 
 interface Props {
@@ -19,6 +19,8 @@ interface Props {
 const { idPrefix = 'quote', preselect = '' } = Astro.props;
 const id = (field: string) => `${idPrefix}-${field}`;
 const page = Astro.url.pathname;
+const basePrefix = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+const formAction = `${basePrefix}/thank-you/`;
 const { mobile } = business.phones;
 
 const wrongOptions = [
@@ -72,7 +74,7 @@ const initialHintKey = preselectedKeyMap[preselect] ?? '';
 <form
   name="quote"
   method="POST"
-  action="/thank-you/"
+  action={formAction}
   data-netlify="true"
   netlify-honeypot="website"
   enctype="multipart/form-data"
@@ -258,8 +260,8 @@ const initialHintKey = preselectedKeyMap[preselect] ?? '';
   </div>
 
   {/* ==================== STAGE 3: COMPACT CONTACT DETAILS + OPTIONAL PHOTO ==================== */}
-  <div class="quote-stage quote-step3 space-y-3.5" data-q-stage="3" data-q-active="false" inert aria-hidden="true">
-    <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+  <div class="quote-stage quote-step3 space-y-3.5" data-q-stage="3" data-q-active="true">
+    <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5" data-q-step3-header>
       <button
         type="button"
         class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-mist px-2.5 py-1 text-xs font-extrabold text-navy-900 transition hover:border-navy-900 hover:bg-white sm:text-sm"
@@ -268,6 +270,19 @@ const initialHintKey = preselectedKeyMap[preselect] ?? '';
         <span aria-hidden="true">&larr;</span> Back
       </button>
       <p class="min-w-0 truncate text-right text-xs font-bold text-ink-muted" data-q-summary-bar></p>
+    </div>
+
+    <div class="field" data-q-nojs-service>
+      <label for={id('nojs-service')}>What do you need?</label>
+      <select id={id('nojs-service')} name="service" data-q-nojs-select>
+        {
+          quoteServices.map((item) => (
+            <option value={item} selected={preselect === item}>
+              {item}
+            </option>
+          ))
+        }
+      </select>
     </div>
 
     <div class="grid grid-cols-2 gap-3">
@@ -356,17 +371,18 @@ const initialHintKey = preselectedKeyMap[preselect] ?? '';
     </div>
 
     <div class="consent !text-sm">
-      <input
-        id={id('consent')}
-        name="consent"
-        type="checkbox"
-        value="yes"
-        class="!size-5"
-        required
-      />
+      <label for={id('consent')} class="consent-check-wrap">
+        <input
+          id={id('consent')}
+          name="consent"
+          type="checkbox"
+          value="yes"
+          required
+        />
+      </label>
       <label for={id('consent')}>
         I agree to DS Roofing Cumbria Ltd using these details to reply to my enquiry, as explained
-        in the <a href="/privacy/">privacy policy</a>.
+        in the <a href={`${basePrefix}/privacy/`}>privacy policy</a>.
       </label>
     </div>
 
@@ -563,6 +579,14 @@ const initialHintKey = preselectedKeyMap[preselect] ?? '';
     const photoClear = form.querySelector<HTMLButtonElement>('[data-q-photo-clear]');
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const noJsSelect = form.querySelector<HTMLSelectElement>('[data-q-nojs-select]');
+    const stage3RequiredFields = Array.from(
+      stageEls['3']?.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('[required]') ?? []
+    );
+
+    // Enable 3-stage interactive experience only after JS initialises cleanly
+    form.dataset.qEnhanced = 'true';
+    if (noJsSelect) noJsSelect.disabled = true;
 
     let currentStage: '1' | '2' | '3' = '1';
     let selectedChoiceKey = '';
@@ -582,7 +606,17 @@ const initialHintKey = preselectedKeyMap[preselect] ?? '';
         el.setAttribute('inert', '');
         el.setAttribute('aria-hidden', 'true');
       }
+      if (key === '3') {
+        stage3RequiredFields.forEach((field) => {
+          field.required = active;
+        });
+      }
     }
+
+    // Initialise to Stage 1 active, Stages 2 & 3 inactive
+    setStageActive('1', true);
+    setStageActive('2', false);
+    setStageActive('3', false);
 
     function keepCardInViewIfScrolledAbove() {
       const card = form.closest('#quote-form') as HTMLElement | null;

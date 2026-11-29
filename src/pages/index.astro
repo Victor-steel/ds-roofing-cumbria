@@ -171,6 +171,9 @@ const heroPreloadImg = await getImage({
       <div
         class="photo-frame-hero relative aspect-[16/10] overflow-hidden rounded-md bg-navy-950 lg:aspect-[16/11]"
         data-hero-slideshow
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Completed roofing projects slideshow"
       >
         {
           heroSlides.map((slide, idx) => (
@@ -191,6 +194,16 @@ const heroPreloadImg = await getImage({
             </div>
           ))
         }
+        <button
+          type="button"
+          data-hero-toggle
+          aria-pressed="false"
+          aria-label="Pause slideshow"
+          class="absolute right-3 bottom-3 z-10 inline-flex min-h-11 min-w-11 cursor-pointer items-center gap-1.5 rounded-md border border-white/30 bg-navy-950/85 px-3 py-2 text-xs font-bold text-white backdrop-blur-xs transition-colors hover:border-white hover:bg-navy-900"
+        >
+          <span data-hero-toggle-icon aria-hidden="true">&#10074;&#10074;</span>
+          <span data-hero-toggle-label>Pause</span>
+        </button>
       </div>
     </div>
   </section>
@@ -1042,51 +1055,11 @@ const heroPreloadImg = await getImage({
   <ProjectViewer projects={homepageProjects} viewerId="home-project-viewer" />
 
   <script>
-    // Exclusive hover-to-open FAQ accordion (guards against layout-shift cascade under stationary cursor)
+    // Native click/tap/keyboard FAQ accordion (no hover-to-open)
     const faqList = document.querySelector('[data-faq-list]');
     if (faqList) {
       const faqItems = Array.from(faqList.querySelectorAll<HTMLDetailsElement>('details.faq'));
-      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-      let hoverLockUntil = 0;
-      let lastX = -1;
-      let lastY = -1;
-
-      if (canHover) {
-        faqList.addEventListener(
-          'pointermove',
-          (e) => {
-            lastX = e.clientX;
-            lastY = e.clientY;
-          },
-          { passive: true }
-        );
-      }
-
-      function openOnly(target: HTMLDetailsElement, fromHover = false) {
-        if (target.open) return;
-        if (fromHover) {
-          if (performance.now() < hoverLockUntil) return;
-          hoverLockUntil = performance.now() + 200;
-        }
-        faqItems.forEach((item) => {
-          if (item !== target && item.open) item.open = false;
-        });
-        target.open = true;
-      }
-
       faqItems.forEach((item) => {
-        if (canHover) {
-          let enterX = -1;
-          let enterY = -1;
-          item.addEventListener('pointerenter', (e) => {
-            enterX = e.clientX;
-            enterY = e.clientY;
-            if (performance.now() < hoverLockUntil && Math.hypot(enterX - lastX, enterY - lastY) < 2) {
-              return;
-            }
-            openOnly(item, true);
-          });
-        }
         item.addEventListener('toggle', () => {
           if (item.open) {
             faqItems.forEach((other) => {
@@ -1168,15 +1141,29 @@ const heroPreloadImg = await getImage({
       window.addEventListener('resize', syncStickyHeight, { passive: true });
     }
 
-    // 0c. Hero Completed Work Slideshow (5s hold, 800ms crossfade, reduced-motion aware)
+    // 0c. Hero Completed Work Slideshow (5s hold, 800ms crossfade, reduced-motion & pause-button aware)
     const heroSlideshow = document.querySelector<HTMLElement>('[data-hero-slideshow]');
-    if (heroSlideshow) {
+    if (heroSlideshow && !heroSlideshow.dataset.slideshowInit) {
+      heroSlideshow.dataset.slideshowInit = 'true';
       const slides = Array.from(heroSlideshow.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+      const toggleBtn = heroSlideshow.querySelector<HTMLButtonElement>('[data-hero-toggle]');
+      const toggleIcon = heroSlideshow.querySelector<HTMLElement>('[data-hero-toggle-icon]');
+      const toggleLabel = heroSlideshow.querySelector<HTMLElement>('[data-hero-toggle-label]');
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 
       let activeIdx = 0;
       let timerId: number | null = null;
+      let userPaused = reducedMotionQuery.matches;
       const HOLD_MS = 5000;
+
+      const updateToggleUI = () => {
+        if (!toggleBtn) return;
+        const paused = userPaused || timerId === null;
+        toggleBtn.setAttribute('aria-pressed', String(userPaused));
+        toggleBtn.setAttribute('aria-label', userPaused ? 'Play slideshow' : 'Pause slideshow');
+        if (toggleIcon) toggleIcon.innerHTML = userPaused ? '&#9654;' : '&#10074;&#10074;';
+        if (toggleLabel) toggleLabel.textContent = paused && userPaused ? 'Play' : 'Pause';
+      };
 
       const preloadSlide = (idx: number) => {
         const img = slides[idx]?.querySelector<HTMLImageElement>('img');
@@ -1206,21 +1193,39 @@ const heroPreloadImg = await getImage({
 
       const startTimer = () => {
         stopTimer();
-        if (reducedMotionQuery.matches || slides.length < 2) return;
+        if (userPaused || reducedMotionQuery.matches || slides.length < 2) {
+          updateToggleUI();
+          return;
+        }
         preloadSlide((activeIdx + 1) % slides.length);
         timerId = window.setInterval(() => {
           goToSlide(activeIdx + 1);
         }, HOLD_MS);
+        updateToggleUI();
       };
+
+      toggleBtn?.addEventListener('click', () => {
+        userPaused = !userPaused;
+        if (userPaused) {
+          stopTimer();
+          updateToggleUI();
+        } else {
+          startTimer();
+        }
+      });
 
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) stopTimer();
-        else startTimer();
+        else if (!userPaused) startTimer();
       });
 
       reducedMotionQuery.addEventListener('change', (e) => {
-        if (e.matches) stopTimer();
-        else startTimer();
+        if (e.matches) {
+          stopTimer();
+          updateToggleUI();
+        } else if (!userPaused) {
+          startTimer();
+        }
       });
 
       startTimer();

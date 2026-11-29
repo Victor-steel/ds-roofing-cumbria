@@ -215,9 +215,9 @@
     display: inline-flex;
     align-items: center;
     gap: 0.25rem;
-    padding: 0.5rem 0.7rem;
+    padding: 0.5rem 0.45rem;
     border-radius: 0.25rem;
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     font-weight: 500;
     line-height: 1.25;
     color: var(--color-ink);
@@ -231,8 +231,8 @@
   .nav-link::after {
     content: "";
     position: absolute;
-    left: 0.7rem;
-    right: 0.7rem;
+    left: 0.45rem;
+    right: 0.45rem;
     bottom: 0.2rem;
     height: 2px;
     border-radius: 1px;
@@ -241,6 +241,18 @@
     transform-origin: center;
     transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
+  }
+
+  @media (min-width: 1280px) {
+    .nav-link {
+      padding: 0.5rem 0.7rem;
+      font-size: 0.9375rem;
+    }
+
+    .nav-link::after {
+      left: 0.7rem;
+      right: 0.7rem;
+    }
   }
 
   .nav-link:hover,
@@ -666,17 +678,35 @@
   .consent {
     display: flex;
     align-items: flex-start;
-    gap: 0.75rem;
+    gap: 0.35rem;
+    min-height: 2.75rem;
     font-size: 1rem;
     line-height: 1.45;
   }
 
+  .consent-check-wrap {
+    display: inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin: -0.35rem 0 0 -0.55rem;
+    cursor: pointer;
+  }
+
   .consent input {
     flex-shrink: 0;
-    width: 1.5rem;
-    height: 1.5rem;
-    margin-top: 0.1rem;
+    width: 1.35rem;
+    height: 1.35rem;
     accent-color: var(--color-navy-900);
+    cursor: pointer;
+  }
+
+  .consent label {
+    display: inline-block;
+    min-height: 2.75rem;
+    padding-top: 0.35rem;
+    cursor: pointer;
   }
 
   .consent a {
@@ -1289,12 +1319,23 @@
   /* ----------------------------------------------------------------
      Guided Multi-Stage Quote Form (Fixed Size + Clean Stage Transitions)
      ---------------------------------------------------------------- */
-  .quote-stages-grid {
+  /* Progressive enhancement: without JS, show Stage 3 directly and hide JS-only stages */
+  .quote-guided-form:not([data-q-enhanced="true"]) [data-q-stage="1"],
+  .quote-guided-form:not([data-q-enhanced="true"]) [data-q-stage="2"],
+  .quote-guided-form:not([data-q-enhanced="true"]) [data-q-stage="3"] [data-q-step3-header] {
+    display: none;
+  }
+
+  .quote-guided-form[data-q-enhanced="true"] [data-q-nojs-service] {
+    display: none;
+  }
+
+  .quote-guided-form[data-q-enhanced="true"] .quote-stages-grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .quote-stages-grid > .quote-stage {
+  .quote-guided-form[data-q-enhanced="true"] .quote-stages-grid > .quote-stage {
     grid-area: 1 / 1;
     min-width: 0;
     transition:
@@ -1303,14 +1344,14 @@
       visibility 170ms step-end;
   }
 
-  .quote-stages-grid > .quote-stage[data-q-active="false"] {
+  .quote-guided-form[data-q-enhanced="true"] .quote-stages-grid > .quote-stage[data-q-active="false"] {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
     transform: translateY(6px);
   }
 
-  .quote-stages-grid > .quote-stage[data-q-active="true"] {
+  .quote-guided-form[data-q-enhanced="true"] .quote-stages-grid > .quote-stage[data-q-active="true"] {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
