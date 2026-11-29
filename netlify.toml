@@ -6,6 +6,21 @@
   NODE_VERSION = "22"
 
 # ---------------------------------------------------------------
+# Canonical host redirect (www -> apex)
+# ---------------------------------------------------------------
+[[redirects]]
+  from = "https://www.dsroofingcumbria.co.uk/*"
+  to = "https://dsroofingcumbria.co.uk/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "http://www.dsroofingcumbria.co.uk/*"
+  to = "https://dsroofingcumbria.co.uk/:splat"
+  status = 301
+  force = true
+
+# ---------------------------------------------------------------
 # 301 redirects from the old site's .html pages to the new URLs
 # (old URLs taken from the live dsroofingcumbria.co.uk navigation)
 # ---------------------------------------------------------------

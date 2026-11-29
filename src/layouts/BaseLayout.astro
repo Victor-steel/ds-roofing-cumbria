@@ -9,11 +9,30 @@ import '@fontsource/fira-sans/500.css';
 import '@fontsource/fira-sans/600.css';
 import '@fontsource/fira-sans/700.css';
 import '@fontsource/fira-sans/800.css';
+import firaSans400Woff2 from '@fontsource/fira-sans/files/fira-sans-latin-400-normal.woff2?url';
+import firaSans700Woff2 from '@fontsource/fira-sans/files/fira-sans-latin-700-normal.woff2?url';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import MobileCallBar from '../components/MobileCallBar.astro';
-import { business, services, areas } from '../data/site';
+import { business, services, areas, googleProfile } from '../data/site';
+
+interface BreadcrumbItem {
+  name: string;
+  href?: string;
+}
+
+interface FaqItem {
+  q: string;
+  a: string;
+}
+
+interface PreloadImage {
+  src: string;
+  srcSet?: string;
+  sizes?: string;
+  type?: string;
+}
 
 interface Props {
   /** Unique meta title for this page */
@@ -24,19 +43,58 @@ interface Props {
   quoteHref?: string;
   /** Hide from search engines (thank-you page, 404) */
   noindex?: boolean;
+  /** Explicit robots directive when noindex is true */
+  robotsContent?: string;
+  /** Visible breadcrumb trail for BreadcrumbList JSON-LD */
+  breadcrumbs?: BreadcrumbItem[];
+  /** Visible FAQs for FAQPage JSON-LD */
+  faqItems?: FaqItem[];
+  /** Preload hero image using its exact generated responsive URLs */
+  preloadImage?: PreloadImage;
 }
 
-const { title, description, quoteHref = '/contact/#quote-form', noindex = false } = Astro.props;
+const {
+  title,
+  description,
+  quoteHref = '/contact/#quote-form',
+  noindex = false,
+  robotsContent = 'noindex, follow',
+  breadcrumbs,
+  faqItems,
+  preloadImage,
+} = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const baseUrl = import.meta.env.BASE_URL || '/';
+const basePrefix = baseUrl.replace(/\/+$/, '');
+const siteUrl = Astro.site ?? new URL(business.url);
+const productionOrigin = new URL(business.url).origin;
+
+const isPreviewBuild =
+  siteUrl.origin !== productionOrigin ||
+  baseUrl !== '/' ||
+  process.env.CONTEXT === 'deploy-preview' ||
+  process.env.CONTEXT === 'branch-deploy' ||
+  process.env.PREVIEW_NOINDEX === 'true';
+
+const resolvedRobots = isPreviewBuild
+  ? 'noindex, nofollow'
+  : noindex
+    ? robotsContent
+    : undefined;
+
+const canonical = new URL(Astro.url.pathname, siteUrl).href;
+const envRoot = new URL(`${basePrefix}/`, siteUrl).href;
+const ogImageUrl = new URL(`${basePrefix}/og-image.jpg`, siteUrl).href;
+const ogImageAlt = 'Completed natural slate roof with roof windows by DS Roofing Cumbria Ltd in Carlisle';
 
 const { mobile, office } = business.phones;
 
 // RoofingContractor (a type of LocalBusiness) structured data for Google
-const schema = {
+// TODO: add verified geo coordinates for 6 Rye Close, Carlisle, CA2 4SZ once confirmed
+const businessSchema = {
   '@context': 'https://schema.org',
   '@type': 'RoofingContractor',
-  '@id': `${business.url}/#business`,
+  '@id': `${envRoot}#business`,
   name: business.name,
   legalName: business.legalName,
   identifier: {
@@ -44,7 +102,8 @@ const schema = {
     name: 'Companies House Number',
     value: business.companyNumber,
   },
-  url: `${business.url}/`,
+  url: envRoot,
+  image: ogImageUrl,
   email: business.email,
   telephone: mobile.intl,
   contactPoint: [
@@ -71,16 +130,55 @@ const schema = {
     closes: '23:59',
   },
   paymentAccepted: 'Cash, Visa, Mastercard, Debit card',
+  aggregateRating: {
+    '@type': 'AggregateRating',
+    ratingValue: googleProfile.rating,
+    reviewCount: googleProfile.reviewCount,
+    bestRating: 5,
+    worstRating: 1,
+  },
   sameAs: [business.facebook],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Roofing services',
     itemListElement: services.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.name, url: `${business.url}${s.href}` },
+      itemOffered: { '@type': 'Service', name: s.name, url: new URL(`${basePrefix}${s.href}`, siteUrl).href },
     })),
   },
 };
+
+const breadcrumbSchema =
+  breadcrumbs && breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((crumb, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: crumb.name,
+          item: crumb.href ? new URL(`${basePrefix}${crumb.href}`, siteUrl).href : canonical,
+        })),
+      }
+    : null;
+
+const faqSchema =
+  faqItems && faqItems.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqItems.map((item) => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: item.a,
+          },
+        })),
+      }
+    : null;
+
+const safeJsonLd = (obj: unknown) => JSON.stringify(obj).replace(/</g, '\\u003c');
 ---
 
 <html lang="en-GB">
@@ -90,7 +188,23 @@ const schema = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {resolvedRobots && <meta name="robots" content={resolvedRobots} />}
+
+    <link rel="preload" as="font" type="font/woff2" href={firaSans400Woff2} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={firaSans700Woff2} crossorigin />
+    {
+      preloadImage && (
+        <link
+          rel="preload"
+          as="image"
+          href={preloadImage.src}
+          imagesrcset={preloadImage.srcSet}
+          imagesizes={preloadImage.sizes}
+          type={preloadImage.type}
+          fetchpriority="high"
+        />
+      )
+    }
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={business.name} />
@@ -98,12 +212,20 @@ const schema = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    {/* TODO: add og:image (1200x630 photo of a DS Roofing job) once photos are available */}
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <meta name="theme-color" content="#0b1739" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="icon" href={`${basePrefix}/favicon.ico`} sizes="32x32" />
+    <link rel="icon" href={`${basePrefix}/favicon.svg`} type="image/svg+xml" />
+    <link rel="sitemap" href={`${basePrefix}/sitemap.xml`} />
 
     <script is:inline>
       (() => {
@@ -119,7 +241,9 @@ const schema = {
       })();
     </script>
 
-    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script type="application/ld+json" set:html={safeJsonLd(businessSchema)} />
+    {breadcrumbSchema && <script type="application/ld+json" set:html={safeJsonLd(breadcrumbSchema)} />}
+    {faqSchema && <script type="application/ld+json" set:html={safeJsonLd(faqSchema)} />}
   </head>
   <body class="pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
     <a href="#main" class="skip-link">Skip to main content</a>

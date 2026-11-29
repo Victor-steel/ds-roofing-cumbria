@@ -101,7 +101,13 @@ const { mobile, office } = business.phones;
 const relatedServices = services.filter((s) => s.slug !== currentSlug);
 ---
 
-<BaseLayout title={title} description={description} quoteHref="#quote-form">
+<BaseLayout
+  title={title}
+  description={description}
+  quoteHref="#quote-form"
+  breadcrumbs={[{ name: 'Home', href: '/' }, { name: heading }]}
+  faqItems={faqs}
+>
   {/* 1. Navy Slate-Textured Hero with Slate-Framed Completed Work Photo */}
   <section class="relative isolate overflow-hidden bg-navy-900 py-10 text-white sm:py-14">
     <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>

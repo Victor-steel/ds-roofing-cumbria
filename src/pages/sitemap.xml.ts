@@ -18,8 +18,14 @@ function toPath(file: string): string {
 }
 
 export const GET: APIRoute = ({ site }) => {
+  const basePrefix = import.meta.env.BASE_URL.replace(/\/+$/, '');
+  const origin = site ?? new URL('https://dsroofingcumbria.co.uk');
   const urls = pageFiles
-    .map((file) => new URL(toPath(file), site).href)
+    .map((file) => {
+      const pagePath = toPath(file);
+      const joinedPath = `${basePrefix}${pagePath}`;
+      return new URL(joinedPath, origin).href;
+    })
     .sort((a, b) => a.length - b.length || a.localeCompare(b));
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>
