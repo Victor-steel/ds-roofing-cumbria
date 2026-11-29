@@ -195,7 +195,7 @@ export const trustBar: TrustStat[] = [
   { icon: 'award', stat: '4.9★', label: 'Google rating · 46 reviews', countTo: 4.9, decimals: 1, suffix: '★' },
   { icon: 'check', stat: '500+', label: 'Roofs completed', countTo: 500, suffix: '+' },
   { icon: 'pound', stat: '£0', label: 'Call-out charge' },
-  { icon: 'card', stat: '£0', label: 'Money up front' },
+  { icon: 'card', stat: 'Card', label: 'Visa, Mastercard & cash' },
   { icon: 'shield', stat: '100%', label: 'Insured & guaranteed', countTo: 100, suffix: '%' },
 ];
 
@@ -217,7 +217,7 @@ export const trustPoints: string[] = [
   'Fully insured',
   '100% satisfaction guarantee, and all our work is guaranteed',
   'No call-out charge',
-  'No money up front: you only pay on completion',
+  'Only a 10% deposit on new roofs; balance paid on completion',
   "10-year manufacturer's warranty on cladding and EPDM products",
   'Pay by Visa, Mastercard, debit card or cash',
   'Lots of repeat customers',
@@ -290,8 +290,8 @@ export const faqs: { q: string; a: string }[] = [
     a: 'Yes, fully insured with our own 100% satisfaction guarantee.',
   },
   {
-    q: 'Do you charge a call-out fee?',
-    a: 'No, and we never ask for money up front. You only pay on completion.',
+    q: 'Do you charge a call-out fee or take a deposit?',
+    a: 'There is no call-out fee and no money up front for repairs. On full new roofs, we take a 10% deposit, with the remaining balance paid on completion.',
   },
   {
     q: 'Can you handle all types of roofing?',
