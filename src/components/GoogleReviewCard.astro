@@ -41,7 +41,7 @@ const starIndices = [0, 1, 2, 3, 4];
     <span class="min-w-0 flex-1">
       <span class="block truncate text-[15px] font-bold leading-tight text-navy-900">{review.name}</span>
       <span class="mt-0.5 block text-xs text-ink-muted">
-        {review.area}{isGoogle && <> &middot; Google review</>}
+        {review.area} &middot; {isGoogle ? 'Google review' : 'Customer testimonial'}
       </span>
     </span>
     {

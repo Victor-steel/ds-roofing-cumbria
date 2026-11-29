@@ -39,7 +39,7 @@ export const business = {
   availability: 'Available 24/7',
 } as const;
 
-export const registeredOffice = `${business.address.street}, ${business.address.town}, ${business.address.postcode}`;
+export const tradingAddress = `${business.address.street}, ${business.address.town}, ${business.address.postcode}`;
 
 export type ServiceImage = { label: string; alt: string };
 
@@ -193,7 +193,7 @@ export type TrustStat = {
 export const trustBar: TrustStat[] = [
   { icon: 'calendar', stat: '20+', label: "Years' experience", countTo: 20, suffix: '+' },
   { icon: 'award', stat: '4.9★', label: 'Google rating · 46 reviews', countTo: 4.9, decimals: 1, suffix: '★' },
-  { icon: 'check', stat: '500+', label: 'Roofs completed', countTo: 500, suffix: '+' },
+  { icon: 'clock', stat: '24/7', label: 'Emergency call-outs' },
   { icon: 'pound', stat: '£0', label: 'Call-out charge' },
   { icon: 'card', stat: 'Card', label: 'Visa, Mastercard & cash' },
   { icon: 'shield', stat: '100%', label: 'Insured & guaranteed', countTo: 100, suffix: '%' },
@@ -251,32 +251,24 @@ export const reviews: Review[] = [
       'Very satisfied with the work carried out by DS Roofing; very prompt initial response and work undertaken. From start to finish professional, friendly and courteous....and, came in under budget. Will use this company again and would highly recommend.',
     name: 'Elizabeth',
     area: 'DG14',
-    source: 'google',
-    stars: 5,
   },
   {
     quote:
       'Very experienced tradesmen. Talked me through the job and kept the price very reasonable. Excellent job will recommend to anyone. Will be using this firm again.',
     name: 'John',
     area: 'CA2',
-    source: 'google',
-    stars: 5,
   },
   {
     quote:
       'Came out quick as I explained I was desperate rained in for two days. DS roofing have sorted it and no more leaks. Great quality roofers. Glad I used DS roofing thankyou.',
     name: 'Rebecca',
     area: 'CA1',
-    source: 'google',
-    stars: 5,
   },
   {
     quote:
       'We contacted DS ROOFING after we saw we had a roof tile missing and water was leaking in, they came out same day and fixed the tile saving us getting a wet loft. We have used a few times since and they always do a good professional job.',
     name: 'Terry',
     area: 'CA6',
-    source: 'google',
-    stars: 5,
   },
 ];
 

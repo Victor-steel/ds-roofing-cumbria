@@ -7,7 +7,7 @@ import {
   business,
   areas,
   trustPoints,
-  registeredOffice,
+  tradingAddress,
   services,
 } from '../data/site';
 import teamPhoto from '../assets/photos/gallery/Slate-roofing-job-july-19-1000x800.jpg';
@@ -73,9 +73,10 @@ const accreditationCards = [
         </div>
         <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-muted" data-reveal="support" data-reveal-delay="80">
           <p>
-            Operating from <strong class="font-bold text-navy-900">{registeredOffice}</strong>,{' '}
-            {business.name} brings more than 20 years of hands-on roofing experience across Cumbrian
-            terraces, stone cottages, modern housing estates and commercial units.
+            Led by owner <strong class="font-bold text-navy-900">Dan Shields</strong> and operating from{' '}
+            <strong class="font-bold text-navy-900">{tradingAddress}</strong>, {business.name} brings
+            more than 20 years of hands-on roofing experience across Cumbrian terraces, stone cottages,
+            modern housing estates and commercial units.
           </p>
           <p>
             Every job is quoted clearly after inspecting the roof properly. We do not charge a call-out
@@ -103,7 +104,7 @@ const accreditationCards = [
             </div>
             <div>
               <dt class="font-bold uppercase tracking-wide text-navy-900">Carlisle operating base</dt>
-              <dd class="mt-0.5 text-ink-muted">{registeredOffice}</dd>
+              <dd class="mt-0.5 text-ink-muted">{tradingAddress}</dd>
             </div>
             <div>
               <dt class="font-bold uppercase tracking-wide text-navy-900">Registered office</dt>
@@ -126,7 +127,7 @@ const accreditationCards = [
           <div class="reveal-photo">
             <Image
               src={teamPhoto}
-              alt="DS Roofing Cumbria van on site at a residential slate roofing project"
+              alt="Completed natural slate roof installation by DS Roofing Cumbria"
               widths={[600, 900]}
               sizes="(max-width: 1024px) 100vw, 45vw"
               class="aspect-[5/4] w-full object-cover"
@@ -217,7 +218,7 @@ const accreditationCards = [
                   href={`/${service.slug}/`}
                   class="flex items-center justify-between py-3 text-sm font-bold text-navy-900 transition hover:text-van"
                 >
-                  <span>{service.title}</span>
+                  <span>{service.name}</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
               </li>

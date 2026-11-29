@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { business, registeredOffice } from '../data/site';
+import { business, tradingAddress } from '../data/site';
 
 const { mobile, office } = business.phones;
 ---
@@ -45,7 +45,7 @@ const { mobile, office } = business.phones;
             {business.registeredOfficeAddress}
           </li>
           <li>
-            <strong class="font-semibold text-navy-900">Carlisle trading base:</strong> {registeredOffice}
+            <strong class="font-semibold text-navy-900">Carlisle trading base:</strong> {tradingAddress}
           </li>
           <li>
             <strong class="font-semibold text-navy-900">Email:</strong>{' '}
