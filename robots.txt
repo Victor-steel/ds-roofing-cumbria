@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dsroofingcumbria.co.uk/sitemap.xml
