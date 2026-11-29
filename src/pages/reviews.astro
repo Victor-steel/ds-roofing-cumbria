@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { business, googleProfile, reviews } from '../data/site';
+
+const { mobile } = business.phones;
+const starIndices = [0, 1, 2, 3, 4];
+---
+
+<BaseLayout
+  title="Customer Reviews | DS Roofing Cumbria"
+  description="Rated 4.9 out of 5 across 46 Google reviews. Read real homeowner reviews for DS Roofing Cumbria across Carlisle, Cumbria and South West Scotland."
+  quoteHref="#quote-form"
+>
+  <section class="relative isolate overflow-hidden bg-navy-900 py-10 text-white sm:py-14">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="mb-4 text-sm font-semibold text-navy-100">
+        <a href="/" class="hover:text-white hover:underline">Home</a>
+        <span class="mx-2 text-white/40" aria-hidden="true">/</span>
+        <span class="text-white">Reviews</span>
+      </nav>
+      <p class="eyebrow eyebrow--light">
+        Google Business Profile &bull; {googleProfile.rating}&#9733; ({googleProfile.reviewCount} reviews)
+      </p>
+      <h1 class="mt-2.5">What our customers say</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-lg">
+        Word-of-mouth recommendations and returning homeowners across Carlisle, Cumbria and South West
+        Scotland keep our diary full. Read genuine feedback from local customers below.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-12 sm:py-16">
+    <div class="wrap">
+      <div class="flex flex-col justify-between gap-6 rounded-md border border-line bg-mist/70 p-6 sm:flex-row sm:items-center sm:p-8" data-reveal="support">
+        <div>
+          <div class="flex items-center gap-2 text-amber-500" aria-label="5 out of 5 stars on Google">
+            {
+              starIndices.map(() => (
+                <svg viewBox="0 0 24 24" fill="currentColor" class="size-5" aria-hidden="true">
+                  <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" />
+                </svg>
+              ))
+            }
+            <span class="ml-1 text-base font-extrabold text-navy-900">
+              {googleProfile.rating} / 5.0
+            </span>
+          </div>
+          <p class="mt-2 text-lg font-extrabold text-navy-900">{googleProfile.businessName}</p>
+          <p class="mt-1 text-sm text-ink-muted">
+            Based on {googleProfile.reviewCount} verified customer reviews on Google.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-3">
+          <a
+            href={googleProfile.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary whitespace-nowrap"
+          >
+            View on Google
+          </a>
+          <a href={mobile.href} class="btn btn-light border border-line whitespace-nowrap">
+            <Icon name="phone" class="size-4 shrink-0" />
+            Call {mobile.display}
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-10 grid gap-6 md:grid-cols-2" data-reveal-group data-reveal-step="65" data-reveal-cap="3">
+        {
+          reviews.map((review) => (
+            <blockquote class="flex flex-col justify-between rounded-md border border-line bg-white p-6 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)] sm:p-7" data-reveal>
+              <div>
+                <div class="flex items-center gap-1 text-amber-500" aria-label="5 out of 5 stars">
+                  {starIndices.map(() => (
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="size-4" aria-hidden="true">
+                      <path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2Z" />
+                    </svg>
+                  ))}
+                </div>
+                <p class="mt-4 text-base leading-relaxed text-ink">
+                  &ldquo;{review.quote}&rdquo;
+                </p>
+              </div>
+              <footer class="mt-6 flex items-center justify-between border-t border-line pt-4 text-sm">
+                <strong class="font-extrabold text-navy-900">{review.name}</strong>
+                <span class="rounded-sm bg-mist px-2.5 py-0.5 font-bold text-navy-800">
+                  {review.area}
+                </span>
+              </footer>
+            </blockquote>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 rounded-md border border-line bg-mist/50 p-6 text-center sm:p-8" data-reveal="support">
+        <h2 class="text-xl text-navy-900">No money up front &bull; Pay only on completion</h2>
+        <p class="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
+          Every quotation is provided free after a proper roof inspection, with clear written scope and
+          payment only due once the finished job meets your approval.
+        </p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <a href="/gallery/" class="btn btn-light border border-line">View completed projects</a>
+          <a href="#quote-form" class="btn btn-primary">Request a Free Quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand
+    heading="Need a reliable local roofer?"
+    intro="Send us brief details of your roof work or call us directly any time, 24/7."
+    idPrefix="reviews-quote"
+  />
+</BaseLayout>

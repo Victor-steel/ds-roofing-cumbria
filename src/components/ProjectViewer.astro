@@ -1,0 +1,435 @@
+---
+import { getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { Project } from '../data/projects';
+
+interface Props {
+  projects: Project[];
+  viewerId?: string;
+}
+
+const { projects, viewerId = 'project-viewer' } = Astro.props;
+
+const serializedProjects = await Promise.all(
+  projects.map(async (proj) => {
+    const photos = await Promise.all(
+      proj.photos.map(async (photo, idx) => {
+        const opt = await getImage({
+          src: photo.src,
+          width: Math.min(photo.src.width, 1400),
+          format: 'webp',
+          quality: 84,
+        });
+        return {
+          url: opt.src,
+          alt: photo.alt,
+          caption: photo.caption,
+          stage: photo.stage ?? null,
+          shortLabel: photo.shortLabel ?? `Photo ${idx + 1}`,
+        };
+      })
+    );
+    return {
+      id: proj.id,
+      title: proj.title,
+      category: proj.category,
+      categoryLabel: proj.categoryLabel,
+      serviceHref: proj.serviceHref,
+      serviceLabel: proj.serviceLabel,
+      location: proj.location,
+      summary: proj.summary,
+      featured: Boolean(proj.featured),
+      photos,
+    };
+  })
+);
+---
+
+<dialog
+  id={viewerId}
+  class="project-viewer"
+  aria-labelledby={`${viewerId}-title`}
+  data-project-viewer={viewerId}
+>
+  <div class="flex max-h-[94dvh] flex-col">
+    {/* Top Bar: Category, Optional Stage / Confirmed Location, Step Counter & Close */}
+    <div class="flex shrink-0 items-center justify-between gap-3 border-b border-white/15 bg-navy-950 px-4 py-3 sm:px-5">
+      <div class="flex min-w-0 flex-wrap items-center gap-2">
+        <span
+          data-pv-category
+          class="rounded-sm bg-van px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-white"
+        ></span>
+        <span
+          data-pv-stage
+          hidden
+          class="rounded-sm border border-white/25 bg-white/10 px-2 py-0.5 text-xs font-bold text-navy-100"
+        ></span>
+        <span
+          data-pv-location-wrap
+          hidden
+          class="inline-flex items-center gap-1 text-xs font-bold text-navy-100"
+        >
+          <Icon name="map-pin" class="size-3.5 text-[#ff858e]" />
+          <span data-pv-location></span>
+        </span>
+        <span
+          data-pv-counter
+          class="text-xs font-semibold tabular-nums text-navy-100/85"
+          aria-live="polite"
+        ></span>
+      </div>
+
+      <button
+        type="button"
+        data-pv-close
+        class="inline-flex min-h-11 shrink-0 cursor-pointer items-center gap-1.5 rounded-md border border-white/30 bg-white/5 px-3.5 py-1.5 text-sm font-bold text-white transition-colors duration-180 hover:border-white hover:bg-white/15"
+      >
+        <Icon name="close" class="size-4" />
+        <span>Close</span>
+      </button>
+    </div>
+
+    {/* Main Image Stage + Previous / Next Controls */}
+    <div class="relative flex min-h-[15rem] flex-1 items-center justify-center bg-[#040a1a] px-2 py-3 sm:min-h-[22rem] sm:px-14 sm:py-4">
+      <button
+        type="button"
+        data-pv-prev
+        aria-label="Previous photograph"
+        class="absolute left-2.5 top-1/2 z-10 hidden size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-white/30 bg-navy-950/90 text-white shadow-lg transition-colors duration-180 hover:border-white hover:bg-van sm:grid"
+      >
+        <Icon name="chevron-left" class="size-5" strokeWidth={2.4} />
+      </button>
+
+      <img
+        data-pv-img
+        src=""
+        alt=""
+        decoding="async"
+        class="max-h-[46dvh] w-auto max-w-full rounded-[2px] object-contain transition-opacity duration-180 sm:max-h-[54dvh]"
+      />
+
+      <button
+        type="button"
+        data-pv-next
+        aria-label="Next photograph"
+        class="absolute right-2.5 top-1/2 z-10 hidden size-11 -translate-y-1/2 cursor-pointer place-items-center rounded-full border border-white/30 bg-navy-950/90 text-white shadow-lg transition-colors duration-180 hover:border-white hover:bg-van sm:grid"
+      >
+        <Icon name="chevron-right" class="size-5" strokeWidth={2.4} />
+      </button>
+    </div>
+
+    {/* Supporting Project Details + Mobile Prev/Next + Grouped Photo Switcher */}
+    <div class="shrink-0 overflow-y-auto border-t border-white/15 bg-navy-900 px-4 py-4 sm:px-6 sm:py-5">
+      {/* Mobile-friendly Previous / Next bar with comfortable 44px targets */}
+      <div class="mb-3.5 flex items-center justify-between gap-2.5 border-b border-white/10 pb-3 sm:hidden">
+        <button
+          type="button"
+          data-pv-prev
+          class="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/5 px-3 py-2 text-sm font-bold text-white transition-colors hover:bg-white/15"
+        >
+          <Icon name="chevron-left" class="size-4" strokeWidth={2.4} />
+          <span>Previous</span>
+        </button>
+        <button
+          type="button"
+          data-pv-next
+          class="inline-flex min-h-11 flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md border border-white/25 bg-white/5 px-3 py-2 text-sm font-bold text-white transition-colors hover:bg-white/15"
+        >
+          <span>Next</span>
+          <Icon name="chevron-right" class="size-4" strokeWidth={2.4} />
+        </button>
+      </div>
+
+      {/* Grouped Job Photo Switcher (shown when a project has 2+ photographs) */}
+      <div
+        data-pv-thumbs
+        hidden
+        class="mb-3.5 flex flex-wrap items-center gap-2"
+        role="group"
+        aria-label="Photographs from this project"
+      ></div>
+
+      <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-8">
+        <div class="max-w-3xl space-y-1.5">
+          <h3 id={`${viewerId}-title`} data-pv-title class="text-lg font-extrabold text-white sm:text-xl"></h3>
+          <p data-pv-caption class="text-sm font-semibold text-white/95"></p>
+          <p data-pv-summary class="text-sm leading-relaxed text-navy-100"></p>
+        </div>
+
+        <div class="flex shrink-0 flex-wrap items-center gap-3">
+          <a
+            href="/slate-roofing/"
+            data-pv-service
+            class="text-sm font-bold text-navy-100 underline decoration-white/40 underline-offset-4 transition-colors hover:text-white"
+          >
+            Service details
+          </a>
+          <a
+            href="#quote-form"
+            data-pv-enquire
+            class="btn btn-primary !min-h-11 !px-4 !py-2 !text-sm whitespace-nowrap"
+          >
+            Enquire about similar work <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script
+    type="application/json"
+    is:inline
+    data-pv-json={viewerId}
+    set:html={JSON.stringify(serializedProjects)}
+  />
+</dialog>
+
+<script>
+  type ViewerPhoto = {
+    url: string;
+    alt: string;
+    caption: string;
+    stage: string | null;
+    shortLabel: string;
+  };
+
+  type ViewerProject = {
+    id: string;
+    title: string;
+    category: string;
+    categoryLabel: string;
+    serviceHref: string;
+    serviceLabel: string;
+    location: string | null;
+    summary: string;
+    featured: boolean;
+    photos: ViewerPhoto[];
+  };
+
+  document.querySelectorAll<HTMLDialogElement>('dialog[data-project-viewer]').forEach((dialog) => {
+    const viewerId = dialog.dataset.projectViewer || '';
+    const jsonEl = dialog.querySelector<HTMLScriptElement>(`[data-pv-json="${viewerId}"]`);
+    if (!jsonEl || !jsonEl.textContent) return;
+
+    const allProjects: ViewerProject[] = JSON.parse(jsonEl.textContent);
+    const projectMap = new Map(allProjects.map((p) => [p.id, p]));
+
+    const imgEl = dialog.querySelector<HTMLImageElement>('[data-pv-img]');
+    const catEl = dialog.querySelector<HTMLElement>('[data-pv-category]');
+    const stageEl = dialog.querySelector<HTMLElement>('[data-pv-stage]');
+    const locWrap = dialog.querySelector<HTMLElement>('[data-pv-location-wrap]');
+    const locEl = dialog.querySelector<HTMLElement>('[data-pv-location]');
+    const counterEl = dialog.querySelector<HTMLElement>('[data-pv-counter]');
+    const titleEl = dialog.querySelector<HTMLElement>('[data-pv-title]');
+    const captionEl = dialog.querySelector<HTMLElement>('[data-pv-caption]');
+    const summaryEl = dialog.querySelector<HTMLElement>('[data-pv-summary]');
+    const thumbsWrap = dialog.querySelector<HTMLElement>('[data-pv-thumbs]');
+    const serviceLink = dialog.querySelector<HTMLAnchorElement>('[data-pv-service]');
+    const enquireLink = dialog.querySelector<HTMLAnchorElement>('[data-pv-enquire]');
+    const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-pv-close]');
+    const prevBtns = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-pv-prev]'));
+    const nextBtns = Array.from(dialog.querySelectorAll<HTMLButtonElement>('[data-pv-next]'));
+
+    let activeList: ViewerProject[] = allProjects;
+    let curProjIdx = 0;
+    let curPhotoIdx = 0;
+    let lastTrigger: HTMLElement | null = null;
+    let skipRestoreFocus = false;
+
+    function buildActiveList(openedId: string): ViewerProject[] {
+      const filterableEls = Array.from(document.querySelectorAll<HTMLElement>('[data-project-item]'));
+      if (filterableEls.length === 0) return allProjects;
+
+      const activeFilterBtn = document.querySelector<HTMLElement>(
+        '[data-project-filter][aria-pressed="true"]'
+      );
+      const activeCat = activeFilterBtn?.dataset.projectFilter || 'all';
+
+      const visibleIds = new Set<string>();
+      // Include featured project when 'all' or its category is active, or if directly opened
+      allProjects.forEach((p) => {
+        if (p.featured && (activeCat === 'all' || p.category === activeCat || p.id === openedId)) {
+          visibleIds.add(p.id);
+        }
+      });
+
+      filterableEls.forEach((el) => {
+        const pid = el.dataset.projectId;
+        if (!pid) return;
+        if (!el.hidden && !el.classList.contains('hidden')) {
+          visibleIds.add(pid);
+        }
+      });
+
+      visibleIds.add(openedId);
+      const filtered = allProjects.filter((p) => visibleIds.has(p.id));
+      return filtered.length > 0 ? filtered : allProjects;
+    }
+
+    function renderCurrent(): void {
+      const proj = activeList[curProjIdx];
+      if (!proj) return;
+      const photo = proj.photos[curPhotoIdx] || proj.photos[0];
+      if (!photo) return;
+
+      if (imgEl) {
+        imgEl.src = photo.url;
+        imgEl.alt = photo.alt;
+      }
+      if (catEl) catEl.textContent = proj.categoryLabel;
+
+      if (stageEl) {
+        if (photo.stage) {
+          stageEl.textContent = photo.stage;
+          stageEl.hidden = false;
+        } else {
+          stageEl.hidden = true;
+        }
+      }
+
+      if (locWrap && locEl) {
+        if (proj.location) {
+          locEl.textContent = proj.location;
+          locWrap.hidden = false;
+        } else {
+          locEl.textContent = '';
+          locWrap.hidden = true;
+        }
+      }
+
+      if (counterEl) {
+        const projPart = `Project ${curProjIdx + 1} of ${activeList.length}`;
+        const photoPart =
+          proj.photos.length > 1 ? ` · Photo ${curPhotoIdx + 1} of ${proj.photos.length}` : '';
+        counterEl.textContent = `${projPart}${photoPart}`;
+      }
+
+      if (titleEl) titleEl.textContent = proj.title;
+      if (captionEl) captionEl.textContent = photo.caption;
+      if (summaryEl) summaryEl.textContent = proj.summary;
+
+      if (serviceLink) {
+        serviceLink.href = proj.serviceHref;
+        serviceLink.textContent = `More on ${proj.serviceLabel.toLowerCase()}`;
+      }
+
+      if (thumbsWrap) {
+        thumbsWrap.innerHTML = '';
+        if (proj.photos.length > 1) {
+          thumbsWrap.hidden = false;
+          proj.photos.forEach((p, idx) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            const isSelected = idx === curPhotoIdx;
+            btn.setAttribute('aria-pressed', String(isSelected));
+            btn.className = isSelected
+              ? 'cursor-pointer rounded-sm border border-van bg-van px-2.5 py-1 text-xs font-extrabold text-white transition-colors'
+              : 'cursor-pointer rounded-sm border border-white/25 bg-white/5 px-2.5 py-1 text-xs font-bold text-navy-100 transition-colors hover:border-white/60 hover:text-white';
+            btn.textContent = `${idx + 1}. ${p.shortLabel}`;
+            btn.addEventListener('click', () => {
+              curPhotoIdx = idx;
+              renderCurrent();
+            });
+            thumbsWrap.appendChild(btn);
+          });
+        } else {
+          thumbsWrap.hidden = true;
+        }
+      }
+    }
+
+    function stepNext(): void {
+      const proj = activeList[curProjIdx];
+      if (!proj) return;
+      if (curPhotoIdx + 1 < proj.photos.length) {
+        curPhotoIdx += 1;
+      } else {
+        curProjIdx = (curProjIdx + 1) % activeList.length;
+        curPhotoIdx = 0;
+      }
+      renderCurrent();
+    }
+
+    function stepPrev(): void {
+      if (curPhotoIdx > 0) {
+        curPhotoIdx -= 1;
+      } else {
+        curProjIdx = (curProjIdx - 1 + activeList.length) % activeList.length;
+        const prevProj = activeList[curProjIdx];
+        curPhotoIdx = prevProj ? Math.max(0, prevProj.photos.length - 1) : 0;
+      }
+      renderCurrent();
+    }
+
+    function openViewer(projectId: string, photoIdx: number, trigger: HTMLElement | null): void {
+      if (!projectMap.has(projectId)) return;
+      lastTrigger = trigger;
+      skipRestoreFocus = false;
+      activeList = buildActiveList(projectId);
+      const foundIdx = activeList.findIndex((p) => p.id === projectId);
+      curProjIdx = foundIdx >= 0 ? foundIdx : 0;
+      const proj = activeList[curProjIdx];
+      curPhotoIdx = Math.min(Math.max(0, photoIdx), Math.max(0, proj.photos.length - 1));
+
+      renderCurrent();
+      if (!dialog.open) {
+        document.documentElement.style.overflow = 'hidden';
+        dialog.showModal();
+        closeBtn?.focus();
+      }
+    }
+
+    document.addEventListener('click', (event) => {
+      const target = event.target instanceof Element ? event.target : null;
+      const trigger = target?.closest<HTMLElement>(`[data-project-open][data-viewer-target="${viewerId}"]`);
+      if (!trigger) return;
+      const pid = trigger.dataset.projectOpen || '';
+      const pIdx = Number(trigger.dataset.photoIndex || '0') || 0;
+      openViewer(pid, pIdx, trigger);
+    });
+
+    prevBtns.forEach((b) => b.addEventListener('click', stepPrev));
+    nextBtns.forEach((b) => b.addEventListener('click', stepNext));
+    closeBtn?.addEventListener('click', () => dialog.close());
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        stepNext();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        stepPrev();
+      }
+    });
+
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+
+    enquireLink?.addEventListener('click', (event) => {
+      const formTarget = document.getElementById('quote-form');
+      if (formTarget) {
+        event.preventDefault();
+        skipRestoreFocus = true;
+        dialog.close();
+        const header = document.querySelector('header');
+        const offset = (header ? header.getBoundingClientRect().bottom : 80) + 16;
+        const y = formTarget.getBoundingClientRect().top + window.scrollY - offset;
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduced ? 'instant' : 'smooth' });
+        history.replaceState(null, '', '#quote-form');
+        document.dispatchEvent(new CustomEvent('ds:reveal-refresh'));
+      }
+    });
+
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      if (imgEl) imgEl.src = '';
+      if (!skipRestoreFocus) {
+        lastTrigger?.focus({ preventScroll: true });
+      }
+      lastTrigger = null;
+      skipRestoreFocus = false;
+    });
+  });
+</script>

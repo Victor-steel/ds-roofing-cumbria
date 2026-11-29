@@ -1,0 +1,850 @@
+---
+/**
+ * Guided 3-stage free quote form (Netlify Forms compatible).
+ * Stage 1: Side-by-side slate-edged entry panels ("Something's wrong" vs "Planning work") + "Not sure? We can help".
+ * Stage 2: One short, relevant follow-up question (or brief description for "Not sure").
+ * Stage 3: Contact details + optional photo upload + consent.
+ * Preserves answers across Back/Forward navigation and displays only the active stage.
+ */
+import { business } from '../data/site';
+import Icon from './Icon.astro';
+
+interface Props {
+  /** Unique prefix if the form appears more than once on a page */
+  idPrefix?: string;
+  /** Pre-select hint from a service page */
+  preselect?: string;
+}
+
+const { idPrefix = 'quote', preselect = '' } = Astro.props;
+const id = (field: string) => `${idPrefix}-${field}`;
+const page = Astro.url.pathname;
+const { mobile } = business.phones;
+
+const wrongOptions = [
+  {
+    key: 'leak',
+    label: 'My roof is leaking',
+    serviceValue: 'Roof repair',
+  },
+  {
+    key: 'damaged-tiles-slates',
+    label: 'Damaged tiles or slates',
+    serviceValue: 'Roof repair',
+  },
+  {
+    key: 'chimney-guttering',
+    label: 'Chimney or guttering problems',
+    serviceValue: 'Chimney or guttering repair',
+  },
+] as const;
+
+const plannedOptions = [
+  {
+    key: 'replace-roof',
+    label: 'Replace my existing roof',
+    serviceValue: 'New roof or re-roof',
+  },
+  {
+    key: 'new-build-roof',
+    label: 'Roof for a new build',
+    serviceValue: 'New roof or re-roof',
+  },
+  {
+    key: 'flat-roof',
+    label: 'New or replacement flat roof',
+    serviceValue: 'Flat roof (GRP, felt or EPDM)',
+  },
+] as const;
+
+// Map service-page preselect prop to a gentle initial highlight in Stage 1
+const preselectedKeyMap: Record<string, string> = {
+  'New roof or re-roof': 'replace-roof',
+  'Slate roofing': 'replace-roof',
+  'Tiled roofing': 'replace-roof',
+  'Flat roof (GRP, felt or EPDM)': 'flat-roof',
+  'Roof repair': 'damaged-tiles-slates',
+  'Fascias, soffits, bargeboards or cladding': 'chimney-guttering',
+};
+const initialHintKey = preselectedKeyMap[preselect] ?? '';
+---
+
+<form
+  name="quote"
+  method="POST"
+  action="/thank-you/"
+  data-netlify="true"
+  netlify-honeypot="website"
+  enctype="multipart/form-data"
+  class="quote-guided-form"
+  data-guided-quote
+  data-initial-hint={initialHintKey}
+  data-preselect={preselect}
+>
+  <input type="hidden" name="form-name" value="quote" />
+  <input type="hidden" name="page" value={page} />
+  <input type="hidden" name="service" value={preselect || 'Roofing enquiry'} data-q-service />
+  <input type="hidden" name="enquiry_route" value="" data-q-route />
+  <input type="hidden" name="followup_question" value="" data-q-question-input />
+  <input type="hidden" name="followup_answer" value="" data-q-answer-input />
+
+  <p class="hidden" aria-hidden="true">
+    <label>Leave this field empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </p>
+
+  <div class="quote-stages-grid">
+  {/* ==================== STAGE 1: TWO OPENING PANELS ==================== */}
+  <div class="quote-stage space-y-4 sm:space-y-5" data-q-stage="1" data-q-active="true">
+    <div class="grid gap-4 md:grid-cols-2 md:gap-5">
+      {/* LEFT PANEL: Something's wrong with my roof */}
+      <div class="quote-route-panel">
+        <p class="flex items-center gap-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-[#ff858e]">
+          <span class="inline-block size-1.5 rounded-[1px] bg-van" aria-hidden="true"></span>
+          Repairs &amp; leaks
+        </p>
+        <h4 class="mt-1 text-base font-extrabold leading-snug text-white sm:text-lg">
+          Something&rsquo;s wrong with my roof
+        </h4>
+
+        <div class="mt-4 grid gap-2.5" role="group" aria-label="Something's wrong with my roof">
+          {
+            wrongOptions.map((opt) => (
+              <button
+                type="button"
+                class={`quote-opt-btn ${initialHintKey === opt.key ? 'is-selected' : ''}`}
+                data-q-choice={opt.key}
+                data-q-group="Something's wrong with my roof"
+                data-q-label={opt.label}
+                data-q-service-val={opt.serviceValue}
+              >
+                <span class="flex items-center gap-3">
+                  <span class="quote-opt-dot" aria-hidden="true" />
+                  <span>{opt.label}</span>
+                </span>
+                <span class="quote-opt-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* RIGHT PANEL: I'm planning roofing work */}
+      <div class="quote-route-panel">
+        <p class="flex items-center gap-2 text-[0.7rem] font-extrabold uppercase tracking-widest text-navy-100">
+          <span class="inline-block size-1.5 rounded-[1px] bg-van" aria-hidden="true"></span>
+          Replacements &amp; projects
+        </p>
+        <h4 class="mt-1 text-base font-extrabold leading-snug text-white sm:text-lg">
+          I&rsquo;m planning roofing work
+        </h4>
+
+        <div class="mt-4 grid gap-2.5" role="group" aria-label="I'm planning roofing work">
+          {
+            plannedOptions.map((opt) => (
+              <button
+                type="button"
+                class={`quote-opt-btn ${initialHintKey === opt.key ? 'is-selected' : ''}`}
+                data-q-choice={opt.key}
+                data-q-group="I'm planning roofing work"
+                data-q-label={opt.label}
+                data-q-service-val={opt.serviceValue}
+              >
+                <span class="flex items-center gap-3">
+                  <span class="quote-opt-dot" aria-hidden="true" />
+                  <span>{opt.label}</span>
+                </span>
+                <span class="quote-opt-arrow" aria-hidden="true">&rarr;</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+
+    {/* "Not sure? We can help" + Active Leak 24/7 Emergency Call Option */}
+    <div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+      <button
+        type="button"
+        class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-line-strong bg-mist/70 px-4 py-2.5 text-sm font-extrabold text-navy-900 transition hover:border-navy-900 hover:bg-white sm:justify-start"
+        data-q-choice="not-sure"
+        data-q-group="General enquiry"
+        data-q-label="Not sure? We can help"
+        data-q-service-val="Something else or not sure"
+      >
+        <span>Not sure? We can help</span>
+        <span class="text-van" aria-hidden="true">&rarr;</span>
+      </button>
+
+      <p class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-bold text-ink-muted sm:justify-end sm:text-sm">
+        <Icon name="phone" class="size-4 shrink-0 text-van" />
+        <span>Active leak? Call 24/7:</span>
+        <a href={mobile.href} class="font-extrabold text-van underline hover:text-van-deep">
+          {mobile.display}
+        </a>
+      </p>
+    </div>
+  </div>
+
+  {/* ==================== STAGE 2: ONE SHORT FOLLOW-UP QUESTION ==================== */}
+  <div class="quote-stage space-y-4" data-q-stage="2" data-q-active="false" inert aria-hidden="true">
+    <div class="flex items-center justify-between gap-3 border-b border-line pb-3">
+      <button
+        type="button"
+        class="inline-flex min-h-10 items-center gap-1.5 rounded-md border border-line bg-mist px-3 py-1.5 text-sm font-extrabold text-navy-900 transition hover:border-navy-900 hover:bg-white"
+        data-q-back="1"
+      >
+        <span aria-hidden="true">&larr;</span> Back
+      </button>
+      <span
+        class="rounded-md bg-navy-900 px-2.5 py-1 text-xs font-bold text-white"
+        data-q-badge-stage2
+      >
+        Step 2 of 3
+      </span>
+    </div>
+
+    {/* Urgent leak callout banner (shown when "My roof is leaking" is chosen) */}
+    <div
+      class="flex flex-wrap items-center justify-between gap-2 rounded-md border border-van/30 bg-van-soft px-4 py-3 text-sm text-navy-950"
+      data-q-leak-alert
+      hidden
+    >
+      <span class="font-bold">
+        Water coming in right now? Call our 24/7 emergency line for immediate help:
+      </span>
+      <a
+        href={mobile.href}
+        class="inline-flex items-center gap-1.5 font-extrabold text-van underline hover:text-van-deep"
+      >
+        <Icon name="phone" class="size-4 shrink-0" />
+        {mobile.display}
+      </a>
+    </div>
+
+    <div>
+      <p class="text-xs font-extrabold uppercase tracking-wider text-van" data-q-selected-pill></p>
+      <h4 class="mt-1 text-xl font-extrabold text-navy-900" data-q-followup-heading>
+        Tell us a little more
+      </h4>
+    </div>
+
+    {/* Choice list for the 6 structured options */}
+    <div class="grid gap-2.5" data-q-followup-options role="group" aria-label="Follow-up options"></div>
+
+    {/* Brief description input when customer clicks "Not sure? We can help" */}
+    <div class="space-y-3" data-q-unsure-box hidden>
+      <div class="field">
+        <label for={id('unsure-note')} class="text-sm text-ink-muted">
+          A short note in your own words is plenty &mdash; we&rsquo;ll inspect and advise honestly.
+        </label>
+        <textarea
+          id={id('unsure-note')}
+          rows="3"
+          placeholder="E.g. damp patch on upstairs ceiling, older slate roof needing checked, or planning an extension..."
+          data-q-unsure-textarea
+        ></textarea>
+      </div>
+      <button type="button" class="btn btn-primary w-full sm:w-auto" data-q-unsure-continue>
+        Continue to contact details <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+
+    {/* Shown when returning via Back so an already-answered choice can move forward with 1 tap */}
+    <div data-q-followup-continue-wrap hidden>
+      <button type="button" class="btn btn-primary w-full sm:w-auto" data-q-followup-continue>
+        Continue to contact details <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+  </div>
+
+  {/* ==================== STAGE 3: COMPACT CONTACT DETAILS + OPTIONAL PHOTO ==================== */}
+  <div class="quote-stage quote-step3 space-y-3.5" data-q-stage="3" data-q-active="false" inert aria-hidden="true">
+    <div class="flex items-center justify-between gap-2 border-b border-line pb-2.5">
+      <button
+        type="button"
+        class="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-md border border-line bg-mist px-2.5 py-1 text-xs font-extrabold text-navy-900 transition hover:border-navy-900 hover:bg-white sm:text-sm"
+        data-q-back="2"
+      >
+        <span aria-hidden="true">&larr;</span> Back
+      </button>
+      <p class="min-w-0 truncate text-right text-xs font-bold text-ink-muted" data-q-summary-bar></p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3">
+      <div class="field col-span-2 sm:col-span-1">
+        <label for={id('name')}>Your name</label>
+        <input id={id('name')} name="name" type="text" autocomplete="name" required />
+      </div>
+      <div class="field">
+        <label for={id('phone')}>Phone number</label>
+        <input
+          id={id('phone')}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          required
+        />
+      </div>
+      <div class="field">
+        <label for={id('location')}>Town or postcode</label>
+        <input
+          id={id('location')}
+          name="location"
+          type="text"
+          autocomplete="postal-code"
+          required
+        />
+      </div>
+      <div class="field col-span-2 sm:col-span-1">
+        <label for={id('email')}>
+          Email <span class="optional">(optional)</span>
+        </label>
+        <input id={id('email')} name="email" type="email" autocomplete="email" />
+      </div>
+    </div>
+
+    <div class="grid gap-3 sm:grid-cols-[1.35fr_0.65fr] sm:items-end">
+      <div class="field">
+        <label for={id('message')}>
+          Quick note <span class="optional">(optional)</span>
+        </label>
+        <textarea
+          id={id('message')}
+          name="message"
+          rows="1"
+          placeholder="Access, roof details..."
+          data-q-message
+        ></textarea>
+      </div>
+
+      <div class="field">
+        <span class="text-sm font-bold leading-[1.3] text-ink">
+          Photo <span class="optional font-normal">(optional)</span>
+        </span>
+        <div class="quote-photo-pill">
+          <span class="min-w-0 truncate text-xs font-semibold text-ink-muted" data-q-photo-name>
+            Optional photo
+          </span>
+          <div class="flex shrink-0 items-center gap-1.5">
+            <label
+              for={id('photo')}
+              class="cursor-pointer rounded-sm border border-navy-900 bg-white px-2.5 py-1 text-[0.7rem] font-extrabold uppercase tracking-wide text-navy-900 transition hover:bg-navy-900 hover:text-white"
+            >
+              Add
+            </label>
+            <button
+              type="button"
+              class="rounded-sm px-1.5 py-0.5 text-xs font-extrabold text-van hover:bg-van-soft"
+              aria-label="Remove chosen photo"
+              data-q-photo-clear
+              hidden
+            >
+              &times;
+            </button>
+          </div>
+          <input
+            id={id('photo')}
+            name="photo"
+            type="file"
+            accept="image/*"
+            class="sr-only"
+            data-q-photo-input
+          />
+        </div>
+      </div>
+    </div>
+
+    <div class="consent !text-sm">
+      <input
+        id={id('consent')}
+        name="consent"
+        type="checkbox"
+        value="yes"
+        class="!size-5"
+        required
+      />
+      <label for={id('consent')}>
+        I agree to DS Roofing Cumbria Ltd using these details to reply to my enquiry, as explained
+        in the <a href="/privacy/">privacy policy</a>.
+      </label>
+    </div>
+
+    <div>
+      <button type="submit" class="btn btn-primary w-full sm:w-auto">
+        Send my quote request
+      </button>
+    </div>
+  </div>
+  </div>
+</form>
+
+<script>
+  type FollowupConfig = {
+    question: string;
+    choices?: string[];
+    unsure?: boolean;
+  };
+
+  const FOLLOWUPS: Record<string, FollowupConfig> = {
+    leak: {
+      question: 'How urgent is the leak?',
+      choices: [
+        'Water coming in right now (urgent)',
+        'Damp patch or drips during heavy rain',
+        'Occasional or slow leak',
+      ],
+    },
+    'damaged-tiles-slates': {
+      question: 'Roughly how much of the roof is affected?',
+      choices: [
+        'One or two slipped or missing slates/tiles',
+        'Several damaged slates, tiles or ridge caps',
+        'Widespread storm or age-related wear',
+      ],
+    },
+    'chimney-guttering': {
+      question: 'Where is the main issue?',
+      choices: [
+        'Chimney stack, lead flashing or pointing',
+        'Guttering or downpipes leaking or loose',
+        'Fascias, soffits or bargeboards',
+      ],
+    },
+    'replace-roof': {
+      question: 'Which roof covering do you have or prefer?',
+      choices: [
+        'Natural or fibre-cement slate',
+        'Concrete or clay roof tiles',
+        'Not sure — happy to be advised',
+      ],
+    },
+    'new-build-roof': {
+      question: 'What kind of build is the roof for?',
+      choices: [
+        'Home extension or loft conversion',
+        'New-build house or garage',
+        'Commercial or agricultural building',
+      ],
+    },
+    'flat-roof': {
+      question: 'What area does the flat roof cover?',
+      choices: [
+        'Extension, kitchen or utility roof',
+        'Garage, porch or bay window',
+        'Larger or commercial flat roof',
+      ],
+    },
+    'not-sure': {
+      question: 'Briefly tell us what’s happening or what you have in mind',
+      unsure: true,
+    },
+    'service-new-roofs': {
+      question: 'What kind of new roof work are you planning?',
+      choices: [
+        'Full strip and re-roof of an existing home',
+        'Extension, garage or new build',
+        'Flat-to-pitched roof conversion',
+      ],
+    },
+    'service-slate': {
+      question: 'What type of slate work do you need?',
+      choices: [
+        'New natural or fibre-cement slate roof',
+        'Strip and relay existing sound slates',
+        'Slipped or broken slate repairs',
+      ],
+    },
+    'service-tiled': {
+      question: 'What tiled roof work are you looking for?',
+      choices: [
+        'Full concrete or clay tiled re-roof',
+        'Dry ridge or dry verge upgrade',
+        'Damaged tile or flashing repair',
+      ],
+    },
+    'service-flat': {
+      question: 'Which flat roof system or option suits you?',
+      choices: [
+        'GRP fibreglass flat roof',
+        'EPDM rubber flat roof',
+        'Torch-on felt or unsure — advise me',
+      ],
+    },
+    'service-repairs': {
+      question: 'What is the main issue with your roof?',
+      choices: [
+        'Active roof leak (water coming in)',
+        'Slipped or missing slates, tiles or ridge',
+        'Chimney stack, lead flashing or guttering',
+      ],
+    },
+    'service-roofline': {
+      question: 'Which roofline parts need replacing?',
+      choices: [
+        'Full uPVC fascias, soffits & guttering',
+        'Guttering or downpipes only',
+        'Exterior uPVC cladding or bargeboards',
+      ],
+    },
+  };
+
+  const PRESELECT_SERVICE_ROUTES: Record<
+    string,
+    { key: string; label: string; group: string; stage1Hint: string }
+  > = {
+    'New roof or re-roof': {
+      key: 'service-new-roofs',
+      label: 'New Roofs & Re-roofs',
+      group: 'Service page',
+      stage1Hint: 'replace-roof',
+    },
+    'Slate roofing': {
+      key: 'service-slate',
+      label: 'Slate Roofing',
+      group: 'Service page',
+      stage1Hint: 'replace-roof',
+    },
+    'Tiled roofing': {
+      key: 'service-tiled',
+      label: 'Tiled Roofing',
+      group: 'Service page',
+      stage1Hint: 'replace-roof',
+    },
+    'Flat roof (GRP, felt or EPDM)': {
+      key: 'service-flat',
+      label: 'Flat Roofs',
+      group: 'Service page',
+      stage1Hint: 'flat-roof',
+    },
+    'Roof repair': {
+      key: 'service-repairs',
+      label: 'Roof Repairs',
+      group: 'Service page',
+      stage1Hint: 'damaged-tiles-slates',
+    },
+    'Fascias, soffits, bargeboards or cladding': {
+      key: 'service-roofline',
+      label: 'Fascias, Soffits & Guttering',
+      group: 'Service page',
+      stage1Hint: 'chimney-guttering',
+    },
+  };
+
+  document.querySelectorAll<HTMLFormElement>('[data-guided-quote]').forEach((form) => {
+    const stageEls: Record<string, HTMLElement | null> = {
+      '1': form.querySelector('[data-q-stage="1"]'),
+      '2': form.querySelector('[data-q-stage="2"]'),
+      '3': form.querySelector('[data-q-stage="3"]'),
+    };
+
+    const serviceInput = form.querySelector<HTMLInputElement>('[data-q-service]');
+    const routeInput = form.querySelector<HTMLInputElement>('[data-q-route]');
+    const questionInput = form.querySelector<HTMLInputElement>('[data-q-question-input]');
+    const answerInput = form.querySelector<HTMLInputElement>('[data-q-answer-input]');
+
+    const choiceBtns = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-q-choice]'));
+    const selectedPill = form.querySelector<HTMLElement>('[data-q-selected-pill]');
+    const followupHeading = form.querySelector<HTMLElement>('[data-q-followup-heading]');
+    const followupOptionsWrap = form.querySelector<HTMLElement>('[data-q-followup-options]');
+    const followupContinueWrap = form.querySelector<HTMLElement>('[data-q-followup-continue-wrap]');
+    const followupContinueBtn = form.querySelector<HTMLButtonElement>('[data-q-followup-continue]');
+
+    const unsureBox = form.querySelector<HTMLElement>('[data-q-unsure-box]');
+    const unsureTextarea = form.querySelector<HTMLTextAreaElement>('[data-q-unsure-textarea]');
+    const unsureContinueBtn = form.querySelector<HTMLButtonElement>('[data-q-unsure-continue]');
+
+    const summaryBar = form.querySelector<HTMLElement>('[data-q-summary-bar]');
+    const messageField = form.querySelector<HTMLTextAreaElement>('[data-q-message]');
+    const leakAlerts = Array.from(form.querySelectorAll<HTMLElement>('[data-q-leak-alert]'));
+
+    const photoInput = form.querySelector<HTMLInputElement>('[data-q-photo-input]');
+    const photoName = form.querySelector<HTMLElement>('[data-q-photo-name]');
+    const photoClear = form.querySelector<HTMLButtonElement>('[data-q-photo-clear]');
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let currentStage: '1' | '2' | '3' = '1';
+    let selectedChoiceKey = '';
+    let selectedChoiceLabel = '';
+    let selectedGroup = '';
+    // Preserve follow-up answer per choice key so switching back & forth retains state cleanly
+    const answersByKey: Record<string, string> = {};
+
+    function setStageActive(key: '1' | '2' | '3', active: boolean) {
+      const el = stageEls[key];
+      if (!el) return;
+      el.dataset.qActive = active ? 'true' : 'false';
+      if (active) {
+        el.removeAttribute('inert');
+        el.removeAttribute('aria-hidden');
+      } else {
+        el.setAttribute('inert', '');
+        el.setAttribute('aria-hidden', 'true');
+      }
+    }
+
+    function keepCardInViewIfScrolledAbove() {
+      const card = form.closest('#quote-form') as HTMLElement | null;
+      if (!card) return;
+      const header = document.querySelector('header');
+      const minTop = (header ? header.getBoundingClientRect().bottom : 76) + 8;
+      const rect = card.getBoundingClientRect();
+      if (rect.top < minTop - 16) {
+        const y = rect.top + window.scrollY - minTop;
+        window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'instant' : 'smooth' });
+      }
+    }
+
+    function transitionToStage(next: '1' | '2' | '3', focusSelector?: string) {
+      if (currentStage === next) return;
+      const nextEl = stageEls[next];
+      if (!nextEl) return;
+
+      (['1', '2', '3'] as const).forEach((k) => {
+        setStageActive(k, k === next);
+      });
+      currentStage = next;
+      keepCardInViewIfScrolledAbove();
+
+      if (focusSelector) {
+        requestAnimationFrame(() => {
+          const target = nextEl.querySelector<HTMLElement>(focusSelector);
+          target?.focus({ preventScroll: true });
+        });
+      }
+    }
+
+    function syncHiddenFieldsAndSummary() {
+      const savedAnswer = answersByKey[selectedChoiceKey] || '';
+      const cfg = FOLLOWUPS[selectedChoiceKey];
+      if (routeInput) {
+        routeInput.value = selectedGroup
+          ? `${selectedGroup}: ${selectedChoiceLabel}`
+          : selectedChoiceLabel;
+      }
+      if (questionInput) questionInput.value = cfg ? cfg.question : '';
+      if (answerInput) answerInput.value = savedAnswer;
+      if (summaryBar) {
+        summaryBar.textContent = savedAnswer
+          ? `${selectedChoiceLabel} · ${savedAnswer.length > 48 ? savedAnswer.slice(0, 45) + '…' : savedAnswer}`
+          : selectedChoiceLabel;
+      }
+      const isLeak =
+        selectedChoiceKey === 'leak' ||
+        (selectedChoiceKey === 'service-repairs' &&
+          savedAnswer.toLowerCase().includes('active roof leak'));
+      leakAlerts.forEach((el) => {
+        el.hidden = !isLeak;
+      });
+    }
+
+    function renderStage2(key: string) {
+      const cfg = FOLLOWUPS[key];
+      if (!cfg) return;
+
+      if (selectedPill) selectedPill.textContent = selectedChoiceLabel;
+      if (followupHeading) followupHeading.textContent = cfg.question;
+
+      const isLeak = key === 'leak' || key === 'service-repairs';
+      leakAlerts.forEach((el) => {
+        el.hidden = !isLeak;
+      });
+
+      if (cfg.unsure) {
+        if (followupOptionsWrap) {
+          followupOptionsWrap.hidden = true;
+          followupOptionsWrap.innerHTML = '';
+        }
+        if (followupContinueWrap) followupContinueWrap.hidden = true;
+        if (unsureBox) unsureBox.hidden = false;
+        if (unsureTextarea) {
+          unsureTextarea.value = answersByKey[key] ?? '';
+        }
+      } else {
+        if (unsureBox) unsureBox.hidden = true;
+        if (followupOptionsWrap) {
+          followupOptionsWrap.hidden = false;
+          followupOptionsWrap.innerHTML = '';
+          const currentAns = answersByKey[key] || '';
+          const baseChoices = cfg.choices || [];
+          const displayChoices =
+            currentAns && !baseChoices.includes(currentAns)
+              ? [currentAns, ...baseChoices]
+              : baseChoices;
+          displayChoices.forEach((optionText) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `quote-followup-btn ${currentAns === optionText ? 'is-selected' : ''}`;
+            btn.innerHTML = `
+              <span class="flex items-center gap-3">
+                <span class="quote-followup-dot" aria-hidden="true"></span>
+                <span>${optionText}</span>
+              </span>
+              <span class="quote-followup-arrow" aria-hidden="true">&rarr;</span>
+            `;
+            btn.addEventListener('click', () => {
+              answersByKey[key] = optionText;
+              Array.from(followupOptionsWrap.children).forEach((child) =>
+                child.classList.toggle('is-selected', child === btn)
+              );
+              syncHiddenFieldsAndSummary();
+              transitionToStage('3', 'input[name="name"]');
+            });
+            followupOptionsWrap.appendChild(btn);
+          });
+          if (followupContinueWrap) {
+            followupContinueWrap.hidden = !currentAns;
+          }
+        }
+      }
+    }
+
+    // Stage 1 option clicks
+    choiceBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.qChoice || '';
+        if (!key) return;
+        selectedChoiceKey = key;
+        selectedChoiceLabel = btn.dataset.qLabel || '';
+        selectedGroup = btn.dataset.qGroup || '';
+
+        if (serviceInput && btn.dataset.qServiceVal) {
+          serviceInput.value = btn.dataset.qServiceVal;
+        }
+
+        choiceBtns.forEach((b) => b.classList.toggle('is-selected', b === btn));
+        renderStage2(key);
+        syncHiddenFieldsAndSummary();
+
+        const focusSel =
+          key === 'not-sure' ? '[data-q-unsure-textarea]' : '.quote-followup-btn';
+        transitionToStage('2', focusSel);
+      });
+    });
+
+    // Stage 2 "Not sure" textarea persistence + Continue
+    unsureTextarea?.addEventListener('input', () => {
+      answersByKey['not-sure'] = unsureTextarea.value.trim();
+      // Mirror into message field if user hasn't typed a separate message yet
+      if (messageField && (!messageField.dataset.userEdited || messageField.value === '')) {
+        messageField.value = unsureTextarea.value;
+      }
+      syncHiddenFieldsAndSummary();
+    });
+
+    messageField?.addEventListener('input', () => {
+      messageField.dataset.userEdited = 'true';
+    });
+
+    unsureContinueBtn?.addEventListener('click', () => {
+      answersByKey['not-sure'] = unsureTextarea?.value.trim() || '';
+      if (messageField && !messageField.dataset.userEdited && unsureTextarea?.value.trim()) {
+        messageField.value = unsureTextarea.value.trim();
+      }
+      syncHiddenFieldsAndSummary();
+      transitionToStage('3', 'input[name="name"]');
+    });
+
+    followupContinueBtn?.addEventListener('click', () => {
+      syncHiddenFieldsAndSummary();
+      transitionToStage('3', 'input[name="name"]');
+    });
+
+    // Back buttons (Stage 2 -> Stage 1, Stage 3 -> Stage 2)
+    form.querySelectorAll<HTMLButtonElement>('[data-q-back]').forEach((backBtn) => {
+      backBtn.addEventListener('click', () => {
+        const targetStage = backBtn.dataset.qBack as '1' | '2';
+        if (targetStage === '1') {
+          transitionToStage('1', `[data-q-choice="${selectedChoiceKey}"]`);
+        } else if (targetStage === '2') {
+          renderStage2(selectedChoiceKey);
+          const focusSel =
+            selectedChoiceKey === 'not-sure'
+              ? '[data-q-unsure-textarea]'
+              : '.quote-followup-btn.is-selected, .quote-followup-btn';
+          transitionToStage('2', focusSel);
+        }
+      });
+    });
+
+    // Optional photo file input UI
+    photoInput?.addEventListener('change', () => {
+      const file = photoInput.files?.[0];
+      if (photoName) {
+        photoName.textContent = file ? file.name : 'Optional photo';
+      }
+      if (photoClear) {
+        photoClear.hidden = !file;
+      }
+    });
+
+    photoClear?.addEventListener('click', () => {
+      if (photoInput) photoInput.value = '';
+      if (photoName) photoName.textContent = 'Optional photo';
+      photoClear.hidden = true;
+    });
+
+    // Carry preselected service page context straight into Stage 2 on load
+    const preselectVal = form.dataset.preselect || '';
+    const preset = PRESELECT_SERVICE_ROUTES[preselectVal];
+    if (preset && stageEls['1'] && stageEls['2']) {
+      selectedChoiceKey = preset.key;
+      selectedChoiceLabel = preset.label;
+      selectedGroup = preset.group;
+      if (serviceInput) serviceInput.value = preselectVal;
+      choiceBtns.forEach((b) =>
+        b.classList.toggle('is-selected', b.dataset.qChoice === preset.stage1Hint)
+      );
+      renderStage2(preset.key);
+      syncHiddenFieldsAndSummary();
+      setStageActive('1', false);
+      setStageActive('2', true);
+      setStageActive('3', false);
+      currentStage = '2';
+      const backBtn1 = stageEls['2'].querySelector<HTMLButtonElement>('[data-q-back="1"]');
+      if (backBtn1) backBtn1.innerHTML = '<span aria-hidden="true">&larr;</span> All services';
+    }
+
+    // Allow page-level buttons (e.g. Roof Repairs problem cards or Flat Roof options) to prefill & jump to form
+    document.querySelectorAll<HTMLElement>('[data-quote-pick]').forEach((trigger) => {
+      trigger.addEventListener('click', (e) => {
+        const answer = trigger.dataset.quotePick || '';
+        const routeKey = trigger.dataset.quoteKey || selectedChoiceKey || preset?.key || '';
+        if (!routeKey || !FOLLOWUPS[routeKey]) return;
+        e.preventDefault();
+
+        if (!selectedChoiceKey) {
+          selectedChoiceKey = routeKey;
+          selectedChoiceLabel = trigger.dataset.quoteLabel || routeKey;
+          selectedGroup = 'Service page';
+        }
+        if (answer) {
+          answersByKey[selectedChoiceKey] = answer;
+        }
+        renderStage2(selectedChoiceKey);
+        syncHiddenFieldsAndSummary();
+
+        // Advance straight to Stage 3 contact details since both service & follow-up are chosen
+        if (answer && stageEls['1'] && stageEls['2'] && stageEls['3']) {
+          setStageActive('1', false);
+          setStageActive('2', false);
+          setStageActive('3', true);
+          currentStage = '3';
+        }
+
+        const card = document.getElementById('quote-form');
+        if (card) {
+          const header = document.querySelector('header');
+          const offset = (header ? header.getBoundingClientRect().bottom : 80) + 16;
+          const y = card.getBoundingClientRect().top + window.scrollY - offset;
+          window.scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'instant' : 'smooth' });
+          document.dispatchEvent(new CustomEvent('ds:reveal-refresh'));
+        }
+        window.setTimeout(() => {
+          stageEls['3']?.querySelector<HTMLElement>('input[name="name"]')?.focus({ preventScroll: true });
+        }, 160);
+      });
+    });
+  });
+</script>

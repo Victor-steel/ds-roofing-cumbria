@@ -1,0 +1,1311 @@
+---
+import GoogleReviewCard from '../components/GoogleReviewCard.astro';
+import type { ImageMetadata } from 'astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import CoverageMap from '../components/CoverageMap.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import ProjectViewer from '../components/ProjectViewer.astro';
+import { homepageProjects } from '../data/projects';
+import {
+  business,
+  services,
+  trustBar,
+  companyHighlights,
+  accreditations,
+  googleProfile,
+  reviews,
+  faqs,
+  areas,
+  roofingMaterials,
+  slugify,
+} from '../data/site';
+
+import heroRoofPhoto from '../assets/photos/gallery/Slate-roofing-velux-windows-2019-after-1000x800.jpg';
+import newRoofsPhoto from '../assets/photos/homepage/Slate-job-cover-2019.jpg';
+import hippedSlateHeroPhoto from '../assets/photos/gallery/DS-ROOFING-2.jpg';
+import slatePhoto from '../assets/photos/gallery/DS-ROOFING-4.jpg';
+import tiledPhoto from '../assets/photos/homepage/Tiling-from-fb1000x600.jpg';
+import flatRoofPhoto from '../assets/photos/gallery/Flat-roofingServices1000x800.jpg';
+import repairsPhoto from '../assets/photos/gallery/DS-ROOFING-3.jpg';
+import rooflinePhoto from '../assets/photos/homepage/UPVC-ROOFLINE-2000x1200.jpg';
+
+import matClayPhoto from '../assets/photos/homepage/terracotta-roof-tiles-roofshieldLightbox-initial-800x600.jpg';
+import matConcretePhoto from '../assets/photos/gallery/AFTER-Gallery1000x800.jpg';
+import matEpdmPhoto from '../assets/photos/homepage/Slider-flat-roof-800-x400_1.jpg';
+import matFeltPhoto from '../assets/photos/homepage/Felt-Flat-roofing-1000x600.jpg';
+
+import cityGuildsLogo from '../assets/logos/CITY-AND-GUILDS-LOGO-JPG-300x150.jpg';
+import chasLogo from '../assets/logos/C.H.A.S-LOGO-JPG-350x150.jpg';
+import citbLogo from '../assets/logos/CITB-LOGO-JPG-300x150.jpg';
+
+const materialPhotos: Record<string, { src: ImageMetadata; crop?: string }> = {
+  'natural-slate': { src: slatePhoto, crop: 'object-center' },
+  'clay-tiles': { src: matClayPhoto, crop: 'object-center' },
+  'concrete-tiles': { src: matConcretePhoto, crop: 'object-[center_42%]' },
+  'epdm-rubber': { src: matEpdmPhoto, crop: 'object-[center_55%]' },
+  'grp-fibreglass': { src: flatRoofPhoto, crop: 'object-[center_55%]' },
+  'torch-on-felt': { src: matFeltPhoto, crop: 'object-[center_45%]' },
+};
+
+const pitchedMaterials = roofingMaterials.filter((m) => m.category === 'pitched');
+const flatMaterials = roofingMaterials.filter((m) => m.category === 'flat');
+
+const servicePhotos: Record<string, { src: ImageMetadata; crop: string }> = {
+  'new-roofs': { src: newRoofsPhoto, crop: 'object-[center_45%]' },
+  'slate-roofing': { src: slatePhoto, crop: 'object-[42%_26%]' },
+  'tiled-roofing': { src: tiledPhoto, crop: 'object-[center_40%]' },
+  'flat-roofs': { src: flatRoofPhoto, crop: 'object-[center_36%]' },
+  'roof-repairs': { src: repairsPhoto, crop: 'object-[center_36%]' },
+  roofline: { src: rooflinePhoto, crop: 'object-[38%_28%]' },
+};
+
+const accreditationLogos: Record<string, ImageMetadata> = {
+  'City & Guilds': cityGuildsLogo,
+  CHAS: chasLogo,
+  CITB: citbLogo,
+};
+
+const heroSlides = [
+  {
+    src: heroRoofPhoto,
+    shortLabel: 'Natural slate roof with twin roof windows',
+    alt: 'Completed natural slate roof slope with twin Velux roof windows, dry ridge tiles and white chimney stack fitted by DS Roofing Cumbria',
+    crop: 'object-[center_26%]',
+  },
+  {
+    src: newRoofsPhoto,
+    shortLabel: 'Multi-pitch stone house natural slate roof',
+    alt: 'Completed multi-pitch natural slate roof on a traditional Cumbrian stone house with conservation skylights, lead valleys and brick chimneys',
+    crop: 'object-[center_38%]',
+  },
+  {
+    src: hippedSlateHeroPhoto,
+    shortLabel: 'Hipped natural slate roof and dry hip ridge',
+    alt: 'Completed multi-tone natural slate hipped roof with crisp mitred courses and mechanically fixed dry hip ridge',
+    crop: 'object-[center_35%]',
+  },
+  {
+    src: matConcretePhoto,
+    shortLabel: 'Charcoal tiled roof and ventilated dry ridge',
+    alt: 'Completed charcoal interlocking concrete tiled roof with straight courses, ventilated dry-ridge system and soil vent flashing',
+    crop: 'object-[center_42%]',
+  },
+  {
+    src: flatRoofPhoto,
+    shortLabel: 'Two-tier seamless GRP fibreglass flat roof',
+    alt: 'Completed two-tier seamless grey GRP fibreglass flat roof with preformed drip trims and stepped lead brickwork flashing',
+    crop: 'object-[center_48%]',
+  },
+];
+
+const { mobile, office } = business.phones;
+---
+
+<BaseLayout
+  title="Roofers in Carlisle & Cumbria | DS Roofing Cumbria Ltd"
+  description="DS Roofing Cumbria Ltd: roofers in Carlisle covering Cumbria and South West Scotland. New roofs, repairs, flat roofs and roofline. Free quotes, 24/7."
+  quoteHref="#quote-form"
+>
+  {/* Hero — completed roof focal crop + compact verified rating & experience line */}
+  <section class="relative isolate overflow-hidden bg-navy-900 text-white">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div
+      class="wrap grid items-center gap-6 py-8 sm:gap-10 sm:py-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-12 lg:py-16"
+    >
+      <div>
+        <p class="flex items-center gap-2.5 text-sm font-semibold text-navy-100 sm:text-base">
+          <span
+            class="inline-block size-2 shrink-0 rounded-[1px] bg-van"
+            aria-hidden="true"
+          ></span>
+          Available 24/7 across Cumbria and South West Scotland
+        </p>
+        <h1 class="mt-3 sm:mt-4">Trusted Roofers in Carlisle &amp; Cumbria</h1>
+        <p class="mt-4 max-w-[34rem] text-base leading-relaxed text-navy-100 sm:text-lg">
+          New roofs, roof repairs, flat roofs and roofline work for homes and businesses. Free,
+          no-obligation quotes and nothing to pay until the job is finished.
+        </p>
+        <p class="mt-3.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-bold text-white">
+          <span class="inline-flex items-center gap-1.5">
+            <svg class="size-4 fill-[#FBBC05]" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.098 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+            </svg>
+            {googleProfile.rating} Google rating ({googleProfile.reviewCount} reviews)
+          </span>
+          <span class="text-white/40" aria-hidden="true">&bull;</span>
+          <span>20+ years&rsquo; experience</span>
+          <span class="text-white/40" aria-hidden="true">&bull;</span>
+          <span>500+ roofs completed</span>
+        </p>
+        <div class="mt-5 flex flex-col gap-3 sm:mt-6 sm:flex-row sm:flex-wrap">
+          <a href={mobile.href} class="btn btn-primary btn-lg whitespace-nowrap">
+            <Icon name="phone" class="size-5 shrink-0" strokeWidth={2.5} />
+            Call {mobile.display}
+          </a>
+          <a href="#quote-form" class="btn btn-light btn-lg whitespace-nowrap">Get a Free Quote</a>
+        </div>
+        <p class="mt-3.5 text-sm text-navy-100">
+          Or call the office:
+          <a href={office.href} class="ml-1 font-bold text-white underline hover:text-[#ff6b76]">
+            {office.display}
+          </a>
+        </p>
+      </div>
+
+      <div
+        class="photo-frame-hero relative aspect-[16/10] overflow-hidden rounded-md bg-navy-950 lg:aspect-[16/11]"
+        data-hero-slideshow
+      >
+        {
+          heroSlides.map((slide, idx) => (
+            <div
+              class={`hero-slideshow-slide ${idx === 0 ? 'is-active' : ''}`}
+              data-hero-slide={idx}
+              aria-hidden={idx === 0 ? 'false' : 'true'}
+            >
+              <ImageSlot
+                src={slide.src}
+                label={slide.shortLabel}
+                alt={slide.alt}
+                class={slide.crop}
+                sizes="(min-width: 1024px) 52vw, 100vw"
+                tone="dark"
+                eager={idx === 0}
+              />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Statistics strip — bold figures above concise labels, zero icons, clean open spacing */}
+  <section
+    aria-label="Key customer statistics"
+    class="border-b border-line bg-white"
+    data-trust-strip
+  >
+    <div class="wrap py-6 sm:py-7">
+      <ul
+        class="grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-3 sm:gap-x-8 xl:grid-cols-6 xl:gap-x-6"
+        data-reveal="support"
+      >
+        {
+          trustBar.map((item) => (
+            <li class="flex flex-col justify-center">
+              <span class="mb-2 block h-0.5 w-5 bg-van" aria-hidden="true"></span>
+              <span
+                class="text-[1.75rem] font-extrabold leading-none tracking-tight text-navy-900 tabular-nums sm:text-[2.125rem]"
+                data-count-to={item.countTo}
+                data-count-decimals={item.decimals ?? 0}
+                data-count-prefix={item.prefix ?? ''}
+                data-count-suffix={item.suffix ?? ''}
+              >
+                {item.stat}
+              </span>
+              <span class="mt-2 text-xs font-semibold leading-snug text-ink-muted sm:text-[13px]">
+                {item.label}
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* Completed Projects Showcase — 4 Strong Projects (Before & After Sliders + Full-Frame Work) */}
+  <section id="recent-work" class="scroll-mt-24 bg-white py-14 sm:py-20">
+    <div class="wrap">
+      <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+        <div class="max-w-2xl">
+          <div data-reveal="heading">
+            <p class="eyebrow mb-2">Completed Work</p>
+            <h2>Finished roofing projects</h2>
+            <div class="ridge-line"></div>
+          </div>
+          <p class="mt-4 text-base text-ink-muted sm:text-lg" data-reveal="support" data-reveal-delay="80">
+            Re-roofs, chimney rebuilds and flat roof installations completed by our Carlisle-based
+            roofers. Drag the red slider on before-and-after pairs or select any project to view the
+            photographs in full.
+          </p>
+        </div>
+        <a
+          href="/gallery/"
+          class="btn btn-outline-dark shrink-0 self-start whitespace-nowrap sm:self-auto"
+          data-reveal="support"
+          data-reveal-delay="110"
+        >
+          View completed projects <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div
+        class="mt-10 grid gap-x-10 gap-y-12 lg:mt-12 lg:grid-cols-2 lg:gap-x-12 lg:gap-y-14"
+        data-reveal-group
+        data-reveal-step="75"
+      >
+        {
+          homepageProjects.map((project) => {
+            const leadPhoto = project.photos[0];
+            const hideOnMobile =
+              project.id === 'grey-tiled-roof-renewal' ||
+              project.id === 'hipped-grey-tile-reroof';
+            return (
+              <article
+                class={`group flex flex-col ${hideOnMobile ? 'hidden md:flex' : ''}`}
+                data-reveal="photo-card"
+              >
+                {project.beforeAfter ? (
+                  <div class="slate-frame">
+                    <div class="slate-frame-inner ba-slider aspect-[4/3]" data-ba-slider>
+                      <div class="reveal-photo absolute inset-0">
+                        <div class="absolute inset-0">
+                          <ImageSlot
+                            src={project.beforeAfter.after.src}
+                            label={`After: ${project.title}`}
+                            alt={project.beforeAfter.after.alt}
+                            class={project.beforeAfter.after.crop ?? 'object-center'}
+                            sizes="(min-width: 1024px) 47vw, 100vw"
+                          />
+                        </div>
+                        <div class="ba-slider-before">
+                          <ImageSlot
+                            src={project.beforeAfter.before.src}
+                            label={`Before: ${project.title}`}
+                            alt={project.beforeAfter.before.alt}
+                            class={project.beforeAfter.before.crop ?? 'object-center'}
+                            sizes="(min-width: 1024px) 47vw, 100vw"
+                          />
+                        </div>
+                      </div>
+
+                      <span class="reveal-ui pointer-events-none absolute left-3 top-3 z-10 rounded-sm bg-navy-900/95 px-2.5 py-1 text-xs font-bold tracking-wide text-white shadow-sm">
+                        Before
+                      </span>
+                      <span class="reveal-ui pointer-events-none absolute right-3 top-3 z-10 rounded-sm bg-van px-2.5 py-1 text-xs font-bold tracking-wide text-white shadow-sm">
+                        After
+                      </span>
+
+                      <input
+                        type="range"
+                        min="4"
+                        max="96"
+                        value="50"
+                        class="ba-slider-range"
+                        data-ba-range
+                        aria-label={`Slide left or right to compare before and after photographs for ${project.title}`}
+                      />
+
+                      <div class="reveal-ui ba-slider-divider" aria-hidden="true">
+                        <span class="ba-slider-knob">
+                          <svg
+                            class="size-5"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2.6"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path d="m9 7-5 5 5 5" />
+                            <path d="m15 7 5 5-5 5" />
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div class="slate-frame">
+                    <button
+                      type="button"
+                      class="slate-frame-inner block aspect-[4/3] w-full cursor-pointer text-left focus-visible:outline-offset-[-3px]"
+                      data-project-open={project.id}
+                      data-viewer-target="home-project-viewer"
+                      aria-label={`Open photo viewer for ${project.title}`}
+                    >
+                      <div class="reveal-photo h-full w-full">
+                        <ImageSlot
+                          src={leadPhoto.src}
+                          label={project.title}
+                          alt={leadPhoto.alt}
+                          class={`hover-photo-zoom ${leadPhoto.crop ?? 'object-center'}`}
+                          sizes="(min-width: 1024px) 47vw, 100vw"
+                        />
+                      </div>
+                      <span class="reveal-ui pointer-events-none absolute bottom-3 right-3 rounded-sm bg-navy-950/90 px-2.5 py-1 text-xs font-extrabold text-white shadow-sm">
+                        {project.photos.length > 1 ? `${project.photos.length} photos` : 'View photo'}
+                      </span>
+                    </button>
+                  </div>
+                )}
+
+                <div class="reveal-caption mt-4 flex flex-1 flex-col justify-between">
+                  <div>
+                    <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <span class="text-xs font-extrabold uppercase tracking-wider text-van">
+                        {project.categoryLabel}
+                      </span>
+                      {project.location && (
+                        <span class="inline-flex items-center gap-1 text-xs font-bold text-ink-muted">
+                          <Icon name="map-pin" class="size-3.5 text-van" />
+                          {project.location}
+                        </span>
+                      )}
+                    </div>
+
+                    <h3 class="mt-1.5 text-xl font-extrabold leading-snug text-navy-900">
+                      {project.title}
+                    </h3>
+
+                    <p class="mt-2 text-sm leading-relaxed text-ink-muted sm:text-[0.95rem]">
+                      {project.summary}
+                    </p>
+                  </div>
+
+                  <div class="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 pt-1 text-sm font-extrabold">
+                    <button
+                      type="button"
+                      class="inline-flex cursor-pointer items-center gap-1.5 text-navy-900 underline decoration-van decoration-2 underline-offset-4 transition-colors duration-180 hover:text-van"
+                      data-project-open={project.id}
+                      data-viewer-target="home-project-viewer"
+                    >
+                      <span>
+                        {project.beforeAfter
+                          ? 'View project photos'
+                          : project.photos.length > 1
+                            ? `View all ${project.photos.length} project photos`
+                            : 'Inspect full photograph'}
+                      </span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+
+                    <a
+                      href={project.serviceHref}
+                      class="text-xs font-bold text-ink-muted transition-colors duration-180 hover:text-navy-900 hover:underline"
+                    >
+                      {project.serviceLabel}
+                    </a>
+                  </div>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div class="mt-10 border-t border-line/80 pt-6 sm:hidden">
+        <a href="/gallery/" class="btn btn-outline-dark w-full">
+          View completed projects <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Services — Full-Width Enlarged 3x2 Angled Slate Roof Showcase (fills ~1 desktop viewport beneath sticky header) */}
+  <section
+    id="services"
+    class="services-showcase w-full border-t border-navy-950 border-b border-b-navy-950 bg-navy-950 text-white"
+  >
+    {/* Compact Section Header Bar */}
+    <div class="relative isolate shrink-0 overflow-hidden border-b border-white/15 bg-navy-900 py-3.5 lg:py-4">
+      <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+      <div class="wrap flex flex-col gap-1.5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+        <div data-reveal="heading">
+          <h2 class="text-white lg:text-[1.95rem]">Roofing services</h2>
+          <div class="ridge-line !mt-2"></div>
+        </div>
+        <p class="max-w-xl text-sm text-navy-100 sm:text-base" data-reveal="support" data-reveal-delay="75">
+          From a missing slate to a complete re-roof, we work on homes and commercial buildings
+          across Cumbria and South West Scotland.
+        </p>
+      </div>
+    </div>
+
+    {/* Cohesive 2-Course Angled Slate Stage */}
+    <div class="roof-deck">
+      {/* Upper Overlapping Course — 3 Angled Roof Slopes */}
+      <div class="roof-course-row roof-course-row--upper" data-reveal-group data-reveal-step="70">
+        {
+          services.slice(0, 3).map((s, idx) => {
+            const focusPolys = [
+              '0,0 34.2,0 32.85,100 0,100',
+              '34.2,0 65.8,0 67.15,100 32.85,100',
+              '65.8,0 100,0 100,100 67.15,100',
+            ];
+            return (
+              <a href={s.href} class={`slate-portal slate-portal--${idx + 1} group`} data-reveal="slate">
+                <div class="slate-portal__media" aria-hidden="true">
+                  <div class="slate-portal__photo">
+                    <ImageSlot
+                      src={servicePhotos[s.slug].src}
+                      label={s.image.label}
+                      alt=""
+                      class={servicePhotos[s.slug].crop}
+                      sizes="(min-width: 1024px) 37vw, (min-width: 640px) 50vw, 100vw"
+                      tone="dark"
+                    />
+                  </div>
+                  <div class="slate-portal__veil"></div>
+                </div>
+                <svg
+                  class="slate-portal__focus"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <polygon
+                    points={focusPolys[idx]}
+                    fill="none"
+                    stroke="#c81e2b"
+                    stroke-width="6"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="slate-portal__content max-w-[26rem]">
+                  <span
+                    class="mb-2.5 block h-0.5 w-7 origin-left bg-van transition-transform duration-200 group-hover:scale-x-[1.65]"
+                    aria-hidden="true"
+                  ></span>
+                  <h3 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-[1.45rem] xl:text-[1.65rem]">
+                    {s.name}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-navy-100 lg:text-[0.95rem] xl:text-base">{s.summary}</p>
+                  <span class="mt-3.5 inline-flex items-center gap-2 text-sm font-extrabold text-white underline decoration-van decoration-2 underline-offset-4 transition-colors duration-200 group-hover:text-[#ff858e] lg:text-[0.95rem]">
+                    View service <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+
+      {/* Lower Overlapping Course — Continues Pitch Seams Cleanly */}
+      <div class="roof-course-row roof-course-row--lower" data-reveal-group data-reveal-step="70" data-reveal-base="60">
+        {
+          services.slice(3, 6).map((s, i) => {
+            const idx = i + 3;
+            const focusPolys = [
+              '0,0 32.85,0 31.5,100 0,100',
+              '32.85,0 67.15,0 68.5,100 31.5,100',
+              '67.15,0 100,0 100,100 68.5,100',
+            ];
+            return (
+              <a href={s.href} class={`slate-portal slate-portal--${idx + 1} group`} data-reveal="slate">
+                <div class="slate-portal__media" aria-hidden="true">
+                  <div class="slate-portal__photo">
+                    <ImageSlot
+                      src={servicePhotos[s.slug].src}
+                      label={s.image.label}
+                      alt=""
+                      class={servicePhotos[s.slug].crop}
+                      sizes="(min-width: 1024px) 37vw, (min-width: 640px) 50vw, 100vw"
+                      tone="dark"
+                    />
+                  </div>
+                  <div class="slate-portal__veil"></div>
+                </div>
+                <svg
+                  class="slate-portal__focus"
+                  viewBox="0 0 100 100"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <polygon
+                    points={focusPolys[i]}
+                    fill="none"
+                    stroke="#c81e2b"
+                    stroke-width="6"
+                    vector-effect="non-scaling-stroke"
+                  />
+                </svg>
+
+                <div class="slate-portal__content max-w-[26rem]">
+                  <span
+                    class="mb-2.5 block h-0.5 w-7 origin-left bg-van transition-transform duration-200 group-hover:scale-x-[1.65]"
+                    aria-hidden="true"
+                  ></span>
+                  <h3 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-[1.45rem] xl:text-[1.65rem]">
+                    {s.name}
+                  </h3>
+                  <p class="mt-2 text-sm leading-relaxed text-navy-100 lg:text-[0.95rem] xl:text-base">{s.summary}</p>
+                  <span class="mt-3.5 inline-flex items-center gap-2 text-sm font-extrabold text-white underline decoration-van decoration-2 underline-offset-4 transition-colors duration-200 group-hover:text-[#ff858e] lg:text-[0.95rem]">
+                    View service <span aria-hidden="true">&rarr;</span>
+                  </span>
+                </div>
+              </a>
+            );
+          })
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Why choose DS Roofing — Open typographic composition */}
+  <section class="bg-white py-12 sm:py-16">
+    <div class="wrap grid items-center gap-8 lg:grid-cols-[1fr_1.4fr_auto] lg:gap-10">
+      <div>
+        <div data-reveal="heading">
+          <p class="eyebrow mb-2">Accredited &amp; Qualified</p>
+          <h2 class="text-navy-900">Why choose DS Roofing</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted" data-reveal="support" data-reveal-delay="80">
+          Qualified, trained and insured roofers with straightforward terms and over 20 years’ experience across Cumbria.
+        </p>
+      </div>
+
+      <ul
+        class="tick-list grid gap-x-8 gap-y-3.5 sm:grid-cols-2 text-sm text-navy-900 font-semibold leading-relaxed"
+        data-reveal="support"
+        data-reveal-delay="85"
+      >
+        {
+          companyHighlights.map((point) => (
+            <li>
+              <span>{point}</span>
+            </li>
+          ))
+        }
+      </ul>
+
+      <ul
+        class="flex flex-wrap items-center gap-4 lg:flex-col lg:items-end"
+        aria-label="Accreditations"
+        data-reveal="support"
+        data-reveal-delay="120"
+      >
+        {
+          accreditations.map((name) => (
+            <li class="h-10 w-24 overflow-hidden opacity-85 transition-opacity hover:opacity-100">
+              <ImageSlot
+                src={accreditationLogos[name]}
+                label={`${name} logo`}
+                alt={`${name} logo`}
+                compact
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* Reviews — Purposeful Navy Section with Open Editorial Composition */}
+  <section class="relative isolate overflow-hidden bg-navy-900 py-12 text-white sm:py-16">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap space-y-8 sm:space-y-10">
+
+      {/* Reviews Header + Inline Google Rating */}
+      <div class="flex flex-col justify-between gap-6 border-b border-white/15 pb-6 lg:flex-row lg:items-end">
+        <div>
+          <div data-reveal="heading">
+            <p class="eyebrow eyebrow--light mb-2">Customer Feedback</p>
+            <h2 class="text-white">What our customers say</h2>
+            <div class="ridge-line"></div>
+          </div>
+          <p class="mt-3.5 text-base text-navy-100" data-reveal="support" data-reveal-delay="80">
+            Verified feedback from homeowners across Carlisle, Cumbria and South West Scotland.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4" data-reveal="support" data-reveal-delay="110">
+          <div class="flex items-center gap-3">
+            <svg class="size-6 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+            </svg>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xl font-extrabold leading-none text-white">
+                  {googleProfile.rating}
+                </span>
+                <div
+                  class="flex items-center gap-0.5 text-[#FBBC05]"
+                  aria-label={`${googleProfile.rating} out of 5 stars on Google`}
+                >
+                  {
+                    Array.from({ length: 5 }).map(() => (
+                      <svg class="size-3.5 fill-current" viewBox="0 0 20 20" aria-hidden="true">
+                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.098 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+                      </svg>
+                    ))
+                  }
+                </div>
+              </div>
+              <p class="mt-0.5 text-xs text-navy-100">
+                {googleProfile.reviewCount} Google reviews
+              </p>
+            </div>
+          </div>
+
+          <a
+            href={googleProfile.url}
+            target="_blank"
+            rel="noopener"
+            class="btn btn-outline-light shrink-0 whitespace-nowrap !min-h-10 !px-3.5 !py-2 !text-sm"
+          >
+            View on Google
+            <span class="sr-only">(opens in a new tab)</span>
+          </a>
+          <a
+            href="/reviews/"
+            class="btn btn-primary shrink-0 whitespace-nowrap !min-h-10 !px-3.5 !py-2 !text-sm"
+          >
+            Read all reviews
+          </a>
+        </div>
+      </div>
+
+      {/* Google-style review cards (component: src/components/GoogleReviewCard.astro) */}
+      <ul class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4" data-reveal-group data-reveal-step="70">
+        {
+          reviews.map((review) => (
+            <li data-reveal>
+              <GoogleReviewCard review={review} />
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  {/* Roofing Materials Comparison — Pitched & Flat Tabs + Expandable Material Details */}
+  <section id="materials" class="scroll-mt-24 border-b border-line bg-mist py-12 sm:py-16" data-materials-tabs>
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <div data-reveal="heading">
+          <p class="eyebrow">Material comparison</p>
+          <h2 class="mt-2">Compare roofing materials</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <p class="mt-3.5 text-base text-ink-muted sm:text-lg" data-reveal="support" data-reveal-delay="80">
+          Compare pitched and flat systems DS Roofing installs. Expand any row for weight, durability
+          and practical limitations.
+        </p>
+      </div>
+
+      <div class="mat-shell mt-7" data-reveal data-reveal-delay="100">
+
+        {/* Category Tabs */}
+        <div class="mat-tabs" role="tablist" aria-label="Roofing material categories">
+          <button
+            type="button"
+            id="mat-tab-pitched"
+            class="mat-tab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="mat-panel-pitched"
+            tabindex="0"
+            data-mat-tab="pitched"
+          >
+            Pitched roofs
+          </button>
+          <button
+            type="button"
+            id="mat-tab-flat"
+            class="mat-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="mat-panel-flat"
+            tabindex="-1"
+            data-mat-tab="flat"
+          >
+            Flat roofs
+          </button>
+        </div>
+
+        {/* Panels for Pitched & Flat Roofs */}
+        {
+          [
+            { key: 'pitched', list: pitchedMaterials, active: true },
+            { key: 'flat', list: flatMaterials, active: false },
+          ].map((group) => (
+            <div
+              id={`mat-panel-${group.key}`}
+              role="tabpanel"
+              aria-labelledby={`mat-tab-${group.key}`}
+              hidden={!group.active}
+              data-mat-panel={group.key}
+            >
+              {/* Desktop 4-Column Header + Details Action */}
+              <div class="mat-col-head hidden px-5 py-3.5 md:grid md:grid-cols-[1.55fr_1fr_0.7fr_1.45fr_6.5rem] md:items-center md:gap-4 lg:px-6">
+                <span>Material</span>
+                <span>Typical lifespan</span>
+                <span>Relative cost</span>
+                <span>Best suited to</span>
+                <span class="sr-only">Details</span>
+              </div>
+
+              <ul class="divide-y divide-line">
+                {
+                  group.list.map((mat) => {
+                    const photo = materialPhotos[mat.id];
+                    const detailId = `mat-detail-${mat.id}`;
+                    return (
+                      <li class="mat-row">
+                        {/* Main Row: Responsive Grid on Desktop / Compact Scannable Stack on Mobile */}
+                        <div class="px-4 py-4 sm:px-5 lg:px-6">
+                          {/* Desktop View */}
+                          <div class="hidden md:grid md:grid-cols-[1.55fr_1fr_0.7fr_1.45fr_6.5rem] md:items-center md:gap-4">
+                            <div class="flex items-center gap-3.5">
+                              <div class="aspect-[4/3] w-16 shrink-0 overflow-hidden rounded-sm border border-line bg-navy-950">
+                                <ImageSlot
+                                  src={photo.src}
+                                  label={mat.name}
+                                  alt={mat.imageAlt}
+                                  class={photo.crop ?? 'object-center'}
+                                  sizes="80px"
+                                  tone="dark"
+                                />
+                              </div>
+                              <span class="text-base font-extrabold text-navy-900 lg:text-[1.0625rem]">
+                                {mat.name}
+                              </span>
+                            </div>
+
+                            <span class="text-base font-extrabold text-navy-900 tabular-nums lg:text-[1.0625rem]">
+                              {mat.lifespan}
+                            </span>
+
+                            <span class="text-base font-extrabold tracking-wide text-navy-900">
+                              {mat.cost}
+                            </span>
+
+                            <span class="text-sm font-medium text-ink-muted">{mat.bestFor}</span>
+
+                            <div class="flex justify-end">
+                              <button
+                                type="button"
+                                class="mat-details-btn"
+                                aria-expanded="false"
+                                aria-controls={detailId}
+                                data-mat-toggle={detailId}
+                              >
+                                Details
+                                <Icon name="chevron-down" class="size-3.5 transition-transform duration-150" />
+                              </button>
+                            </div>
+                          </div>
+
+                          {/* Mobile View: Compact Rows with Labelled Values (Zero Horizontal Scrolling) */}
+                          <div class="space-y-3 md:hidden">
+                            <div class="flex items-center justify-between gap-3">
+                              <div class="flex min-w-0 items-center gap-3">
+                                <div class="aspect-[4/3] w-14 shrink-0 overflow-hidden rounded-sm border border-line bg-navy-950">
+                                  <ImageSlot
+                                    src={photo.src}
+                                    label={mat.name}
+                                    alt={mat.imageAlt}
+                                    class={photo.crop ?? 'object-center'}
+                                    sizes="70px"
+                                    tone="dark"
+                                  />
+                                </div>
+                                <span class="text-base font-extrabold text-navy-900">
+                                  {mat.name}
+                                </span>
+                              </div>
+                              <button
+                                type="button"
+                                class="mat-details-btn shrink-0"
+                                aria-expanded="false"
+                                aria-controls={detailId}
+                                data-mat-toggle={detailId}
+                              >
+                                Details
+                                <Icon name="chevron-down" class="size-3.5 transition-transform duration-150" />
+                              </button>
+                            </div>
+
+                            <dl class="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line/70 pt-2.5 text-sm">
+                              <div>
+                                <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-ink-muted">
+                                  Typical lifespan
+                                </dt>
+                                <dd class="mt-0.5 text-base font-extrabold text-navy-900 tabular-nums">
+                                  {mat.lifespan}
+                                </dd>
+                              </div>
+                              <div>
+                                <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-ink-muted">
+                                  Relative cost
+                                </dt>
+                                <dd class="mt-0.5 text-base font-extrabold text-navy-900">
+                                  {mat.cost}
+                                </dd>
+                              </div>
+                              <div class="col-span-2">
+                                <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-ink-muted">
+                                  Best suited to
+                                </dt>
+                                <dd class="mt-0.5 font-medium text-ink">{mat.bestFor}</dd>
+                              </div>
+                            </dl>
+                          </div>
+                        </div>
+
+                        {/* Expandable Details Drawer: Weight, Durability & Main Limitation */}
+                        <div
+                          id={detailId}
+                          hidden
+                          class="border-t border-line bg-[#f8fafc] px-4 py-4 sm:px-6"
+                          data-mat-detail
+                        >
+                          <dl class="grid gap-4 text-sm sm:grid-cols-3">
+                            <div>
+                              <dt class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+                                Weight
+                              </dt>
+                              <dd class="mt-1 font-bold text-ink">{mat.weight}</dd>
+                            </div>
+
+                            <div>
+                              <dt class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+                                Durability
+                              </dt>
+                              <dd class="mt-1 space-y-1">
+                                <div class="flex items-center gap-2">
+                                  <span class="dur-ticks" aria-hidden="true">
+                                    {
+                                      [1, 2, 3, 4].map((step) => (
+                                        <span
+                                          class={`dur-tick ${step <= mat.durabilityTicks ? 'is-filled' : ''}`}
+                                        />
+                                      ))
+                                    }
+                                  </span>
+                                  <span class="font-extrabold text-navy-900">
+                                    {mat.durabilityLevel}
+                                  </span>
+                                </div>
+                                <p class="text-xs leading-snug text-ink-muted">{mat.durabilityNote}</p>
+                              </dd>
+                            </div>
+
+                            <div>
+                              <dt class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+                                Main limitation
+                              </dt>
+                              <dd class="mt-1 leading-snug text-ink-muted">{mat.limitation}</dd>
+                            </div>
+                          </dl>
+                        </div>
+                      </li>
+                    );
+                  })
+                }
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+
+      {/* Cost Key, General Guidance Disclaimer & Help Me Choose CTA */}
+      <div class="mt-5 flex flex-col gap-4 border-t border-line/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <p class="max-w-3xl text-xs leading-relaxed text-ink-muted sm:text-sm">
+          <strong class="font-extrabold text-navy-900">Cost guide:</strong>{' '}
+          <span class="font-bold text-navy-900">&pound;</span> Budget-friendly &middot;{' '}
+          <span class="font-bold text-navy-900">&pound;&pound;</span> Mid-range &middot;{' '}
+          <span class="font-bold text-navy-900">&pound;&pound;&pound;</span> Higher investment. Lifespans,
+          weights and relative costs are general guidance rather than guarantees &mdash; suitability
+          depends on roof pitch, deck condition and specification.
+        </p>
+
+        <a
+          href="#quote-form"
+          class="btn btn-primary shrink-0 self-start whitespace-nowrap sm:self-auto"
+        >
+          Help me choose <span aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* Areas covered — Dominant Cumbria Map with Muted Neighbouring Regions */}
+  <section class="py-12 sm:py-16" data-coverage-radar>
+    <div class="wrap grid gap-8 lg:grid-cols-[0.82fr_1.18fr] lg:items-center lg:gap-12">
+      <div>
+        <div data-reveal="heading">
+          <p class="eyebrow">Areas we cover</p>
+          <h2 class="mt-2">Roofing across Cumbria</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <div data-reveal="support" data-reveal-delay="80">
+          <p class="mt-4 max-w-xl text-base text-ink-muted sm:text-lg">
+            We&rsquo;re based in Carlisle and cover all of Cumbria, with South West Scotland and
+            neighbouring border areas ({areas.radius}). That includes{' '}
+            {areas.borderTowns.join(', ')}, and other areas considered on request.
+          </p>
+          <p class="mt-4 flex items-center gap-2 text-base font-bold text-navy-900">
+            <Icon name="map-pin" class="size-5 shrink-0 text-van" />
+            All of Cumbria &amp; South West Scotland
+          </p>
+          <a href="/areas-covered/" class="btn btn-outline-dark mt-6 whitespace-nowrap">
+            See the areas we cover
+          </a>
+        </div>
+      </div>
+
+      <div class="grid items-center gap-6 sm:grid-cols-[1.15fr_0.85fr]">
+        <div class="flex items-center justify-center" data-reveal data-reveal-delay="80">
+          <CoverageMap idPrefix="home-map" />
+        </div>
+
+        {/* Linked Town Selector Stack */}
+        <ul
+          class="grid grid-cols-2 gap-2.5 sm:grid-cols-1"
+          aria-label="Main towns we cover"
+          data-reveal="support"
+          data-reveal-delay="105"
+        >
+          {
+            areas.towns.map((town, idx) => {
+              const slug = slugify(town);
+              return (
+                <li>
+                  <a
+                    href={`/areas-covered/#${slug}`}
+                    data-town-pill={slug}
+                    data-town-label={town}
+                    class={`town-pill flex items-center justify-between rounded-md px-3.5 py-2.5 text-base font-extrabold ${idx === 0 ? 'is-active' : ''}`}
+                  >
+                    <span>{town}</span>
+                    <span class="town-pill-arrow text-sm" aria-hidden="true">&rarr;</span>
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {/* FAQs */}
+  <section class="border-t border-line bg-mist py-12 sm:py-16">
+    <div class="wrap grid gap-8 lg:grid-cols-[0.85fr_1.15fr] lg:gap-14">
+      <div>
+        <div data-reveal="heading">
+          <h2>Frequently asked questions</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <p class="mt-4 max-w-md text-base text-ink-muted sm:text-lg" data-reveal="support" data-reveal-delay="80">
+          Can't see your question? Call us on
+          <a href={mobile.href} class="whitespace-nowrap font-bold text-ink underline"
+            >{mobile.display}</a
+          > or
+          <a href={office.href} class="whitespace-nowrap font-bold text-ink underline"
+            >{office.display}</a
+          >.
+        </p>
+      </div>
+      <div class="divide-y divide-line border-y border-line" data-faq-list data-reveal="support" data-reveal-delay="85">
+        {
+          faqs.map((faq, index) => (
+            <details class="faq" name="ds-faq" open={index === 0}>
+              <summary class="flex cursor-pointer items-center justify-between gap-5 py-4 text-lg font-bold sm:text-xl">
+                {faq.q}
+                <span class="faq-icon" aria-hidden="true" />
+              </summary>
+              <p class="max-w-[60ch] pb-5 text-base text-ink-muted sm:text-lg">{faq.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  {/* Final call to action and quote form */}
+  <QuoteBand />
+
+  {/* Accessible Multi-Photo Project Viewer */}
+  <ProjectViewer projects={homepageProjects} viewerId="home-project-viewer" />
+
+  <script>
+    // Exclusive hover-to-open FAQ accordion (guards against layout-shift cascade under stationary cursor)
+    const faqList = document.querySelector('[data-faq-list]');
+    if (faqList) {
+      const faqItems = Array.from(faqList.querySelectorAll<HTMLDetailsElement>('details.faq'));
+      const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      let hoverLockUntil = 0;
+      let lastX = -1;
+      let lastY = -1;
+
+      if (canHover) {
+        faqList.addEventListener(
+          'pointermove',
+          (e) => {
+            lastX = e.clientX;
+            lastY = e.clientY;
+          },
+          { passive: true }
+        );
+      }
+
+      function openOnly(target: HTMLDetailsElement, fromHover = false) {
+        if (target.open) return;
+        if (fromHover) {
+          if (performance.now() < hoverLockUntil) return;
+          hoverLockUntil = performance.now() + 200;
+        }
+        faqItems.forEach((item) => {
+          if (item !== target && item.open) item.open = false;
+        });
+        target.open = true;
+      }
+
+      faqItems.forEach((item) => {
+        if (canHover) {
+          let enterX = -1;
+          let enterY = -1;
+          item.addEventListener('pointerenter', (e) => {
+            enterX = e.clientX;
+            enterY = e.clientY;
+            if (performance.now() < hoverLockUntil && Math.hypot(enterX - lastX, enterY - lastY) < 2) {
+              return;
+            }
+            openOnly(item, true);
+          });
+        }
+        item.addEventListener('toggle', () => {
+          if (item.open) {
+            faqItems.forEach((other) => {
+              if (other !== item && other.open) other.open = false;
+            });
+          }
+        });
+      });
+    }
+
+    // 0. Trust Strip Animated Count-Up
+    const trustStrip = document.querySelector('[data-trust-strip]');
+    if (trustStrip && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const counters = Array.from(trustStrip.querySelectorAll<HTMLElement>('[data-count-to]'));
+      let started = false;
+
+      const runCounters = () => {
+        if (started) return;
+        started = true;
+        const duration = 750;
+        const startTime = performance.now();
+
+        const tick = (now: number) => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+
+          counters.forEach((el) => {
+            const target = Number(el.dataset.countTo);
+            if (Number.isNaN(target)) return;
+            const decimals = Number(el.dataset.countDecimals || '0');
+            const prefix = el.dataset.countPrefix || '';
+            const suffix = el.dataset.countSuffix || '';
+            const current = target * eased;
+            const formatted =
+              decimals > 0 ? current.toFixed(decimals) : Math.round(current).toString();
+            el.textContent = `${prefix}${formatted}${suffix}`;
+          });
+
+          if (progress < 1) {
+            requestAnimationFrame(tick);
+          }
+        };
+
+        requestAnimationFrame(tick);
+      };
+
+      const checkVisibleOrPast = () => {
+        const rect = trustStrip.getBoundingClientRect();
+        if (rect.top <= (window.innerHeight || 900) * 0.96) {
+          runCounters();
+          return true;
+        }
+        return false;
+      };
+
+      if (!checkVisibleOrPast()) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((e) => e.isIntersecting) || checkVisibleOrPast()) {
+              runCounters();
+              observer.disconnect();
+            }
+          },
+          { threshold: 0.1 }
+        );
+        observer.observe(trustStrip);
+      }
+    }
+
+    // 0b. Sync sticky header height for the desktop Services showcase
+    const servicesSection = document.getElementById('services');
+    const stickyHeader = document.querySelector('header');
+    if (servicesSection && stickyHeader) {
+      const syncStickyHeight = () => {
+        const h = Math.round(stickyHeader.getBoundingClientRect().height);
+        if (h > 0) servicesSection.style.setProperty('--sticky-h', `${h}px`);
+      };
+      syncStickyHeight();
+      window.addEventListener('resize', syncStickyHeight, { passive: true });
+    }
+
+    // 0c. Hero Completed Work Slideshow (5s hold, 800ms crossfade, reduced-motion aware)
+    const heroSlideshow = document.querySelector<HTMLElement>('[data-hero-slideshow]');
+    if (heroSlideshow) {
+      const slides = Array.from(heroSlideshow.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+      let activeIdx = 0;
+      let timerId: number | null = null;
+      const HOLD_MS = 5000;
+
+      const preloadSlide = (idx: number) => {
+        const img = slides[idx]?.querySelector<HTMLImageElement>('img');
+        if (img && img.loading === 'lazy') img.loading = 'eager';
+      };
+
+      const goToSlide = (nextIdx: number) => {
+        const normalized = ((nextIdx % slides.length) + slides.length) % slides.length;
+        preloadSlide(normalized);
+        preloadSlide((normalized + 1) % slides.length);
+
+        slides.forEach((slide, idx) => {
+          const active = idx === normalized;
+          slide.classList.toggle('is-active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+        });
+
+        activeIdx = normalized;
+      };
+
+      const stopTimer = () => {
+        if (timerId !== null) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+      };
+
+      const startTimer = () => {
+        stopTimer();
+        if (reducedMotionQuery.matches || slides.length < 2) return;
+        preloadSlide((activeIdx + 1) % slides.length);
+        timerId = window.setInterval(() => {
+          goToSlide(activeIdx + 1);
+        }, HOLD_MS);
+      };
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopTimer();
+        else startTimer();
+      });
+
+      reducedMotionQuery.addEventListener('change', (e) => {
+        if (e.matches) stopTimer();
+        else startTimer();
+      });
+
+      startTimer();
+    }
+
+    // 1. Before / After Interactive Wipe Sliders
+    document.querySelectorAll<HTMLElement>('[data-ba-slider]').forEach((slider) => {
+      const range = slider.querySelector<HTMLInputElement>('[data-ba-range]');
+      if (!range) return;
+      const updatePos = () => {
+        slider.style.setProperty('--pos', `${range.value}%`);
+      };
+      range.addEventListener('input', updatePos);
+      updatePos();
+    });
+
+    // 2. Materials Comparison Tabs + Expandable Material Details
+    const matRoot = document.querySelector('[data-materials-tabs]');
+    if (matRoot) {
+      const tabs = Array.from(matRoot.querySelectorAll<HTMLButtonElement>('[data-mat-tab]'));
+      const panels = Array.from(matRoot.querySelectorAll<HTMLElement>('[data-mat-panel]'));
+      const toggles = Array.from(matRoot.querySelectorAll<HTMLButtonElement>('[data-mat-toggle]'));
+
+      function selectTab(key: string, moveFocus = false) {
+        tabs.forEach((tab) => {
+          const isMatch = tab.dataset.matTab === key;
+          tab.setAttribute('aria-selected', String(isMatch));
+          tab.tabIndex = isMatch ? 0 : -1;
+          if (isMatch && moveFocus) tab.focus();
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.matPanel !== key;
+        });
+        document.dispatchEvent(new CustomEvent('ds:reveal-refresh', { detail: { root: matRoot } }));
+      }
+
+      tabs.forEach((tab, idx) => {
+        tab.addEventListener('click', () => {
+          if (tab.dataset.matTab) selectTab(tab.dataset.matTab);
+        });
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx: number | null = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          else if (e.key === 'Home') nextIdx = 0;
+          else if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            const key = tabs[nextIdx]?.dataset.matTab;
+            if (key) selectTab(key, true);
+          }
+        });
+      });
+
+      toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetId = btn.dataset.matToggle;
+          if (!targetId) return;
+          const panel = document.getElementById(targetId);
+          if (!panel) return;
+          const nextOpen = panel.hidden;
+          panel.hidden = !nextOpen;
+          matRoot
+            .querySelectorAll<HTMLButtonElement>(`[data-mat-toggle="${targetId}"]`)
+            .forEach((pairBtn) => pairBtn.setAttribute('aria-expanded', String(nextOpen)));
+        });
+      });
+    }
+
+    // 3. Cumbria Coverage Map <-> Town Pill Sync (straight arrow appears cleanly on hover/focus/click)
+    const radarRoot = document.querySelector('[data-coverage-radar]');
+    if (radarRoot) {
+      const nodes = Array.from(radarRoot.querySelectorAll<SVGGElement>('[data-radar-town]'));
+      const pills = Array.from(radarRoot.querySelectorAll<HTMLElement>('[data-town-pill]'));
+      let selectedTown = 'carlisle';
+
+      function activateTown(slug: string) {
+        nodes.forEach((n) => n.classList.toggle('is-active', n.dataset.radarTown === slug));
+        pills.forEach((p) => p.classList.toggle('is-active', p.dataset.townPill === slug));
+      }
+
+      nodes.forEach((node) => {
+        const slug = node.dataset.radarTown;
+        if (!slug) return;
+        node.addEventListener('mouseenter', () => activateTown(slug));
+        node.addEventListener('mouseleave', () => activateTown(selectedTown));
+        node.addEventListener('click', () => {
+          selectedTown = slug;
+          activateTown(slug);
+        });
+      });
+
+      pills.forEach((pill) => {
+        const slug = pill.dataset.townPill;
+        if (!slug) return;
+        pill.addEventListener('mouseenter', () => activateTown(slug));
+        pill.addEventListener('mouseleave', () => activateTown(selectedTown));
+        pill.addEventListener('focusin', () => activateTown(slug));
+      });
+    }
+  </script>
+</BaseLayout>

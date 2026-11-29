@@ -1,0 +1,506 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import ProjectViewer from '../components/ProjectViewer.astro';
+import { business } from '../data/site';
+import {
+  projects,
+  featuredProject,
+  gridProjects,
+  projectFilters,
+  type ProjectCategory,
+} from '../data/projects';
+
+const { mobile } = business.phones;
+
+const filterCounts: Record<'all' | ProjectCategory, number> = {
+  all: gridProjects.length,
+  slate: gridProjects.filter((p) => p.category === 'slate').length,
+  tiled: gridProjects.filter((p) => p.category === 'tiled').length,
+  flat: gridProjects.filter((p) => p.category === 'flat').length,
+  repairs: gridProjects.filter((p) => p.category === 'repairs').length,
+  roofline: gridProjects.filter((p) => p.category === 'roofline').length,
+};
+---
+
+<BaseLayout
+  title="Completed Roofing Projects | DS Roofing Cumbria Ltd"
+  description="Completed slate and tiled re-roofs, GRP and felt flat roofs, chimney rebuilds, leadwork and uPVC roofline by DS Roofing Cumbria Ltd across Cumbria and South West Scotland."
+  quoteHref="#quote-form"
+>
+  {/* 1. Compact Navy Slate Introduction */}
+  <section class="relative isolate overflow-hidden bg-navy-900 py-9 text-white sm:py-12">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="mb-3.5 text-sm font-semibold text-navy-100">
+        <a href="/" class="transition-colors hover:text-white hover:underline">Home</a>
+        <span class="mx-2 text-white/40" aria-hidden="true">/</span>
+        <span class="text-white">Completed projects</span>
+      </nav>
+      <p class="eyebrow eyebrow--light">Completed Work</p>
+      <h1 class="mt-2">Our completed roofing projects</h1>
+      <p class="mt-3.5 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-lg">
+        Slate and tiled re-roofs, seamless GRP and felt flat roofs, chimney rebuilds, leadwork and
+        uPVC roofline completed across Cumbria and South West Scotland.
+      </p>
+    </div>
+  </section>
+
+  {/* 2. Prominent Featured Project (3 Grouped Photographs of the Same Cottage) */}
+  <section class="border-b border-line bg-white py-10 sm:py-14" data-featured-project>
+    <div class="wrap grid gap-8 lg:grid-cols-[1.24fr_0.76fr] lg:items-center lg:gap-12">
+      <div>
+        <div class="slate-frame">
+          <button
+            type="button"
+            class="slate-frame-inner group block aspect-[16/10] w-full cursor-pointer text-left focus-visible:outline-offset-[-3px]"
+            data-project-open={featuredProject.id}
+            data-photo-index="0"
+            data-viewer-target="main-project-viewer"
+            data-featured-open
+            aria-label={`Open photo viewer for ${featuredProject.title}`}
+          >
+            {
+              featuredProject.photos.map((photo, idx) => (
+                <div
+                  class={`absolute inset-0 transition-opacity duration-180 ${idx === 0 ? 'opacity-100' : 'pointer-events-none opacity-0'}`}
+                  data-featured-slide={idx}
+                >
+                  <ImageSlot
+                    src={photo.src}
+                    label={`${featuredProject.title} — ${photo.shortLabel ?? `photo ${idx + 1}`}`}
+                    alt={photo.alt}
+                    class={`hover-photo-zoom ${photo.crop ?? 'object-center'}`}
+                    sizes="(min-width: 1024px) 58vw, 100vw"
+                    eager={idx === 0}
+                    tone="dark"
+                  />
+                </div>
+              ))
+            }
+
+            {featuredProject.photos[0].stage && (
+              <span
+                data-featured-stage-badge
+                class="pointer-events-none absolute left-3 top-3 z-10 rounded-sm bg-navy-950/90 px-2.5 py-1 text-xs font-extrabold tracking-wide text-white shadow-sm"
+              >
+                {featuredProject.photos[0].stage}
+              </span>
+            )}
+            <span class="pointer-events-none absolute bottom-3 right-3 z-10 rounded-sm bg-navy-950/90 px-3 py-1 text-xs font-extrabold text-white shadow-sm transition-colors group-hover:bg-van">
+              Inspect full size ({featuredProject.photos.length} photos)
+            </span>
+          </button>
+        </div>
+
+        <p
+          data-featured-caption
+          class="mt-3 text-xs font-semibold leading-relaxed text-ink-muted sm:text-sm"
+        >
+          {featuredProject.photos[0].caption}
+        </p>
+
+        {/* Grouped Job Angle Switcher */}
+        <div
+          class="mt-3 flex flex-wrap items-center gap-2"
+          role="group"
+          aria-label="Select photograph view for featured project"
+        >
+          {
+            featuredProject.photos.map((photo, idx) => (
+              <button
+                type="button"
+                data-featured-pick={idx}
+                data-caption={photo.caption}
+                data-stage={photo.stage ?? ''}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+                class={`cursor-pointer rounded-sm border px-3 py-1.5 text-xs font-extrabold transition-colors duration-180 ${
+                  idx === 0
+                    ? 'border-navy-900 bg-navy-900 text-white'
+                    : 'border-line bg-mist text-navy-900 hover:border-navy-900 hover:bg-white'
+                }`}
+              >
+                {idx + 1}. {photo.shortLabel ?? `Photo ${idx + 1}`}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div>
+        <div data-reveal="heading">
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span class="eyebrow">Featured Project &bull; {featuredProject.categoryLabel}</span>
+            {featuredProject.location && (
+              <span class="inline-flex items-center gap-1 text-xs font-bold text-ink-muted">
+                <Icon name="map-pin" class="size-3.5 text-van" />
+                {featuredProject.location}
+              </span>
+            )}
+          </div>
+          <h2 class="mt-2 text-navy-900">{featuredProject.title}</h2>
+          <div class="ridge-line"></div>
+        </div>
+
+        <div data-reveal="support" data-reveal-delay="80">
+          <p class="mt-4 text-base leading-relaxed text-ink-muted">
+            {featuredProject.summary}
+          </p>
+
+          {featuredProject.highlights && (
+            <ul class="tick-list mt-5 space-y-2.5 text-sm font-semibold text-navy-900">
+              {featuredProject.highlights.map((item) => <li>{item}</li>)}
+            </ul>
+          )}
+
+          <div class="mt-7 flex flex-wrap items-center gap-4">
+            <button
+              type="button"
+              class="btn btn-dark cursor-pointer whitespace-nowrap"
+              data-project-open={featuredProject.id}
+              data-photo-index="0"
+              data-viewer-target="main-project-viewer"
+            >
+              View all {featuredProject.photos.length} photos <span aria-hidden="true">&rarr;</span>
+            </button>
+            <a
+              href={featuredProject.serviceHref}
+              class="text-sm font-extrabold text-navy-900 underline decoration-van decoration-2 underline-offset-4 transition-colors hover:text-van"
+            >
+              {featuredProject.serviceLabel} service &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. Service Filters + Balanced Grid of Remaining Completed Projects */}
+  <section id="project-grid" class="bg-white py-12 sm:py-16" data-projects-root>
+    <div class="wrap">
+      <div class="flex flex-col gap-4 border-b border-line pb-6 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <div data-reveal="heading">
+            <p class="eyebrow">Browse by service</p>
+            <h2 class="mt-1.5 text-navy-900">More completed work</h2>
+          </div>
+          <p
+            data-filter-status
+            aria-live="polite"
+            class="mt-2 text-sm font-semibold text-ink-muted"
+          >
+            Showing all {gridProjects.length} projects across slate, tile, flat roofing, repairs and roofline.
+          </p>
+        </div>
+
+        <div
+          class="flex flex-wrap gap-2"
+          role="toolbar"
+          aria-label="Filter completed projects by roofing service"
+        >
+          {
+            projectFilters.map((filter, idx) => (
+              <button
+                type="button"
+                class="project-filter-btn"
+                data-project-filter={filter.key}
+                data-filter-label={filter.label}
+                aria-pressed={idx === 0 ? 'true' : 'false'}
+              >
+                <span>{filter.label}</span>
+                <span class="project-filter-count">({filterCounts[filter.key]})</span>
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <ul
+        class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-3"
+        data-reveal-group
+        data-reveal-step="65"
+        data-reveal-cap="3"
+      >
+        {
+          gridProjects.map((project) => {
+            const leadPhoto = project.photos[0];
+            return (
+              <li
+                class="flex"
+                data-project-item={project.category}
+                data-project-id={project.id}
+                data-reveal="photo-card"
+              >
+                <article class="group flex w-full flex-col">
+                  {project.beforeAfter ? (
+                    <div class="slate-frame">
+                      <div class="slate-frame-inner ba-slider aspect-[4/3]" data-ba-slider>
+                        <div class="reveal-photo absolute inset-0">
+                          <div class="absolute inset-0">
+                            <ImageSlot
+                              src={project.beforeAfter.after.src}
+                              label={`After: ${project.title}`}
+                              alt={project.beforeAfter.after.alt}
+                              class={project.beforeAfter.after.crop ?? 'object-center'}
+                              sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
+                            />
+                          </div>
+                          <div class="ba-slider-before">
+                            <ImageSlot
+                              src={project.beforeAfter.before.src}
+                              label={`Before: ${project.title}`}
+                              alt={project.beforeAfter.before.alt}
+                              class={project.beforeAfter.before.crop ?? 'object-center'}
+                              sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
+                            />
+                          </div>
+                        </div>
+
+                        <span class="reveal-ui pointer-events-none absolute left-2.5 top-2.5 z-10 rounded-sm bg-navy-900/95 px-2 py-0.5 text-xs font-bold text-white shadow-sm">
+                          Before
+                        </span>
+                        <span class="reveal-ui pointer-events-none absolute right-2.5 top-2.5 z-10 rounded-sm bg-van px-2 py-0.5 text-xs font-bold text-white shadow-sm">
+                          After
+                        </span>
+
+                        <input
+                          type="range"
+                          min="4"
+                          max="96"
+                          value="50"
+                          class="ba-slider-range"
+                          data-ba-range
+                          aria-label={`Slide left or right to compare before and after photographs for ${project.title}`}
+                        />
+
+                        <div class="reveal-ui ba-slider-divider" aria-hidden="true">
+                          <span class="ba-slider-knob">
+                            <svg
+                              class="size-5"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2.6"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="m9 7-5 5 5 5" />
+                              <path d="m15 7 5 5-5 5" />
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div class="slate-frame">
+                      <button
+                        type="button"
+                        class="slate-frame-inner block aspect-[4/3] w-full cursor-pointer text-left focus-visible:outline-offset-[-3px]"
+                        data-project-open={project.id}
+                        data-viewer-target="main-project-viewer"
+                        aria-label={`Open photo viewer for ${project.title}`}
+                      >
+                        <div class="reveal-photo h-full w-full">
+                          <ImageSlot
+                            src={leadPhoto.src}
+                            label={project.title}
+                            alt={leadPhoto.alt}
+                            class={`hover-photo-zoom ${leadPhoto.crop ?? 'object-center'}`}
+                            sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 100vw"
+                          />
+                        </div>
+                        <span class="reveal-ui pointer-events-none absolute bottom-2.5 right-2.5 rounded-sm bg-navy-950/90 px-2.5 py-1 text-xs font-extrabold text-white shadow-sm transition-colors group-hover:bg-van">
+                          {project.photos.length > 1 ? `${project.photos.length} photos` : 'View photo'}
+                        </span>
+                      </button>
+                    </div>
+                  )}
+
+                  {/* Supporting information kept outside the photograph */}
+                  <div class="reveal-caption mt-4 flex flex-1 flex-col justify-between">
+                    <div>
+                      <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-van">
+                          {project.categoryLabel}
+                        </span>
+                        {project.location && (
+                          <span class="inline-flex items-center gap-1 text-xs font-bold text-ink-muted">
+                            <Icon name="map-pin" class="size-3.5 text-van" />
+                            {project.location}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 class="mt-1.5 text-lg font-extrabold leading-snug text-navy-900">
+                        {project.title}
+                      </h3>
+
+                      <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                        {project.summary}
+                      </p>
+                    </div>
+
+                    <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2 pt-1 text-xs font-extrabold">
+                      <button
+                        type="button"
+                        class="inline-flex cursor-pointer items-center gap-1 text-sm font-extrabold text-navy-900 underline decoration-van decoration-2 underline-offset-4 transition-colors duration-180 hover:text-van"
+                        data-project-open={project.id}
+                        data-viewer-target="main-project-viewer"
+                      >
+                        <span>
+                          {project.beforeAfter
+                            ? 'View project photos'
+                            : project.photos.length > 1
+                              ? `View ${project.photos.length} photos`
+                              : 'View project'}
+                        </span>
+                        <span aria-hidden="true">&rarr;</span>
+                      </button>
+
+                      <a
+                        href={project.serviceHref}
+                        class="font-bold text-ink-muted transition-colors duration-180 hover:text-navy-900 hover:underline"
+                      >
+                        {project.serviceLabel}
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      {/* 4. Short Enquiry Invitation Linking to the Guided Quote Form */}
+      <div
+        class="mt-14 flex flex-col gap-5 border-t border-line pt-10 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:pt-12"
+        data-reveal="support"
+      >
+        <div class="max-w-xl">
+          <p class="eyebrow">Free Roof Inspection</p>
+          <h2 class="mt-1.5 text-2xl text-navy-900 sm:text-[1.85rem]">Planning something similar?</h2>
+          <p class="mt-2 text-base leading-relaxed text-ink-muted">
+            Tell us what your roof needs using the guided quote form below — with no call-out fee and
+            nothing to pay until the work is finished.
+          </p>
+        </div>
+
+        <div class="flex shrink-0 flex-wrap items-center gap-3">
+          <a href="#quote-form" class="btn btn-primary whitespace-nowrap">
+            Get a free quote <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href={mobile.href} class="btn btn-outline-dark whitespace-nowrap">
+            <Icon name="phone" class="size-4 shrink-0" />
+            {mobile.display}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 5. Guided Quote Form Band */}
+  <QuoteBand idPrefix="quote-gallery" />
+
+  {/* Accessible Photo Viewer with Supporting Info, Prev/Next & Keyboard Controls */}
+  <ProjectViewer projects={projects} viewerId="main-project-viewer" />
+
+  <script>
+    // 1. Featured project inline photo-view switcher
+    const featuredRoot = document.querySelector('[data-featured-project]');
+    if (featuredRoot) {
+      const slides = Array.from(featuredRoot.querySelectorAll<HTMLElement>('[data-featured-slide]'));
+      const picks = Array.from(featuredRoot.querySelectorAll<HTMLButtonElement>('[data-featured-pick]'));
+      const openBtn = featuredRoot.querySelector<HTMLButtonElement>('[data-featured-open]');
+      const captionEl = featuredRoot.querySelector<HTMLElement>('[data-featured-caption]');
+      const stageBadge = featuredRoot.querySelector<HTMLElement>('[data-featured-stage-badge]');
+
+      picks.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetIdx = Number(btn.dataset.featuredPick || '0');
+          slides.forEach((s, idx) => {
+            const active = idx === targetIdx;
+            s.classList.toggle('opacity-100', active);
+            s.classList.toggle('opacity-0', !active);
+            s.classList.toggle('pointer-events-none', !active);
+          });
+          picks.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.toggle('border-navy-900', active);
+            b.classList.toggle('bg-navy-900', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('border-line', !active);
+            b.classList.toggle('bg-mist', !active);
+            b.classList.toggle('text-navy-900', !active);
+          });
+          if (openBtn) openBtn.dataset.photoIndex = String(targetIdx);
+          if (captionEl && btn.dataset.caption) captionEl.textContent = btn.dataset.caption;
+          if (stageBadge) {
+            const st = btn.dataset.stage || '';
+            if (st) {
+              stageBadge.textContent = st;
+              stageBadge.hidden = false;
+            } else {
+              stageBadge.hidden = true;
+            }
+          }
+        });
+      });
+    }
+
+    // 2. Interactive Before / After Wipe Sliders
+    document.querySelectorAll<HTMLElement>('[data-ba-slider]').forEach((slider) => {
+      const range = slider.querySelector<HTMLInputElement>('[data-ba-range]');
+      if (!range) return;
+      const updatePos = () => {
+        slider.style.setProperty('--pos', `${range.value}%`);
+      };
+      range.addEventListener('input', updatePos);
+      updatePos();
+    });
+
+    // 3. Service Filter Toolbar
+    const projectsRoot = document.querySelector('[data-projects-root]');
+    if (projectsRoot) {
+      const filterBtns = Array.from(
+        projectsRoot.querySelectorAll<HTMLButtonElement>('[data-project-filter]')
+      );
+      const projectItems = Array.from(
+        projectsRoot.querySelectorAll<HTMLElement>('[data-project-item]')
+      );
+      const statusEl = projectsRoot.querySelector<HTMLElement>('[data-filter-status]');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.projectFilter || 'all';
+          const label = (btn.dataset.filterLabel || 'projects').toLowerCase();
+
+          filterBtns.forEach((b) => {
+            b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+          });
+
+          let visibleCount = 0;
+          projectItems.forEach((item) => {
+            const show = cat === 'all' || item.dataset.projectItem === cat;
+            item.classList.toggle('hidden', !show);
+            if (show) visibleCount += 1;
+          });
+
+          if (statusEl) {
+            statusEl.textContent =
+              cat === 'all'
+                ? `Showing all ${visibleCount} projects across slate, tile, flat roofing, repairs and roofline.`
+                : `Showing ${visibleCount} completed ${label} projects.`;
+          }
+
+          document.dispatchEvent(
+            new CustomEvent('ds:reveal-refresh', { detail: { root: projectsRoot } })
+          );
+        });
+      });
+    }
+  </script>
+</BaseLayout>

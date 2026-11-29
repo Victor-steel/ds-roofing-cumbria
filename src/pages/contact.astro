@@ -1,0 +1,101 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { business, areas, registeredOffice } from '../data/site';
+
+const { mobile, office } = business.phones;
+---
+
+<BaseLayout
+  title="Contact DS Roofing Cumbria | Free Quote"
+  description="Call 07388 614453 or 01228 272745, email dsroofingcumbria@outlook.com, or request a free, no-obligation roofing quote from DS Roofing Cumbria Ltd."
+  quoteHref="#quote-form"
+>
+  <section class="relative isolate overflow-hidden bg-navy-900 py-10 text-white sm:py-14">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="mb-4 text-sm font-semibold text-navy-100">
+        <a href="/" class="hover:text-white hover:underline">Home</a>
+        <span class="mx-2 text-white/40" aria-hidden="true">/</span>
+        <span class="text-white">Contact</span>
+      </nav>
+      <p class="eyebrow eyebrow--light">
+        {business.availability} &bull; Free Quotes
+      </p>
+      <h1 class="mt-2.5">Contact DS Roofing Cumbria</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-lg">
+        Speak directly to our Carlisle team for a free quote, roof inspection or 24/7 emergency leak
+        repair. We do not charge a call-out fee and never ask for money up front.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-12 sm:py-16">
+    <div class="wrap grid gap-6 md:grid-cols-3" data-reveal-group data-reveal-step="75">
+      <div class="rounded-md border border-line bg-white p-6 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)] sm:p-7" data-reveal>
+        <span class="inline-flex size-10 items-center justify-center rounded-md bg-van text-white">
+          <Icon name="phone" class="size-5" />
+        </span>
+        <h2 class="mt-4 text-xl text-navy-900">Call us 24/7</h2>
+        <p class="mt-2 text-sm text-ink-muted">Mobile for direct call-outs and emergencies:</p>
+        <p class="mt-1">
+          <a href={mobile.href} class="text-xl font-extrabold text-van hover:underline">
+            {mobile.display}
+          </a>
+        </p>
+        <p class="mt-3 text-sm text-ink-muted">Carlisle landline office:</p>
+        <p class="mt-1">
+          <a href={office.href} class="text-lg font-extrabold text-navy-900 hover:underline">
+            {office.display}
+          </a>
+        </p>
+      </div>
+
+      <div class="rounded-md border border-line bg-white p-6 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)] sm:p-7" data-reveal>
+        <span class="inline-flex size-10 items-center justify-center rounded-md bg-navy-900 text-white">
+          <Icon name="mail" class="size-5" />
+        </span>
+        <h2 class="mt-4 text-xl text-navy-900">Email &amp; messages</h2>
+        <p class="mt-2 text-sm text-ink-muted">Send roof details or ask for a written quote:</p>
+        <p class="mt-1.5">
+          <a
+            href={`mailto:${business.email}`}
+            class="text-base font-extrabold [overflow-wrap:anywhere] text-navy-900 hover:text-van hover:underline"
+          >
+            {business.email}
+          </a>
+        </p>
+        <p class="mt-4 text-sm text-ink-muted">
+          Or fill out our short{' '}
+          <a href="#quote-form" class="font-bold text-van underline">
+            online quote form below
+          </a>
+          .
+        </p>
+      </div>
+
+      <div class="rounded-md border border-line bg-white p-6 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)] sm:p-7" data-reveal>
+        <span class="inline-flex size-10 items-center justify-center rounded-md bg-navy-900 text-white">
+          <Icon name="map-pin" class="size-5" />
+        </span>
+        <h2 class="mt-4 text-xl text-navy-900">Office &amp; company info</h2>
+        <p class="mt-2 text-sm text-ink-muted">
+          <strong class="font-bold text-navy-900">Carlisle base:</strong> {registeredOffice}
+        </p>
+        <p class="mt-2 text-sm text-ink-muted">
+          <strong class="font-bold text-navy-900">Coverage:</strong> {areas.regions.join(' & ')} ({areas.radius}).
+        </p>
+        <p class="mt-2 text-sm text-ink-muted">
+          <strong class="font-bold text-navy-900">Company no.:</strong> {business.companyNumber} ({business.companyJurisdiction})
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand
+    heading="Send a free quote enquiry"
+    intro="Fill in your details and we'll get back to you promptly to arrange a free visit or estimate."
+    idPrefix="quote-contact"
+  />
+</BaseLayout>

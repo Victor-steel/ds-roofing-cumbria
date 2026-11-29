@@ -1,0 +1,242 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import {
+  business,
+  areas,
+  trustPoints,
+  registeredOffice,
+  services,
+} from '../data/site';
+import teamPhoto from '../assets/photos/gallery/Slate-roofing-job-july-19-1000x800.jpg';
+import cityGuildsLogo from '../assets/logos/CITY-AND-GUILDS-LOGO-JPG-300x150.jpg';
+import chasLogo from '../assets/logos/C.H.A.S-LOGO-JPG-350x150.jpg';
+import citbLogo from '../assets/logos/CITB-LOGO-JPG-300x150.jpg';
+
+const { mobile, office } = business.phones;
+
+const accreditationCards = [
+  {
+    name: 'City & Guilds Qualified',
+    note: 'Recognised trade qualifications in slating, tiling and roofing practice.',
+    logo: cityGuildsLogo,
+    alt: 'City & Guilds accredited logo',
+  },
+  {
+    name: 'CHAS Accredited',
+    note: 'Independent health and safety compliance assessment for domestic and commercial sites.',
+    logo: chasLogo,
+    alt: 'CHAS health and safety accreditation logo',
+  },
+  {
+    name: 'CITB Trained',
+    note: 'Construction Industry Training Board health, safety and trade standards.',
+    logo: citbLogo,
+    alt: 'CITB ConstructionSkills training logo',
+  },
+];
+---
+
+<BaseLayout
+  title="About DS Roofing Cumbria Ltd | Carlisle Roofers"
+  description="Meet DS Roofing Cumbria Ltd (Company No. 16320325). Over 20 years' experience, City & Guilds qualified, CHAS accredited, CITB trained and no money up front."
+  quoteHref="#quote-form"
+>
+  <section class="relative isolate overflow-hidden bg-navy-900 py-10 text-white sm:py-14">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="mb-4 text-sm font-semibold text-navy-100">
+        <a href="/" class="hover:text-white hover:underline">Home</a>
+        <span class="mx-2 text-white/40" aria-hidden="true">/</span>
+        <span class="text-white">About us</span>
+      </nav>
+      <p class="eyebrow eyebrow--light">
+        Over 20 years&rsquo; experience &bull; Based in Carlisle
+      </p>
+      <h1 class="mt-2.5">About DS Roofing Cumbria</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-lg">
+        We are a Carlisle-based roofing company serving homeowners, landlords and commercial properties
+        across Cumbria and South West Scotland &mdash; combining time-served craftsmanship with plain,
+        honest quotations and zero upfront deposits.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-12 sm:py-16">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <div>
+        <div data-reveal="heading">
+          <h2>Local roofers you can rely on</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-muted" data-reveal="support" data-reveal-delay="80">
+          <p>
+            Operating from <strong class="font-bold text-navy-900">{registeredOffice}</strong>,{' '}
+            {business.name} brings more than 20 years of hands-on roofing experience across Cumbrian
+            terraces, stone cottages, modern housing estates and commercial units.
+          </p>
+          <p>
+            Every job is quoted clearly after inspecting the roof properly. We do not charge a call-out
+            fee, we never demand deposits before work begins, and payment is only due when your roof is
+            finished and you are satisfied.
+          </p>
+          <p>
+            Alongside full re-roofs, slating, tiling, flat roofing and uPVC roofline replacements, we are
+            available {business.availability} for emergency storm and leak call-outs across{' '}
+            {areas.radius}.
+          </p>
+        </div>
+
+        <div data-reveal="support" data-reveal-delay="105">
+          <dl class="mt-6 grid gap-3 rounded-md border border-line bg-mist/70 p-5 text-sm sm:grid-cols-2">
+            <div>
+              <dt class="font-bold uppercase tracking-wide text-navy-900">Registered company</dt>
+              <dd class="mt-0.5 text-ink-muted">
+                {business.legalName} &bull; No. {business.companyNumber}
+              </dd>
+            </div>
+            <div>
+              <dt class="font-bold uppercase tracking-wide text-navy-900">Jurisdiction</dt>
+              <dd class="mt-0.5 text-ink-muted">{business.companyJurisdiction}</dd>
+            </div>
+            <div>
+              <dt class="font-bold uppercase tracking-wide text-navy-900">Carlisle operating base</dt>
+              <dd class="mt-0.5 text-ink-muted">{registeredOffice}</dd>
+            </div>
+            <div>
+              <dt class="font-bold uppercase tracking-wide text-navy-900">Registered office</dt>
+              <dd class="mt-0.5 text-ink-muted">{business.registeredOfficeAddress}</dd>
+            </div>
+          </dl>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#quote-form" class="btn btn-primary whitespace-nowrap">Get a Free Quote</a>
+            <a href={mobile.href} class="btn btn-light border border-line whitespace-nowrap">
+              <Icon name="phone" class="size-4 shrink-0" />
+              Call {mobile.display}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="overflow-hidden rounded-md border border-line bg-navy-900 shadow-[0_14px_30px_-14px_rgb(11_23_57_/_0.22)]" data-reveal="photo-card">
+        <div class="overflow-hidden bg-[#e5ebf3]">
+          <div class="reveal-photo">
+            <Image
+              src={teamPhoto}
+              alt="DS Roofing Cumbria van on site at a residential slate roofing project"
+              widths={[600, 900]}
+              sizes="(max-width: 1024px) 100vw, 45vw"
+              class="aspect-[5/4] w-full object-cover"
+            />
+          </div>
+        </div>
+        <figcaption class="border-t border-white/10 bg-navy-900 px-4 py-3 text-sm font-semibold text-navy-100">
+          <span class="reveal-caption block">On site across Carlisle, Cumbria and South West Scotland</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-mist py-12 sm:py-16">
+    <div class="wrap">
+      <div data-reveal="heading">
+        <h2>Qualifications &amp; accreditations</h2>
+        <div class="ridge-line"></div>
+      </div>
+      <p class="mt-4 max-w-2xl text-base text-ink-muted" data-reveal="support" data-reveal-delay="80">
+        All tradesmen hold relevant NVQ roofing qualifications alongside current CSCS and IPAF cards,
+        backed by recognised industry training and full insurance.
+      </p>
+
+      <div class="mt-8 grid gap-6 md:grid-cols-3" data-reveal-group data-reveal-step="75">
+        {
+          accreditationCards.map((item) => (
+            <article class="flex flex-col rounded-md border border-line bg-white p-6 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)]" data-reveal>
+              <div class="flex h-24 items-center justify-center border-b border-line/70 pb-4">
+                <Image
+                  src={item.logo}
+                  alt={item.alt}
+                  widths={[240, 350]}
+                  sizes="220px"
+                  class="max-h-16 w-auto object-contain"
+                />
+              </div>
+              <h3 class="mt-5 text-lg font-extrabold text-navy-900">{item.name}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.note}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-12 sm:py-16">
+    <div class="wrap grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
+      <div>
+        <div data-reveal="heading">
+          <h2>How we work with customers</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <div data-reveal="support" data-reveal-delay="80">
+          <p class="mt-4 text-base text-ink-muted">
+            Most of our work comes through recommendations and returning homeowners. These straightforward
+            promises guide every quote and repair:
+          </p>
+          <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+            {
+              trustPoints.map((point) => (
+                <li class="flex items-start gap-2.5 rounded-md border border-line bg-mist/50 p-3.5 text-sm font-medium text-navy-900">
+                  <span class="mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-van/10 text-van">
+                    <Icon name="check" class="size-3.5" strokeWidth={2.5} />
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+
+      <aside
+        class="rounded-md border border-line bg-mist/70 p-6 sm:p-8"
+        data-reveal="support"
+        data-reveal-delay="100"
+      >
+        <h3 class="text-xl text-navy-900">Explore our services</h3>
+        <p class="mt-2 text-sm text-ink-muted">
+          Read more about how we approach each type of roofing work:
+        </p>
+        <ul class="mt-5 divide-y divide-line">
+          {
+            services.map((service) => (
+              <li>
+                <a
+                  href={`/${service.slug}/`}
+                  class="flex items-center justify-between py-3 text-sm font-bold text-navy-900 transition hover:text-van"
+                >
+                  <span>{service.title}</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <div class="mt-5 border-t border-line pt-4 text-sm text-ink-muted">
+          Office landline:{' '}
+          <a href={office.href} class="font-bold text-navy-900 hover:text-van hover:underline">
+            {office.display}
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <QuoteBand
+    heading="Speak to our Carlisle team"
+    intro="Request a free inspection and written quotation anywhere across Cumbria or South West Scotland."
+    idPrefix="about-quote"
+  />
+</BaseLayout>

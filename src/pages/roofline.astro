@@ -1,0 +1,219 @@
+---
+import ServiceDetailLayout from '../components/ServiceDetailLayout.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+
+import rooflineHero from '../assets/photos/gallery/Fascias-and-cladding1000x800.jpg';
+import eavesDiagramPhoto from '../assets/photos/homepage/UPVC-ROOFLINE-2000x1200.jpg';
+import porchSoffitPhoto from '../assets/photos/homepage/UPVC-EG-1000x-800.jpg';
+import gableRooflinePhoto from '../assets/photos/gallery/Gallery-pic-1000x800.jpg';
+import dryVergeClosePhoto from '../assets/photos/homepage/Pvc-roofline-and-dry-verge1000x600.jpg';
+
+const rooflineComponents = [
+  {
+    num: 1,
+    name: 'Half-round rainwater guttering',
+    x: '44%',
+    y: '24%',
+    role: 'Collects rainwater from the bottom course of slates or tiles and channels it cleanly at a steady fall to the downpipe.',
+  },
+  {
+    num: 2,
+    name: 'Heavy-duty fascia support brackets',
+    x: '31%',
+    y: '49%',
+    role: 'Spaced closely along the fascia so gutters do not sag, twist or overflow during heavy Cumbrian downpours and winter snow.',
+  },
+  {
+    num: 3,
+    name: 'Solid uPVC fascia board',
+    x: '55%',
+    y: '41%',
+    role: 'Full-thickness board fixed directly onto sound rafter ends — replacing rotten timber properly rather than capping over decay.',
+  },
+  {
+    num: 4,
+    name: 'Tongue-and-groove uPVC soffit & wall trim',
+    x: '69%',
+    y: '46%',
+    role: 'Closes the underside between fascia and outer wall neatly against birds and weather while maintaining healthy roof-space airflow.',
+  },
+];
+---
+
+<ServiceDetailLayout
+  title="Fascias, Soffits, Cladding & Guttering | DS Roofing Cumbria"
+  description="Full-replacement uPVC fascias, soffits, bargeboards, rainwater guttering and exterior cladding with a 10-year manufacturer's warranty across Carlisle and Cumbria."
+  heading="Fascias, Soffits, Cladding & Guttering"
+  kicker="Low-Maintenance uPVC Roofline"
+  lede="Replace flaking timber boards and dripping gutters with crisp, weather-tight uPVC fascias, soffits, bargeboards, guttering and exterior cladding — installed properly by qualified roofers."
+  preselect="Fascias, soffits, bargeboards or cladding"
+  currentSlug="roofline"
+  heroPhoto={rooflineHero}
+  heroAlt="Completed white shiplap uPVC exterior cladding, white fascia and black half-round guttering installed by DS Roofing Cumbria"
+  heroCaption="Completed white uPVC shiplap cladding, fascia board and black rainwater guttering"
+  heroCrop="object-[center_26%]"
+  overviewHeading="Proper eaves protection — never capped over rot"
+  overviewParagraphs={[
+    'Peeling timber fascias, leaking gutter joints and perished bottom-edge felt allow rainwater to wick straight back into rafter feet and wall cavities. Simply pinning thin plastic "cap-over" boards on top of damp wood traps moisture inside.',
+    'Because we are roofers first, we lift the bottom course of tiles or slates, strip rotten timber clean away, fit eaves felt support trays and ventilation, and install full-replacement uPVC boards and rainwater guttering that never need ladder repainting.',
+  ]}
+  featuresHeading="Roofline & cladding work included"
+  features={[
+    {
+      title: 'Full-Replacement Fascias & Soffits',
+      body: 'Rotten timber removed completely, rafter ends checked, eaves support trays fitted and solid uPVC boards installed.',
+    },
+    {
+      title: 'Guttering & Downpipes',
+      body: 'Half-round, square or deep-flow rainwater gutters and downpipes set to a clean fall with leak-free seals.',
+    },
+    {
+      title: 'Bargeboards & Dry Verges',
+      body: 'Neat gable-end uPVC bargeboards, box ends and interlocking dry verge caps that lock edge tiles against wind.',
+    },
+    {
+      title: 'uPVC Cladding (10-Yr Warranty)',
+      body: 'Low-maintenance shiplap exterior cladding for dormers, porches and gables — backed by a 10-year manufacturer’s warranty.',
+    },
+  ]}
+  noteBox="Planning a roof replacement too? Renewing fascias, soffits and guttering while re-roofing scaffolding is already up is the neatest and most cost-effective time to do both."
+  projectHeading="Completed roofline, cladding & dry-verge work"
+  projectIntro="uPVC cladding, eaves roofline and interlocking gable dry-verge installations by DS Roofing."
+  projectPhotos={[
+    {
+      src: porchSoffitPhoto,
+      alt: 'White tongue-and-groove uPVC porch soffit, fascia board and black half-round guttering installed by DS Roofing Cumbria',
+      caption: 'Porch canopy finished in white tongue-and-groove uPVC soffit boarding, solid fascia and black guttering.',
+      crop: 'object-center',
+    },
+    {
+      src: gableRooflinePhoto,
+      alt: 'White uPVC gable bargeboards, apex soffit return and charcoal interlocking dry verge caps by DS Roofing Cumbria',
+      caption: 'Gable uPVC bargeboards and soffits finished cleanly beneath interlocking charcoal dry verge units.',
+      crop: 'object-[center_35%]',
+    },
+    {
+      src: dryVergeClosePhoto,
+      alt: 'Close-up of interlocking dry verge caps and white uPVC gable bargeboard by DS Roofing Cumbria',
+      caption: 'Close-up of weather-tight dry verge caps securing gable tile courses neatly over white uPVC roofline.',
+      crop: 'object-[center_45%]',
+    },
+  ]}
+  processSteps={[
+    {
+      title: 'Eaves & gutter check',
+      body: 'We inspect your fascias, gutter falls, downpipes and bottom tile courses from safe access and discuss colours.',
+    },
+    {
+      title: 'Clear written quote',
+      body: 'You get an itemised quote covering safe access, timber removal, eaves trays, uPVC boards and waste disposal.',
+    },
+    {
+      title: 'Strip & full replacement',
+      body: 'Old timber and gutters come off, rafter ends and eaves trays are checked, and new uPVC boards and gutters go up.',
+    },
+    {
+      title: 'Flow check & sign-off',
+      body: 'Joints and downpipes are checked, old timber is cleared away, and you pay nothing until completion.',
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Do you remove the old wooden fascias or just cap over them?',
+      a: 'We carry out full-replacement installations — removing old, rotten timber boards so we can inspect the rafter ends and fix solid uPVC boards securely, rather than hiding damp wood behind thin capping.',
+    },
+    {
+      q: 'What warranty comes with your uPVC cladding?',
+      a: 'Our exterior cladding products carry a 10-year manufacturer’s warranty, alongside DS Roofing’s own workmanship satisfaction guarantee.',
+    },
+    {
+      q: 'Can you repair or replace guttering on its own without replacing the fascias?',
+      a: 'Yes. If your fascia boards are already sound uPVC or solid timber, we happily replace leaking, sagging or storm-damaged guttering and downpipes on their own.',
+    },
+    {
+      q: 'What colours of uPVC roofline and guttering are available?',
+      a: 'Crisp white, black, anthracite grey and woodgrain finishes are available to match modern or traditional window frames across your property.',
+    },
+  ]}
+>
+  {/* Tailored Feature: Accurately Labelled Photograph Explaining Each Component */}
+  <section class="border-t border-line bg-mist py-12 sm:py-16">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <div data-reveal="heading">
+          <p class="eyebrow">Roofline explained</p>
+          <h2 class="mt-2">Which part is which along your eaves?</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <p class="mt-3.5 text-base text-ink-muted" data-reveal="support" data-reveal-delay="80">
+          Fascias, soffits and guttering work together as one weatherproof edge system. Here is each
+          component labelled on a completed DS Roofing installation.
+        </p>
+      </div>
+
+      <div class="mt-8 grid items-center gap-8 lg:grid-cols-[1.08fr_0.92fr] lg:gap-10">
+        {/* Annotated Eaves Photograph (exact 2000x1200 = 5:3 aspect ratio so pins never drift) */}
+        <figure data-reveal="photo-card">
+          <div class="slate-frame">
+            <div class="slate-frame-inner aspect-[5/3]">
+              <div class="reveal-photo h-full w-full">
+                <ImageSlot
+                  src={eavesDiagramPhoto}
+                  alt="Annotated close-up of DS Roofing uPVC eaves installation showing rainwater guttering, support brackets, fascia board and tongue-and-groove soffit"
+                  label="Labelled DS Roofing uPVC eaves installation"
+                  class="object-center"
+                  sizes="(min-width: 1024px) 52vw, 100vw"
+                  tone="dark"
+                />
+              </div>
+              {
+                rooflineComponents.map((pin) => (
+                  <span
+                    class="reveal-ui diagram-pin"
+                    style={`left: ${pin.x}; top: ${pin.y};`}
+                    aria-hidden="true"
+                  >
+                    {pin.num}
+                  </span>
+                ))
+              }
+            </div>
+          </div>
+          <figcaption class="reveal-caption mt-2.5 text-xs font-semibold text-ink-muted">
+            Completed DS Roofing eaves installation — numbers match the component guide.
+          </figcaption>
+        </figure>
+
+        {/* Component Breakdown List */}
+        <div class="space-y-4" data-reveal="support" data-reveal-delay="90">
+          <ol class="divide-y divide-line/70">
+            {
+              rooflineComponents.map((part) => (
+                <li class="flex gap-4 py-3.5 first:pt-0 last:pb-0">
+                  <span
+                    class="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-navy-900 text-xs font-extrabold text-white"
+                    aria-hidden="true"
+                  >
+                    {part.num}
+                  </span>
+                  <div>
+                    <h3 class="text-base font-extrabold text-navy-900">{part.name}</h3>
+                    <p class="mt-1 text-sm leading-relaxed text-ink-muted">{part.role}</p>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+
+          <p class="border-t border-line/70 pt-4 text-xs leading-relaxed text-ink-muted sm:text-sm">
+            <strong class="font-extrabold text-navy-900">On gable ends &amp; dormers:</strong>{' '}
+            sloping gable boards are called <strong class="text-navy-900">bargeboards</strong> (often
+            paired with interlocking <strong class="text-navy-900">dry verge</strong> caps), while
+            weatherproof <strong class="text-navy-900">shiplap uPVC cladding</strong> protects vertical
+            walls and dormers.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</ServiceDetailLayout>

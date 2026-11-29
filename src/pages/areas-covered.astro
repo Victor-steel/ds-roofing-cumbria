@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import CoverageMap from '../components/CoverageMap.astro';
+import QuoteBand from '../components/QuoteBand.astro';
+import { business, areas, services, slugify } from '../data/site';
+
+const { mobile, office } = business.phones;
+
+const areaCards = [
+  {
+    name: 'Carlisle',
+    region: 'Cumbria (Base)',
+    note: 'Our home base in Carlisle (CA2 4SZ), covering all city districts, surrounding villages, and rapid 24/7 emergency call-outs.',
+  },
+  {
+    name: 'Penrith',
+    region: 'Eden Valley, Cumbria',
+    note: 'Full slate re-roofs, concrete and clay tiling, lead flashing, chimney rebuilds and flat roofing across Penrith and surrounding Eden villages.',
+  },
+  {
+    name: 'Workington',
+    region: 'West Cumbria',
+    note: 'New pitched roofs, storm-damage repairs, dry ridge upgrades and UPVC fascias, soffits and guttering across Workington.',
+  },
+  {
+    name: 'Whitehaven',
+    region: 'West Cumbria Coast',
+    note: 'Weather-tight slate and tiled roofing, lead work, chimney repointing and flat roofs built for exposed coastal conditions.',
+  },
+  {
+    name: 'Maryport',
+    region: 'Solway Coast, Cumbria',
+    note: 'Roof repairs, emergency leak trace and replacement, new flat roofs and full re-roofing along the Solway coast.',
+  },
+  {
+    name: 'Keswick',
+    region: 'North Lakes, Cumbria',
+    note: 'Traditional natural slate roofing, pitched roof maintenance, chimney work and roofline replacements around Keswick.',
+  },
+];
+---
+
+<BaseLayout
+  title="Roofers covering Cumbria & SW Scotland | DS Roofing Cumbria"
+  description="Based in Carlisle (CA2 4SZ), DS Roofing Cumbria covers all of Cumbria — including Penrith, Workington, Whitehaven, Maryport & Keswick — plus South West Scotland."
+  quoteHref="#quote-form"
+>
+  <section class="relative isolate overflow-hidden bg-navy-900 py-10 text-white sm:py-14">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap">
+      <nav aria-label="Breadcrumb" class="mb-4 text-sm font-semibold text-navy-100">
+        <a href="/" class="hover:text-white hover:underline">Home</a>
+        <span class="mx-2 text-white/40" aria-hidden="true">/</span>
+        <span class="text-white">Areas covered</span>
+      </nav>
+      <p class="eyebrow eyebrow--light">
+        Carlisle base &bull; All of Cumbria &amp; SW Scotland
+      </p>
+      <h1 class="mt-2.5">Areas we cover across Cumbria &amp; South West Scotland</h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-lg">
+        Operating from {business.address.street}, {business.address.town} ({business.address.postcode}), we
+        cover all of Cumbria as well as South West Scotland and neighbouring border areas (typically{' '}
+        {areas.radius}). Further afield? Give us a call &mdash; other areas are considered.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-12 sm:py-16" data-coverage-radar>
+    <div class="wrap grid items-center gap-10 lg:grid-cols-[1fr_1fr] lg:gap-12">
+      <div class="flex justify-center" data-reveal>
+        <CoverageMap idPrefix="areas-map" />
+      </div>
+
+      <div class="space-y-6">
+        <div>
+          <div data-reveal="heading">
+            <h2>Primary coverage across Cumbria</h2>
+            <div class="ridge-line"></div>
+          </div>
+          <p class="mt-4 text-base text-ink-muted sm:text-lg" data-reveal="support" data-reveal-delay="75">
+            Select a town below to view it on the map or jump directly to service details. We charge no
+            call-out fee across our coverage area and offer free, no-obligation quotes.
+          </p>
+        </div>
+
+        <div class="space-y-6" data-reveal="support" data-reveal-delay="100">
+          <ul class="grid grid-cols-2 gap-2.5 sm:grid-cols-3" aria-label="Main Cumbria towns covered">
+            {
+              areas.towns.map((town, idx) => {
+                const slug = slugify(town);
+                return (
+                  <li>
+                    <a
+                      href={`#${slug}`}
+                      data-town-pill={slug}
+                      data-town-label={town}
+                      class={`town-pill flex items-center justify-between rounded-sm px-3.5 py-2.5 text-base font-extrabold ${idx === 0 ? 'is-active' : ''}`}
+                    >
+                      <span>{town}</span>
+                      <span class="town-pill-arrow text-sm" aria-hidden="true">&darr;</span>
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+
+          <div class="rounded-md border border-line bg-mist/60 p-5 sm:p-6">
+            <h3 class="text-lg text-navy-900">South West Scotland &amp; border towns</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+              Alongside our core Cumbria towns, we regularly work across North Cumbria and border
+              communities including{' '}
+              <strong class="font-bold text-navy-900">{areas.borderTowns.join(', ')}</strong>, as well
+              as wider <strong class="font-bold text-navy-900">South West Scotland</strong>.
+            </p>
+            <p class="mt-3 flex flex-wrap items-center gap-4 text-sm font-bold text-navy-900">
+              <a href={mobile.href} class="inline-flex items-center gap-1.5 text-van hover:underline">
+                <Icon name="phone" class="size-4" />
+                Call {mobile.display}
+              </a>
+              <a href={office.href} class="inline-flex items-center gap-1.5 hover:underline">
+                Office {office.display}
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-mist py-12 sm:py-16">
+    <div class="wrap">
+      <div data-reveal="heading">
+        <h2>Towns we regularly serve</h2>
+        <div class="ridge-line"></div>
+      </div>
+      <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group data-reveal-step="65" data-reveal-cap="3">
+        {
+          areaCards.map((area) => {
+            const slug = slugify(area.name);
+            return (
+              <article
+                id={slug}
+                class="scroll-mt-24 rounded-md border border-line bg-white p-6 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)] transition-colors hover:border-navy-900"
+                data-reveal
+              >
+                <span class="text-xs font-extrabold uppercase tracking-wider text-van">
+                  {area.region}
+                </span>
+                <h3 class="mt-1 text-xl font-extrabold text-navy-900">{area.name}</h3>
+                <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{area.note}</p>
+                <a
+                  href="#quote-form"
+                  class="mt-4 inline-flex items-center gap-1 text-sm font-extrabold text-van hover:underline"
+                >
+                  Request a free quote in {area.name} &rarr;
+                </a>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div class="mt-10 rounded-md border border-line bg-white p-6 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)]" data-reveal="support">
+        <h3 class="text-lg text-navy-900">Roofing services available in every area</h3>
+        <ul class="mt-4 flex flex-wrap gap-2.5">
+          {
+            services.map((s) => (
+              <li>
+                <a
+                  href={s.href}
+                  class="inline-block rounded-md border border-line bg-mist px-3.5 py-2 text-sm font-bold text-navy-900 hover:border-navy-900 hover:bg-white"
+                >
+                  {s.name}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <QuoteBand idPrefix="quote-areas" />
+
+  <script>
+    const radarRoot = document.querySelector('[data-coverage-radar]');
+    if (radarRoot) {
+      const nodes = Array.from(radarRoot.querySelectorAll<SVGGElement>('[data-radar-town]'));
+      const pills = Array.from(radarRoot.querySelectorAll<HTMLElement>('[data-town-pill]'));
+      let selectedTown = 'carlisle';
+
+      function activateTown(slug: string) {
+        nodes.forEach((n) => n.classList.toggle('is-active', n.dataset.radarTown === slug));
+        pills.forEach((p) => p.classList.toggle('is-active', p.dataset.townPill === slug));
+      }
+
+      nodes.forEach((node) => {
+        const slug = node.dataset.radarTown;
+        if (!slug) return;
+        node.addEventListener('mouseenter', () => activateTown(slug));
+        node.addEventListener('mouseleave', () => activateTown(selectedTown));
+        node.addEventListener('click', () => {
+          selectedTown = slug;
+          activateTown(slug);
+        });
+      });
+
+      pills.forEach((pill) => {
+        const slug = pill.dataset.townPill;
+        if (!slug) return;
+        pill.addEventListener('mouseenter', () => activateTown(slug));
+        pill.addEventListener('mouseleave', () => activateTown(selectedTown));
+        pill.addEventListener('focusin', () => activateTown(slug));
+      });
+    }
+  </script>
+</BaseLayout>

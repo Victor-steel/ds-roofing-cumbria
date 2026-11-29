@@ -1,0 +1,168 @@
+---
+/**
+ * Shared page shell: <head> (SEO, social tags, schema), header, footer and
+ * the sticky mobile call bar. Every page uses this.
+ */
+// Fira Sans, self-hosted (no Google Fonts request, so nothing to declare for cookies/GDPR)
+import '@fontsource/fira-sans/400.css';
+import '@fontsource/fira-sans/500.css';
+import '@fontsource/fira-sans/600.css';
+import '@fontsource/fira-sans/700.css';
+import '@fontsource/fira-sans/800.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileCallBar from '../components/MobileCallBar.astro';
+import { business, services, areas } from '../data/site';
+
+interface Props {
+  /** Unique meta title for this page */
+  title: string;
+  /** Unique meta description for this page (aim for 120 to 155 characters) */
+  description: string;
+  /** Where "Get a Free Quote" buttons point. Pages with the form use '#quote'. */
+  quoteHref?: string;
+  /** Hide from search engines (thank-you page, 404) */
+  noindex?: boolean;
+}
+
+const { title, description, quoteHref = '/contact/#quote-form', noindex = false } = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const { mobile, office } = business.phones;
+
+// RoofingContractor (a type of LocalBusiness) structured data for Google
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'RoofingContractor',
+  '@id': `${business.url}/#business`,
+  name: business.name,
+  legalName: business.legalName,
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'Companies House Number',
+    value: business.companyNumber,
+  },
+  url: `${business.url}/`,
+  email: business.email,
+  telephone: mobile.intl,
+  contactPoint: [
+    { '@type': 'ContactPoint', telephone: mobile.intl, contactType: 'customer service', name: 'Mobile' },
+    { '@type': 'ContactPoint', telephone: office.intl, contactType: 'customer service', name: 'Office' },
+  ],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: business.address.street,
+    addressLocality: business.address.town,
+    postalCode: business.address.postcode,
+    addressCountry: business.address.country,
+  },
+  areaServed: [
+    ...areas.towns.map((town) => ({ '@type': 'City', name: town })),
+    ...areas.borderTowns.map((town) => ({ '@type': 'City', name: town })),
+    { '@type': 'AdministrativeArea', name: 'Cumbria' },
+    { '@type': 'Place', name: 'South West Scotland' },
+  ],
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
+    opens: '00:00',
+    closes: '23:59',
+  },
+  paymentAccepted: 'Cash, Visa, Mastercard, Debit card',
+  sameAs: [business.facebook],
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Roofing services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.name, url: `${business.url}${s.href}` },
+    })),
+  },
+};
+---
+
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={business.name} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {/* TODO: add og:image (1200x630 photo of a DS Roofing job) once photos are available */}
+    <meta name="twitter:card" content="summary" />
+
+    <meta name="theme-color" content="#0b1739" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap.xml" />
+
+    <script is:inline>
+      (() => {
+        try {
+          if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const root = document.documentElement;
+            root.classList.add('has-motion');
+            window.setTimeout(() => {
+              if (!window.__dsMotionReady) root.classList.remove('has-motion');
+            }, 1500);
+          }
+        } catch (_) {}
+      })();
+    </script>
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:pb-0">
+    <a href="#main" class="skip-link">Skip to main content</a>
+    <Header quoteHref={quoteHref} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <MobileCallBar quoteHref={quoteHref} />
+    <script is:inline>
+      (() => {
+        const alignToQuoteForm = () => {
+          const target = document.getElementById('quote-form');
+          if (!target) return false;
+          const scrollNow = () => {
+            const header = document.querySelector('header');
+            const offset = (header ? header.getBoundingClientRect().bottom : 80) + 16;
+            const y = target.getBoundingClientRect().top + window.scrollY - offset;
+            window.scrollTo({ top: Math.max(0, y), behavior: 'instant' });
+            document.dispatchEvent(new CustomEvent('ds:reveal-refresh'));
+          };
+          scrollNow();
+          // Re-align once if lazy images above settled during the jump
+          setTimeout(scrollNow, 80);
+          return true;
+        };
+
+        document.addEventListener('click', (e) => {
+          const link = e.target instanceof Element ? e.target.closest('a[href="#quote-form"]') : null;
+          if (!link) return;
+          if (alignToQuoteForm()) {
+            e.preventDefault();
+            history.replaceState(null, '', '#quote-form');
+          }
+        });
+
+        if (window.location.hash === '#quote-form') {
+          window.addEventListener('load', () => alignToQuoteForm(), { once: true });
+        }
+      })();
+    </script>
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

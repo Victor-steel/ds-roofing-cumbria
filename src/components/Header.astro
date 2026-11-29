@@ -1,0 +1,316 @@
+---
+import { Image } from 'astro:assets';
+import { business, services, mainNav } from '../data/site';
+import Icon from './Icon.astro';
+import roofMarkImg from '../assets/logos/ds-roof-mark.png';
+
+interface Props {
+  /** Where the "Get a Free Quote" buttons go on this page */
+  quoteHref: string;
+}
+
+const { quoteHref } = Astro.props;
+const path = Astro.url.pathname;
+const current = (href: string) => (path === href ? 'page' : undefined);
+const servicesActive = services.some((s) => s.href === path);
+const { mobile, office } = business.phones;
+const [aboutLink, ...otherLinks] = mainNav;
+---
+
+<div class="border-b border-navy-800/80 bg-navy-950 text-white">
+  <div class="wrap flex items-center justify-between gap-x-4 py-1.5 text-xs sm:text-[0.8125rem]">
+    <p class="flex items-center gap-2 font-medium text-navy-100">
+      <span class="inline-block size-2 shrink-0 rounded-full bg-van" aria-hidden="true"></span>
+      <span class="sm:hidden">24/7 emergency cover</span>
+      <span class="hidden sm:inline">Available 24/7, including emergency leaks</span>
+    </p>
+    <a
+      href={office.href}
+      class="inline-flex shrink-0 items-center gap-1.5 font-medium text-navy-100 transition-colors hover:text-white"
+    >
+      <span class="text-navy-100/75">Office</span>
+      <span class="font-semibold text-white">{office.display}</span>
+    </a>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-line/85 bg-white">
+  <div
+    class="wrap flex h-[4.25rem] items-center justify-between gap-4 xl:grid xl:h-[4.75rem] xl:grid-cols-[auto_1fr_auto] xl:items-center xl:gap-8"
+  >
+    <a
+      href="/"
+      class="group flex shrink-0 flex-col items-center py-1 text-center text-navy-900 no-underline"
+    >
+      <Image
+        src={roofMarkImg}
+        alt=""
+        class="h-[1.65rem] w-auto object-contain xl:h-[2rem]"
+        loading="eager"
+      />
+      <span class="mt-0.5 block text-[0.7rem] font-extrabold uppercase leading-none tracking-[0.13em] text-navy-900 xl:text-[0.8rem] xl:tracking-[0.16em]">
+        DS Roofing
+      </span>
+      <span class="mt-[0.18rem] block text-[0.5rem] font-semibold uppercase leading-none tracking-[0.18em] text-ink-muted xl:text-[0.56rem] xl:tracking-[0.22em]">
+        Cumbria Ltd
+      </span>
+    </a>
+
+    <nav aria-label="Main" class="hidden xl:flex xl:justify-center">
+      <ul class="flex items-center gap-1">
+        <li>
+          <a class="nav-link" href={aboutLink.href} aria-current={current(aboutLink.href)}
+            >{aboutLink.label}</a
+          >
+        </li>
+        <li class="relative" data-dropdown>
+          <button
+            type="button"
+            class={`nav-link group ${servicesActive ? 'is-active' : ''}`}
+            aria-expanded="false"
+            aria-controls="services-menu"
+          >
+            Services
+            <Icon
+              name="chevron-down"
+              class="size-3.5 text-ink-muted transition-transform duration-150 group-hover:text-van-deep group-aria-expanded:rotate-180 group-aria-expanded:text-van-deep"
+              strokeWidth={2.25}
+            />
+          </button>
+          <div
+            id="services-menu"
+            class="absolute left-0 top-full z-50 mt-2 w-60 rounded-md border border-line bg-white p-1.5 shadow-[0_12px_28px_-6px_rgba(11,23,57,0.14),0_2px_6px_-1px_rgba(11,23,57,0.06)] before:absolute before:-top-2 before:left-0 before:right-0 before:h-2 before:content-['']"
+            hidden
+          >
+            <ul class="space-y-0.5">
+              {
+                services.map((s) => (
+                  <li>
+                    <a
+                      href={s.href}
+                      aria-current={current(s.href)}
+                      class="flex items-center justify-between rounded-sm px-3 py-2 text-[0.875rem] font-medium text-ink transition-colors hover:bg-mist hover:text-navy-900 focus-visible:bg-mist focus-visible:text-navy-900 focus-visible:outline-2 focus-visible:outline-navy-900 focus-visible:-outline-offset-2 focus-visible:shadow-none aria-[current=page]:bg-van-soft/65 aria-[current=page]:font-semibold aria-[current=page]:text-navy-900"
+                    >
+                      <span>{s.name}</span>
+                      {path === s.href && (
+                        <span class="size-1.5 shrink-0 rounded-full bg-van" aria-hidden="true"></span>
+                      )}
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </li>
+        {
+          otherLinks.map((item) => (
+            <li>
+              <a class="nav-link" href={item.href} aria-current={current(item.href)}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex shrink-0 items-center justify-end gap-2.5 sm:gap-3 xl:gap-5">
+      <a
+        href={mobile.href}
+        class="hidden items-center gap-1.5 whitespace-nowrap rounded-md px-2 py-1.5 text-[0.9375rem] font-semibold text-navy-900 transition-colors hover:text-van lg:inline-flex"
+      >
+        <Icon name="phone" class="size-4 shrink-0 text-van" />
+        <span>{mobile.display}</span>
+      </a>
+      <a
+        href={quoteHref}
+        class="btn btn-primary min-h-[2.625rem] hidden whitespace-nowrap px-4 py-2 text-[0.9375rem] font-bold sm:inline-flex"
+      >
+        Get a Free Quote
+      </a>
+      <a href={mobile.href} class="icon-btn lg:hidden" aria-label={`Call ${mobile.display}`}>
+        <Icon name="phone" class="size-5" />
+      </a>
+      <button
+        type="button"
+        class="icon-btn xl:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-menu-toggle
+      >
+        <span data-icon-open><Icon name="menu" class="size-5" /></span>
+        <span data-icon-close hidden><Icon name="close" class="size-5" /></span>
+        <span class="sr-only">Menu</span>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="mobile-menu"
+    class="max-h-[calc(100dvh-4.25rem)] overflow-y-auto border-t border-line bg-white xl:hidden"
+    hidden
+  >
+    <nav aria-label="Mobile" class="wrap py-3">
+      <ul class="divide-y divide-line/80 text-base font-medium text-ink">
+        <li>
+          <a
+            class="block py-2.5 transition-colors hover:text-navy-900 aria-[current=page]:font-semibold aria-[current=page]:text-van"
+            href="/"
+            aria-current={current('/')}
+          >
+            Home
+          </a>
+        </li>
+        <li>
+          <a
+            class="block py-2.5 transition-colors hover:text-navy-900 aria-[current=page]:font-semibold aria-[current=page]:text-van"
+            href={aboutLink.href}
+            aria-current={current(aboutLink.href)}
+          >
+            {aboutLink.label}
+          </a>
+        </li>
+        <li class="py-2.5">
+          <span class="block text-xs font-bold uppercase tracking-wider text-ink-muted">Services</span>
+          <ul class="mt-1 grid">
+            {
+              services.map((s) => (
+                <li>
+                  <a
+                    class="block py-2 pl-3 text-[0.9375rem] transition-colors hover:text-navy-900 aria-[current=page]:font-semibold aria-[current=page]:text-van"
+                    href={s.href}
+                    aria-current={current(s.href)}
+                  >
+                    {s.name}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
+        {
+          otherLinks.map((item) => (
+            <li>
+              <a
+                class="block py-2.5 transition-colors hover:text-navy-900 aria-[current=page]:font-semibold aria-[current=page]:text-van"
+                href={item.href}
+                aria-current={current(item.href)}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="grid gap-3 pt-4 pb-2">
+        <a href={mobile.href} class="btn btn-primary btn-lg"
+          ><Icon name="phone" class="size-5" /> Call {mobile.display}</a
+        >
+        <a href={office.href} class="btn btn-outline-dark btn-lg"
+          ><Icon name="phone" class="size-5" /> Office {office.display}</a
+        >
+        <a href={quoteHref} class="btn btn-dark btn-lg" data-menu-close>Get a Free Quote</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<script>
+  // Mobile menu
+  const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.getElementById('mobile-menu');
+
+  function setMenu(open: boolean) {
+    if (!menuButton || !menu) return;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+    menuButton.querySelector<HTMLElement>('[data-icon-open]')!.hidden = open;
+    menuButton.querySelector<HTMLElement>('[data-icon-close]')!.hidden = !open;
+  }
+
+  menuButton?.addEventListener('click', () => {
+    setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+
+  menu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Services drop-down (desktop)
+  const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
+  const dropdownButton = dropdown?.querySelector<HTMLButtonElement>('button');
+  const dropdownMenu = document.getElementById('services-menu');
+
+  function keepDropdownInViewport() {
+    if (!dropdownMenu || dropdownMenu.hidden) return;
+    dropdownMenu.style.transform = '';
+    const rect = dropdownMenu.getBoundingClientRect();
+    const pad = 16;
+    if (rect.right > window.innerWidth - pad) {
+      const shift = window.innerWidth - pad - rect.right;
+      dropdownMenu.style.transform = `translateX(${shift}px)`;
+    } else if (rect.left < pad) {
+      const shift = pad - rect.left;
+      dropdownMenu.style.transform = `translateX(${shift}px)`;
+    }
+  }
+
+  function setDropdown(open: boolean) {
+    if (!dropdownButton || !dropdownMenu) return;
+    dropdownButton.setAttribute('aria-expanded', String(open));
+    dropdownMenu.hidden = !open;
+    if (open) {
+      keepDropdownInViewport();
+    } else {
+      dropdownMenu.style.transform = '';
+    }
+  }
+
+  let closeTimeout: number | undefined;
+
+  dropdown?.addEventListener('mouseenter', () => {
+    if (window.matchMedia('(min-width: 1280px)').matches) {
+      if (closeTimeout) window.clearTimeout(closeTimeout);
+      setDropdown(true);
+    }
+  });
+
+  dropdown?.addEventListener('mouseleave', () => {
+    if (window.matchMedia('(min-width: 1280px)').matches) {
+      closeTimeout = window.setTimeout(() => {
+        setDropdown(false);
+      }, 150);
+    }
+  });
+
+  dropdownButton?.addEventListener('click', () => {
+    if (closeTimeout) window.clearTimeout(closeTimeout);
+    setDropdown(dropdownButton.getAttribute('aria-expanded') !== 'true');
+  });
+
+  dropdownMenu?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setDropdown(false));
+  });
+
+  window.addEventListener('resize', () => {
+    if (dropdownButton?.getAttribute('aria-expanded') === 'true') {
+      keepDropdownInViewport();
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (dropdown && !dropdown.contains(event.target as Node)) setDropdown(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (dropdownButton?.getAttribute('aria-expanded') === 'true') {
+      setDropdown(false);
+      dropdownButton.focus();
+    }
+    if (menuButton?.getAttribute('aria-expanded') === 'true') {
+      setMenu(false);
+      menuButton.focus();
+    }
+  });
+</script>

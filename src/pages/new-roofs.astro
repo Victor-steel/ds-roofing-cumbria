@@ -1,0 +1,195 @@
+---
+import ServiceDetailLayout from '../components/ServiceDetailLayout.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+
+import newRoofHero from '../assets/photos/homepage/Slate-job-cover-2019.jpg';
+import step1Strip from '../assets/photos/homepage/Roof-repairs-from-fb1000x600.jpg';
+import step2Membrane from '../assets/photos/gallery/Tiles-stacked-on-green-under-1000x800.jpg';
+import step3Coursing from '../assets/photos/brand/Hero-2000x1200-2.jpg';
+import step4Complete from '../assets/photos/homepage/Slider-complete-tile-job-800-x-400.jpg';
+
+import projVeluxSlate from '../assets/photos/gallery/Slate-roofing-velux-windows-2019-after-1000x800.jpg';
+import projConcreteTile from '../assets/photos/gallery/AFTER-Gallery1000x800.jpg';
+import projSlateSolar from '../assets/photos/gallery/DS-ROOFING-6.jpg';
+
+const replacementStages = [
+  {
+    step: 'Stage 1',
+    title: 'Safe strip-back & timber check',
+    body: 'Scaffolding goes up safely, old slates or tiles and perished felt are stripped clear, and exposed rafters, purlins and valley boards are checked for rot or movement.',
+    photo: step1Strip,
+    alt: 'Old roof covering stripped back to inspect timber rafters before re-roofing',
+    crop: 'object-center',
+  },
+  {
+    step: 'Stage 2',
+    title: 'Breathable membrane & treated battens',
+    body: 'Vapour-permeable breather membrane and eaves support trays are laid across the rafters, followed by graded, pressure-treated timber battens.',
+    photo: step2Membrane,
+    alt: 'Green Roofshield breathable membrane, treated timber battens and stacked new roof tiles',
+    crop: 'object-center',
+  },
+  {
+    step: 'Stage 3',
+    title: 'New slate or tile courses laid',
+    body: 'Chosen natural slates, fibre-cement slates or concrete/clay tiles are set out to gauge and mechanically fixed for Cumbrian wind exposure.',
+    photo: step3Coursing,
+    alt: 'New dark roof tiles being coursed across treated battens and breathable underlay',
+    crop: 'object-center',
+  },
+  {
+    step: 'Stage 4',
+    title: 'Ridges, leadwork & clean handover',
+    body: 'Dry-fix or bedded ridges, valley linings, roof windows and code lead chimney flashings are sealed neatly, scaffolding comes down and waste is cleared.',
+    photo: step4Complete,
+    alt: 'Completed dual-hipped new roof with dry ridge tiles and central lead valley',
+    crop: 'object-center',
+  },
+];
+---
+
+<ServiceDetailLayout
+  title="New Roofs & Re-Roofing in Carlisle | DS Roofing Cumbria"
+  description="Complete new roofs, full re-roofs and flat-to-pitched roof conversions in Carlisle and Cumbria from DS Roofing Cumbria Ltd. Free quotes and no money up front."
+  heading="New Roofs & Re-roofs"
+  kicker="Full Roof Replacements"
+  lede="When repairs stop making financial sense, we strip tired coverings back to the rafters and build a weather-tight new slate or tiled roof — with clear written quotes and nothing to pay until completion."
+  preselect="New roof or re-roof"
+  currentSlug="new-roofs"
+  heroPhoto={newRoofHero}
+  heroAlt="Completed full natural slate roof replacement on a stone property with skylights, chimneys and lead valleys by DS Roofing Cumbria"
+  heroCaption="Completed multi-pitch slate roof replacement, skylights and chimney leadwork"
+  heroCrop="object-[center_45%]"
+  overviewHeading="Built properly from the rafters up"
+  overviewParagraphs={[
+    'Older roofs across Cumbria eventually suffer from perished underfelt, rusted fixings or porous tiles that let driving rain into the loft. Keep patching isolated leaks and the repair bills quickly add up without fixing the underlying roof deck.',
+    'We carry out full domestic and commercial re-roofs, new-build and extension roofs, and flat-to-pitched conversions across Carlisle, Cumbria and South West Scotland. If budget is tight, we can also replace one elevation of the roof at a time to help spread the cost.',
+  ]}
+  featuresHeading="What is included in a DS Roofing replacement"
+  features={[
+    {
+      title: 'Strip & Timber Inspection',
+      body: 'Safe removal and disposal of worn slates or tiles, checking rafters, purlins and wall plates before covering anything up.',
+    },
+    {
+      title: 'Breathable Underlay & Battens',
+      body: 'Modern vapour-permeable roofing membrane, eaves felt support trays and graded treated timber battens.',
+    },
+    {
+      title: 'Slate, Clay or Concrete Tile',
+      body: 'Laid in natural Welsh or Spanish slate, reclaimed slate, clay tile or interlocking concrete tile to suit your property.',
+    },
+    {
+      title: 'Ridges, Valleys & Leadwork',
+      body: 'Secure dry-ridge and dry-verge detailing, GRP or lead valleys, chimney step flashings and Velux roof windows.',
+    },
+  ]}
+  noteBox="Every re-roof quote follows an in-person inspection. There is no call-out fee and zero deposit — you only pay once the finished roof has been checked and you are completely happy."
+  projectHeading="Recent new roofs & re-roofs"
+  projectIntro="Completed pitched roof replacements across Cumbria and South West Scotland."
+  projectPhotos={[
+    {
+      src: projVeluxSlate,
+      alt: 'Completed natural slate re-roof with twin Velux roof windows and new guttering by DS Roofing Cumbria',
+      caption: 'Full natural slate re-roof fitted cleanly around twin roof windows, chimney stack and new rainwater guttering.',
+      crop: 'object-[center_28%]',
+    },
+    {
+      src: projConcreteTile,
+      alt: 'Completed charcoal concrete tiled roof replacement with ventilated dry ridge by DS Roofing Cumbria',
+      caption: 'Complete pitched concrete tile replacement finished with a mechanically fixed ventilated dry-ridge line.',
+      crop: 'object-[center_38%]',
+    },
+    {
+      src: projSlateSolar,
+      alt: 'Natural slate re-roof with integrated in-roof solar PV panels and lead weatherings by DS Roofing Cumbria',
+      caption: 'Natural slate roof replacement detailed cleanly around integrated solar panels and chimney stack.',
+      crop: 'object-center',
+    },
+  ]}
+  processSteps={[
+    {
+      title: 'Free roof check',
+      body: 'We visit at a convenient time, inspect your existing roof and loft space, and discuss slate or tile choices.',
+    },
+    {
+      title: 'Clear written quote',
+      body: 'You receive a straightforward written breakdown covering scaffolding, materials, leadwork and waste removal.',
+    },
+    {
+      title: 'Weather-safe re-roof',
+      body: 'Our qualified roofers strip and weatherproof section by section so your home stays dry overnight throughout the job.',
+    },
+    {
+      title: 'Sign-off & completion',
+      body: 'All rubbish is cleared, we walk you through the finished roof, and payment is only due once you are satisfied.',
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Can you replace one side of my roof at a time to spread the cost?',
+      a: 'Yes. Where one slope is more exposed or worn than the other, we can re-roof a single elevation first and return for the remaining side later.',
+    },
+    {
+      q: 'Will my house be watertight overnight while the old roof is stripped?',
+      a: 'Always. As soon as an area is stripped and timbers are checked, breathable membrane is fixed down before the team finishes for the day.',
+    },
+    {
+      q: 'Do you arrange scaffolding and skip waste removal?',
+      a: 'Yes — safe access scaffolding and full disposal of old slates, tiles, battens and rubble are arranged and included clearly in your quotation.',
+    },
+    {
+      q: 'Do I have to pay a deposit before work starts?',
+      a: 'No. DS Roofing never asks for money up front. You pay nothing until the roof is complete and you are happy with the work.',
+    },
+  ]}
+>
+  {/* Tailored Feature: Visual 4-Stage Breakdown of a Roof Replacement */}
+  <section class="border-t border-line bg-mist py-12 sm:py-16">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <div data-reveal="heading">
+          <p class="eyebrow mb-2">
+            Inside a re-roof
+          </p>
+          <h2 class="mt-2">Visual breakdown of a roof replacement</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <p class="mt-3.5 text-base text-ink-muted" data-reveal="support" data-reveal-delay="80">
+          A lasting roof depends on the hidden layers beneath the slates or tiles. Here is how each
+          stage goes together on site.
+        </p>
+      </div>
+
+      <ol class="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4" data-reveal-group data-reveal-step="70">
+        {
+          replacementStages.map((item) => (
+            <li class="flex flex-col" data-reveal="photo-card">
+              <div class="slate-frame">
+                <div class="slate-frame-inner aspect-[16/10]">
+                  <div class="reveal-photo h-full w-full">
+                    <ImageSlot
+                      src={item.photo}
+                      alt={item.alt}
+                      label={item.title}
+                      class={item.crop}
+                      sizes="(min-width: 1024px) 23vw, (min-width: 640px) 46vw, 100vw"
+                      tone="dark"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="reveal-caption flex flex-col">
+                <span class="mt-4 text-xs font-extrabold uppercase tracking-widest text-van">
+                  {item.step}
+                </span>
+                <h3 class="mt-1 text-base font-extrabold text-navy-900 sm:text-lg">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</ServiceDetailLayout>

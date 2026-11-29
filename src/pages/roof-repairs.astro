@@ -1,0 +1,232 @@
+---
+import ServiceDetailLayout from '../components/ServiceDetailLayout.astro';
+import Icon from '../components/Icon.astro';
+import { business } from '../data/site';
+
+import repairHero from '../assets/photos/gallery/DS-ROOFING-3.jpg';
+import chimneyAfterPhoto from '../assets/photos/homepage/Chimney-after-1000x600.jpg';
+import leadBeforeAfterPhoto from '../assets/photos/gallery/Lead-work-before-and-after-1000x800.jpg';
+import bayTileRepairPhoto from '../assets/photos/gallery/Tile-job-2019-1000x800.jpg';
+
+const { mobile, office } = business.phones;
+
+const commonProblems = [
+  {
+    title: 'Active roof leak or damp ceiling',
+    symptom: 'Water dripping into a room or loft, or brown damp rings spreading after heavy rain.',
+    fix: 'We trace where water is actually entering, make urgent leaks safe and repair the failed flashing, valley or covering.',
+    pick: 'Active roof leak (water coming in)',
+    urgent: true,
+  },
+  {
+    title: 'Slipped, cracked or missing slates & tiles',
+    symptom: 'Gaps on the roof slope, slates resting in the gutter, or broken tiles on the driveway after wind.',
+    fix: 'Replaced promptly with matching reclaimed slates or tiles before exposed underfelt lets rain into the loft.',
+    pick: 'Slipped or missing slates, tiles or ridge',
+    urgent: false,
+  },
+  {
+    title: 'Chimney stack & lead flashing leaks',
+    symptom: 'Damp on chimney breasts, split lead aprons, crumbling mortar joints or loose chimney pots.',
+    fix: 'Freshly dressed code lead step flashings and aprons, brickwork re-pointing, flaunching or upper stack rebuilds.',
+    pick: 'Chimney stack, lead flashing or guttering',
+    urgent: false,
+  },
+  {
+    title: 'Loose ridge tiles or crumbling verge mortar',
+    symptom: 'Chunks of sand-and-cement mortar falling from the apex or gable edge in frost and gales.',
+    fix: 'Re-bedded securely or upgraded to maintenance-free mechanical dry-ridge and dry-verge systems.',
+    pick: 'Slipped or missing slates, tiles or ridge',
+    urgent: false,
+  },
+  {
+    title: 'Split valley lining or flat-roof junction',
+    symptom: 'Heavy leaks where two roof slopes meet or where an extension joins the main house wall.',
+    fix: 'Renewal of perished lead or GRP valley troughs and stepped abutment flashings.',
+    pick: 'Active roof leak (water coming in)',
+    urgent: false,
+  },
+  {
+    title: 'Damp purlins, rafters or sagging areas',
+    symptom: 'Localised dip in the roof line or softened timber spotted inside the loft.',
+    fix: 'Structural timber reinforcement or splicing of damaged purlins and rafters before weatherproofing above.',
+    pick: 'Timber, purlin or structural roof repair',
+    urgent: false,
+  },
+];
+---
+
+<ServiceDetailLayout
+  title="Roof Repairs & 24/7 Emergency Call-Outs | DS Roofing Cumbria"
+  description="Responsive roof repairs in Carlisle & Cumbria: 24/7 emergency leak call-outs, slipped slates or tiles, chimney repairs, lead work and structural timber repairs. No call-out fee."
+  heading="Roof Repairs"
+  kicker="24/7 Emergency & Planned Repairs"
+  lede="Whether storm winds have lifted ridge tiles overnight or a chimney breast has started showing damp, we diagnose the real cause and fix it properly — with 24/7 emergency call-outs and no call-out charge."
+  preselect="Roof repair"
+  currentSlug="roof-repairs"
+  emergencyBanner={true}
+  heroPhoto={repairHero}
+  heroAlt="Completed code lead valley, stepped brickwork flashing and natural slate roof repair by DS Roofing Cumbria"
+  heroCaption="Hand-dressed code lead valley, brickwork step flashings and natural slate repair"
+  heroCrop="object-[center_42%]"
+  overviewHeading="Straightforward diagnosis — no unnecessary re-roofs"
+  overviewParagraphs={[
+    'Most leaks trace back to a specific vulnerable point rather than the whole roof failing: a split lead flashing behind a chimney, a slipped slate, cracked ridge mortar or a blocked valley trough. Catching those early protects ceilings, insulation and roof timbers at a fraction of the cost of replacement.',
+    'We inspect on the roof rather than guessing from the pavement, explain clearly what has failed, and carry out tidy, lasting repairs across Carlisle, Cumbria and South West Scotland — with zero call-out fee and payment only on completion.',
+  ]}
+  featuresHeading="Repair work we carry out"
+  features={[
+    {
+      title: '24/7 Emergency Leak Make-Safe',
+      body: 'Round-the-clock attendance across Cumbria when severe weather or sudden leaks leave your home exposed.',
+    },
+    {
+      title: 'Slates, Tiles & Ridges',
+      body: 'Matching replacement slates and tiles, re-bedded or dry-fixed ridge caps, and wind-damaged gable verges.',
+    },
+    {
+      title: 'Chimneys, Re-Pointing & Lead',
+      body: 'Code lead step flashings, back gutters and valleys, plus brickwork re-pointing, flaunching and stack rebuilds.',
+    },
+    {
+      title: 'Purlins & Structural Timbers',
+      body: 'Repairing or reinforcing damp-affected purlins, rafters and valley boards before sealing the roof above.',
+    },
+  ]}
+  noteBox="We never charge a call-out fee, and you never pay money up front — even on urgent repair visits. You pay by card or cash only when the work is finished."
+  projectHeading="Examples of completed repair & flashing work"
+  projectIntro="Chimney brickwork rebuilds, lead valley renewals and bay roof repairs carried out by DS Roofing."
+  projectPhotos={[
+    {
+      src: chimneyAfterPhoto,
+      alt: 'Rebuilt upper chimney stack brickwork and weather-tight mortar capping by DS Roofing Cumbria',
+      caption: 'Deteriorated upper chimney courses rebuilt in new brick and sealed with a weather-tight mortar cap.',
+      crop: 'object-[center_35%]',
+    },
+    {
+      src: leadBeforeAfterPhoto,
+      alt: 'Before and after chimney lead flashing repair showing split old flashing replaced with dressed code lead by DS Roofing Cumbria',
+      caption: 'Before & after: split chimney lead flashing stripped and replaced with freshly dressed code lead.',
+      crop: 'object-center',
+    },
+    {
+      src: bayTileRepairPhoto,
+      alt: 'Plain clay tiled bay roof repair with dressed lead hip roll and wall step flashing by DS Roofing Cumbria',
+      caption: 'Bay window roof retiled in plain clay tiles with hand-dressed lead hip roll and brickwork flashing.',
+      crop: 'object-[center_45%]',
+    },
+  ]}
+  processSteps={[
+    {
+      title: 'Call or send a photo',
+      body: 'Call us 24/7 for active leaks, or pick your roof issue below and attach an optional photo from the ground.',
+    },
+    {
+      title: 'Free roof inspection',
+      body: 'We attend with no call-out fee, find the exact source of the leak or damage, and explain what is needed.',
+    },
+    {
+      title: 'Make-safe or full repair',
+      body: 'Minor tile or slate faults can often be put right quickly; larger chimney or valley repairs get a clear fixed quote.',
+    },
+    {
+      title: 'Pay only when sorted',
+      body: 'All debris is cleared away and payment is only taken once the repair is complete and weatherproof.',
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Do you genuinely attend emergency roof leaks 24/7?',
+      a: 'Yes. Both 07388 614453 and 01228 272745 are monitored for urgent leaks and storm damage across Carlisle, Cumbria and South West Scotland, with no call-out charge.',
+    },
+    {
+      q: 'Is any roof repair too small — such as a single missing tile or slate?',
+      a: 'Not at all. Replacing one missing tile or slipped slate early prevents wet loft insulation and stained ceilings, and many of our repeat customers first called us out for a small same-day or prompt repair.',
+    },
+    {
+      q: 'Will you tell me honestly if a simple repair is enough?',
+      a: 'Always. If your main roof covering still has plenty of life left, we repair the affected area rather than pushing a full re-roof. If wider wear means repairs would be wasted money, we show you why.',
+    },
+    {
+      q: 'Can you repair chimneys and lead flashings without hiring a separate bricklayer?',
+      a: 'Yes — our team handles chimney re-pointing, mortar flaunching, upper stack brickwork rebuilds and all code lead flashing work in-house.',
+    },
+  ]}
+>
+  {/* Tailored Feature: Recognisable Problem Choices + Prominent 24/7 Emergency Calling */}
+  <section class="border-t border-line bg-mist py-12 sm:py-16">
+    <div class="wrap space-y-8">
+      {/* Prominent 24/7 Emergency Call Panel */}
+      <div class="relative isolate overflow-hidden rounded-md border border-navy-800 bg-navy-900 p-6 text-white shadow-[0_12px_28px_-12px_rgb(7_16_40_/_0.35)] sm:p-8">
+        <div class="slate-texture absolute inset-0 -z-10 opacity-75" aria-hidden="true"></div>
+        <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-van-soft">
+              <span class="inline-block size-2 rounded-full bg-van" aria-hidden="true"></span>
+              24/7 Emergency Call-Out Line &bull; &pound;0 Call-Out Charge
+            </p>
+            <h2 class="mt-1.5 text-2xl font-extrabold text-white sm:text-3xl">
+              Water coming in right now? Call us directly
+            </h2>
+            <p class="mt-2 text-sm leading-relaxed text-navy-100 sm:text-base">
+              For active ceiling leaks, storm-lifted ridges or sudden weather damage, calling is the
+              fastest way to get our team out to make your roof safe.
+            </p>
+          </div>
+          <div class="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap lg:shrink-0">
+            <a href={mobile.href} class="btn btn-primary btn-lg whitespace-nowrap">
+              <Icon name="phone" class="size-5 shrink-0" />
+              {mobile.display}
+            </a>
+            <a href={office.href} class="btn btn-light btn-lg whitespace-nowrap">
+              Office: {office.display}
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Recognisable Homeowner Problem Choices */}
+      <div>
+        <div class="max-w-2xl">
+          <div data-reveal="heading">
+            <p class="eyebrow">Spot the symptom</p>
+            <h2 class="mt-2">What seems to be wrong with your roof?</h2>
+            <div class="ridge-line"></div>
+          </div>
+          <p class="mt-3.5 text-base text-ink-muted" data-reveal="support" data-reveal-delay="80">
+            Select the problem that looks closest to yours to carry it straight into our repair
+            enquiry form below.
+          </p>
+        </div>
+
+        <div class="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group data-reveal-step="65">
+          {
+            commonProblems.map((prob) => (
+              <article class="flex flex-col justify-between rounded-md border border-line bg-white p-6 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)] transition hover:border-navy-900" data-reveal>
+                <div>
+                  {prob.urgent && (
+                    <span class="mb-2 inline-block rounded-sm bg-van-soft px-2 py-0.5 text-[0.68rem] font-extrabold uppercase tracking-wider text-van">
+                      Priority leak response
+                    </span>
+                  )}
+                  <h3 class="text-lg font-extrabold leading-snug text-navy-900">{prob.title}</h3>
+                  <p class="mt-2 text-sm font-semibold text-ink">{prob.symptom}</p>
+                  <p class="mt-2 text-sm leading-relaxed text-ink-muted">{prob.fix}</p>
+                </div>
+                <div class="mt-4 border-t border-line pt-3">
+                  <a
+                    href="#quote-form"
+                    data-quote-pick={prob.pick}
+                    class="inline-flex items-center gap-1.5 text-sm font-extrabold text-van hover:text-van-deep hover:underline"
+                  >
+                    Enquire about this issue <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</ServiceDetailLayout>

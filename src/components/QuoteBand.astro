@@ -1,0 +1,99 @@
+---
+/**
+ * Shared dark slate contact + quote form band.
+ * `id="quote"` wraps the section landmark; `#quote-form` targets the actual form card
+ * directly with scroll-mt-24 so mobile quote buttons reveal the form immediately
+ * beneath the sticky header.
+ */
+import { business } from '../data/site';
+import Icon from './Icon.astro';
+import QuoteForm from './QuoteForm.astro';
+
+interface Props {
+  heading?: string;
+  intro?: string;
+  preselect?: string;
+  idPrefix?: string;
+}
+
+const {
+  heading = 'Get a free, no-obligation quote',
+  intro = "Tell us what you need and we'll get back to you. Rather talk it through? Call us any time, 24/7.",
+  preselect = '',
+  idPrefix = 'quote',
+} = Astro.props;
+
+const { mobile, office } = business.phones;
+---
+
+<section
+  id="quote"
+  class="relative isolate scroll-mt-24 overflow-hidden bg-navy-900 py-12 text-white sm:py-16"
+>
+  <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="wrap grid gap-10 lg:grid-cols-[minmax(18.5rem,0.68fr)_1.32fr] lg:items-start lg:gap-10 xl:gap-12">
+    <div>
+      <div data-reveal="heading">
+        <h2>{heading}</h2>
+        <div class="ridge-line opacity-30"></div>
+      </div>
+      <div data-reveal="support" data-reveal-delay="80">
+        <p class="mt-4 max-w-xl text-base text-navy-100 sm:text-lg">{intro}</p>
+        <ul class="mt-7 grid gap-4">
+        <li>
+          <a href={mobile.href} class="group flex items-center gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-sm bg-van text-white">
+              <Icon name="phone" class="size-5" />
+            </span>
+            <span class="leading-tight">
+              <span class="block text-sm text-navy-100">Mobile (24/7)</span>
+              <span class="text-xl font-extrabold group-hover:underline sm:text-2xl">
+                {mobile.display}
+              </span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={office.href} class="group flex items-center gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-sm bg-van text-white">
+              <Icon name="phone" class="size-5" />
+            </span>
+            <span class="leading-tight">
+              <span class="block text-sm text-navy-100">Office (Carlisle)</span>
+              <span class="text-xl font-extrabold group-hover:underline sm:text-2xl">
+                {office.display}
+              </span>
+            </span>
+          </a>
+        </li>
+        <li>
+          <a href={`mailto:${business.email}`} class="group flex items-center gap-4">
+            <span class="grid size-11 shrink-0 place-items-center rounded-sm border-2 border-white/30">
+              <Icon name="mail" class="size-5" />
+            </span>
+            <span class="leading-tight">
+              <span class="block text-sm text-navy-100">Email</span>
+              <span class="text-base font-bold [overflow-wrap:anywhere] group-hover:underline sm:text-lg">
+                {business.email}
+              </span>
+            </span>
+          </a>
+        </li>
+        </ul>
+      </div>
+    </div>
+
+    <div
+      id="quote-form"
+      class="scroll-mt-24 rounded-md border border-line bg-white p-5 text-ink shadow-[0_18px_40px_-16px_rgb(7_16_40_/_0.32)] sm:p-8"
+      data-reveal
+      data-reveal-delay="90"
+    >
+      <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line/70 pb-3.5 sm:mb-6">
+        <h3 class="text-xl text-navy-900 sm:text-2xl">Request your free quote</h3>
+        <p class="text-xs font-semibold text-ink-muted sm:text-sm">No call-out fee &bull; No money up front</p>
+      </div>
+      <QuoteForm idPrefix={idPrefix} preselect={preselect} />
+    </div>
+  </div>
+</section>

@@ -1,0 +1,19 @@
+{
+  "name": "ds-roofing-cumbria",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Website for DS Roofing Cumbria Ltd (dsroofingcumbria.co.uk)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@fontsource/fira-sans": "^5.0.0",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.0.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

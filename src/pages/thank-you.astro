@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { business } from '../data/site';
+
+const { mobile, office } = business.phones;
+---
+
+<BaseLayout
+  title="Thank you | DS Roofing Cumbria Ltd"
+  description="Your quote request has been sent to DS Roofing Cumbria Ltd."
+  noindex
+>
+  <section class="py-20 sm:py-28">
+    <div class="wrap max-w-3xl">
+      <span
+        class="grid size-14 place-items-center rounded-full bg-van text-white"
+        aria-hidden="true"
+      >
+        <Icon name="check" class="size-7" strokeWidth={3} />
+      </span>
+      <h1 class="mt-6 text-[clamp(2.25rem,6vw,3.75rem)]">Thanks, your quote request has been sent</h1>
+      <p class="mt-6 max-w-[38rem] text-xl text-ink-muted">
+        We'll be in touch about your job. If it's urgent, call us now. We're available 24/7.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+        <a href={mobile.href} class="btn btn-primary btn-lg"
+          ><Icon name="phone" class="size-5" /> Call {mobile.display}</a
+        >
+        <a href={office.href} class="btn btn-outline-dark btn-lg"
+          ><Icon name="phone" class="size-5" /> Office {office.display}</a
+        >
+      </div>
+      <p class="mt-10">
+        <a href="/" class="font-bold underline decoration-van decoration-[3px]">Back to the home page</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

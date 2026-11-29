@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import { business, services } from '../data/site';
+
+const { mobile } = business.phones;
+---
+
+<BaseLayout
+  title="Page Not Found | DS Roofing Cumbria"
+  description="The requested page could not be found on DS Roofing Cumbria. Browse our roofing services or request a free quote."
+  quoteHref="/contact/#quote-form"
+  noindex={true}
+>
+  <section class="relative isolate overflow-hidden bg-navy-900 py-14 text-white sm:py-20">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap max-w-3xl">
+      <p class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-widest text-[#ff6b76]">
+        <span class="inline-block size-2 bg-van [transform:skewX(-18deg)]" aria-hidden="true"></span>
+        Error 404
+      </p>
+      <h1 class="mt-2.5">Page not found</h1>
+      <p class="mt-4 text-base leading-relaxed text-navy-100 sm:text-lg">
+        That page could not be found — the address may have been typed incorrectly or an older link
+        may have changed. Use the links below to reach what you need, or call us directly on{' '}
+        <a href={mobile.href} class="font-bold text-white underline">{mobile.display}</a>.
+      </p>
+
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a href="/" class="btn btn-primary btn-lg">Back to Homepage</a>
+        <a href="/contact/#quote-form" class="btn btn-light btn-lg">
+          <Icon name="phone" class="size-5 shrink-0" />
+          Get a Free Quote
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-12 sm:py-16">
+    <div class="wrap">
+      <h2 class="text-2xl text-navy-900">Popular pages</h2>
+      <div class="ridge-line"></div>
+      <div class="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          services.map((service) => (
+            <a
+              href={`/${service.slug}/`}
+              class="rounded-md border border-line bg-mist/60 p-5 transition hover:border-van hover:bg-white"
+            >
+              <p class="font-extrabold text-navy-900">{service.name}</p>
+              <p class="mt-1 text-sm text-ink-muted">{service.summary}</p>
+            </a>
+          ))
+        }
+        <a
+          href="/areas-covered/"
+          class="rounded-md border border-line bg-mist/60 p-5 transition hover:border-van hover:bg-white"
+        >
+          <p class="font-extrabold text-navy-900">Areas Covered</p>
+          <p class="mt-1 text-sm text-ink-muted">
+            Carlisle, Penrith, Workington, Whitehaven, Maryport, Keswick &amp; SW Scotland.
+          </p>
+        </a>
+        <a
+          href="/gallery/"
+          class="rounded-md border border-line bg-mist/60 p-5 transition hover:border-van hover:bg-white"
+        >
+          <p class="font-extrabold text-navy-900">Completed Projects</p>
+          <p class="mt-1 text-sm text-ink-muted">
+            Browse completed slate, tiled, flat roofing, repair and roofline projects.
+          </p>
+        </a>
+        <a
+          href="/reviews/"
+          class="rounded-md border border-line bg-mist/60 p-5 transition hover:border-van hover:bg-white"
+        >
+          <p class="font-extrabold text-navy-900">Customer Reviews</p>
+          <p class="mt-1 text-sm text-ink-muted">
+            Rated 4.9&#9733; on Google across 46 local reviews.
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,241 @@
+---
+import ServiceDetailLayout from '../components/ServiceDetailLayout.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+
+import tiledHero from '../assets/photos/homepage/Before-and-after-3-OPT1000x800.jpg';
+import concreteTilePhoto from '../assets/photos/gallery/AFTER-Gallery1000x800.jpg';
+import clayTilePhoto from '../assets/photos/homepage/terracotta-roof-tiles-roofshieldLightbox-initial-800x600.jpg';
+import dryVergePhoto from '../assets/photos/homepage/Pvc-roofline-and-dry-verge1000x600.jpg';
+import bayLeadTilePhoto from '../assets/photos/gallery/Tile-job-2019-1000x800.jpg';
+import terracottaHipPhoto from '../assets/photos/homepage/Tiling-from-fb1000x600.jpg';
+
+const tileComparison = [
+  {
+    name: 'Concrete roof tiles',
+    lifespan: '40–60 years (guidance)',
+    cost: '£ · Budget-friendly',
+    weight: 'Heavy — checks needed if replacing light coverings',
+    photo: concreteTilePhoto,
+    alt: 'Charcoal interlocking concrete tiled roof completed by DS Roofing Cumbria',
+    crop: 'object-[center_38%]',
+    pros: 'Strong interlocking profiles cover roofs quickly and keep material and labour costs sensible on modern homes and estates.',
+    consideration: 'Surface colour mellows slowly with age and weathering over the decades.',
+  },
+  {
+    name: 'Clay roof tiles',
+    lifespan: '60–80+ years (guidance)',
+    cost: '££ · Mid-range',
+    weight: 'Heavy — traditional plain profiles suit steeper pitches',
+    photo: clayTilePhoto,
+    alt: 'Terracotta clay pitched roof tiles installed cleanly',
+    crop: 'object-center',
+    pros: 'Kiln-fired clay holds its natural terracotta or brindle colour permanently without fading, suiting period homes, bays and heritage roofs.',
+    consideration: 'Higher material cost than concrete; plain clay tiles generally require steeper roof pitches.',
+  },
+];
+
+const finishingDetails = [
+  {
+    title: 'Ventilated dry ridge & hip',
+    body: 'Ridge and hip tiles are clamped mechanically with stainless-steel fixings and weatherproof roll — eliminating cracked mortar beds in high winds while ventilating the roof space.',
+  },
+  {
+    title: 'Interlocking dry verge caps',
+    body: 'Neat uPVC or matching verge units lock each gable tile course down securely against wind uplift and stop birds or rain entering the eaves.',
+  },
+  {
+    title: 'Code lead valleys & flashings',
+    body: 'Properly dressed lead aprons, step flashings, chimney back-gutters and valley troughs ensure the junctions around walls and stacks stay as watertight as the tiles.',
+  },
+];
+---
+
+<ServiceDetailLayout
+  title="Tiled Roofing in Carlisle & Cumbria | DS Roofing Cumbria"
+  description="Concrete and clay pitched tiled roofs, dry ridge & dry verge upgrades and tile repairs across Carlisle and Cumbria from DS Roofing Cumbria Ltd."
+  heading="Tiled Roofing"
+  kicker="Concrete & Clay Pitched Roofs"
+  lede="Hard-wearing concrete and clay roof tiling for houses, bungalows, extensions and bays across Cumbria — finished with mechanical dry-fix ridges, dry verges and neat leadwork."
+  preselect="Tiled roofing"
+  currentSlug="tiled-roofing"
+  heroPhoto={tiledHero}
+  heroAlt="Completed terracotta tiled hipped roof with mechanically fixed ridge tiles by DS Roofing Cumbria"
+  heroCaption="Completed tiled roof with mechanically secured ridge and hip line"
+  heroCrop="object-[center_38%]"
+  overviewHeading="Weather-tight pitched tiling built for northern winds"
+  overviewParagraphs={[
+    'Interlocking concrete tiles and traditional clay tiles protect thousands of homes across Carlisle and Cumbria. When old porous tiles start cracking in winter frosts — or mortar ridges loosen in autumn gales — renewing the underlay, battens and tile covering restores reliable protection.',
+    'We match existing neighbourhood tile profiles, advise honestly on concrete versus clay options, and upgrade vulnerable mortar verges and ridges to low-maintenance mechanical dry-fix systems.',
+  ]}
+  featuresHeading="Tiled roofing work included"
+  features={[
+    {
+      title: 'Full Concrete & Clay Re-Roofs',
+      body: 'Complete strip-back, breathable membrane, treated battens and new interlocking or plain roof tiles.',
+    },
+    {
+      title: 'Dry Ridge & Dry Verge Systems',
+      body: 'Mechanical ridge, hip and gable-verge upgrades that stop recurring mortar cracking and wind lift.',
+    },
+    {
+      title: 'Porches, Bays & Extensions',
+      body: 'Matching pitched tile coverings and lead step flashings for new extensions, bay windows and flat-to-pitched conversions.',
+    },
+    {
+      title: 'Tile & Valley Repairs',
+      body: 'Replacing cracked or slipped tiles, renewing valley troughs and re-bedding or upgrading loose ridge caps.',
+    },
+  ]}
+  noteBox="Switching from a lighter covering to heavy concrete or clay tiles requires checking rafter sizes first — we inspect your loft structure as part of every free quotation."
+  projectHeading="Completed tiled roofing work"
+  projectIntro="Real concrete and clay tiling installations and finishing details by DS Roofing."
+  projectPhotos={[
+    {
+      src: terracottaHipPhoto,
+      alt: 'Completed terracotta interlocking tiled roof and dry hip tiles by DS Roofing Cumbria',
+      caption: 'Interlocking terracotta roof tiles laid cleanly to a mechanically fixed hip and ridge.',
+      crop: 'object-[center_35%]',
+    },
+    {
+      src: dryVergePhoto,
+      alt: 'Tiled gable end finished with interlocking dark dry verge caps and white fascia by DS Roofing Cumbria',
+      caption: 'Interlocking dry verge gable caps and ventilated ridge fitted cleanly against new roofline.',
+      crop: 'object-[55%_40%]',
+    },
+    {
+      src: bayLeadTilePhoto,
+      alt: 'Plain clay tiled bay roof with hand-dressed lead hip roll and brick step flashing by DS Roofing Cumbria',
+      caption: 'Plain clay bay roof retiled with dressed lead hip roll and stepped brickwork flashing.',
+      crop: 'object-[center_45%]',
+    },
+  ]}
+  processSteps={[
+    {
+      title: 'Roof & loft inspection',
+      body: 'We check roof pitch, existing tile profile, timber rafters and underfelt condition in person.',
+    },
+    {
+      title: 'Profile match & quote',
+      body: 'We help you choose concrete or clay profiles and colours, with a clear fixed-scope written quote.',
+    },
+    {
+      title: 'Membrane, batten & tile',
+      body: 'Breathable membrane, treated battens, tiles, dry-fix ridges/verges and lead flashings are installed methodically.',
+    },
+    {
+      title: 'Clean-up & sign-off',
+      body: 'Gutters and driveways are cleared of debris and payment is due only once you have checked the finished roof.',
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Should I choose concrete tiles or clay tiles for my home?',
+      a: 'Concrete interlocking tiles cost less up front and suit most modern post-war houses and estates, with a typical 40–60 year lifespan. Clay tiles cost slightly more initially, hold their colour permanently, and suit character homes or steeper pitches with a 60–80+ year typical lifespan.',
+    },
+    {
+      q: 'What are dry ridge and dry verge systems, and are they better than mortar?',
+      a: 'Traditional sand-and-cement mortar cracks over time from frost and subtle timber movement. Dry ridge and dry verge systems use hidden mechanical clips and weatherproof seals to hold tiles firmly in high winds without ongoing re-pointing.',
+    },
+    {
+      q: 'Can you replace cracked tiles or upgrade just my ridge without a full re-roof?',
+      a: 'Yes. If your main roof tiles and underlay remain in good order, we regularly replace isolated broken tiles or upgrade failing mortar ridges and verges on their own.',
+    },
+    {
+      q: 'Do you take any deposit up front?',
+      a: 'Never. All inspections and quotes are free, and you pay only once the tiling work is finished.',
+    },
+  ]}
+>
+  {/* Tailored Feature: Concrete vs Clay Comparison + Finishing Details */}
+  <section class="border-t border-line bg-mist py-12 sm:py-16">
+    <div class="wrap space-y-12">
+      <div>
+        <div class="max-w-2xl">
+          <div data-reveal="heading">
+            <p class="eyebrow mb-2">
+              Choosing your tile
+            </p>
+            <h2 class="mt-2">Concrete vs clay roof tiles</h2>
+            <div class="ridge-line"></div>
+          </div>
+          <p class="mt-3.5 text-base text-ink-muted" data-reveal="support" data-reveal-delay="80">
+            Both coverings handle wet Cumbrian winters well when paired with breathable underlay and
+            sound battens. Lifespans and relative costs below are general guidance.
+          </p>
+        </div>
+
+        <div class="mt-10 grid gap-8 md:grid-cols-2" data-reveal-group data-reveal-step="75">
+          {
+            tileComparison.map((t) => (
+              <article class="flex flex-col" data-reveal="photo-card">
+                <div class="slate-frame">
+                  <div class="slate-frame-inner aspect-[16/9]">
+                    <div class="reveal-photo h-full w-full">
+                      <ImageSlot
+                        src={t.photo}
+                        alt={t.alt}
+                        label={t.name}
+                        class={t.crop}
+                        sizes="(min-width: 768px) 45vw, 100vw"
+                        tone="dark"
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="reveal-caption flex flex-col">
+                  <div class="mt-4 flex flex-wrap items-baseline justify-between gap-2 border-b border-line pb-3">
+                    <h3 class="text-xl font-extrabold text-navy-900">{t.name}</h3>
+                    <span class="rounded-sm border border-line bg-white px-2.5 py-0.5 text-xs font-extrabold text-navy-900">
+                      {t.cost}
+                    </span>
+                  </div>
+
+                  <dl class="mt-3 space-y-2.5 text-sm">
+                    <div class="flex flex-wrap justify-between gap-2">
+                      <dt class="font-bold text-ink-muted">Typical lifespan</dt>
+                      <dd class="font-extrabold text-navy-900">{t.lifespan}</dd>
+                    </div>
+                    <div class="flex flex-wrap justify-between gap-2">
+                      <dt class="font-bold text-ink-muted">Weight</dt>
+                      <dd class="font-semibold text-ink">{t.weight}</dd>
+                    </div>
+                    <div class="pt-1">
+                      <dt class="font-bold text-navy-900">Main strength</dt>
+                      <dd class="mt-0.5 leading-relaxed text-ink-muted">{t.pros}</dd>
+                    </div>
+                    <div>
+                      <dt class="font-bold text-navy-900">Keep in mind</dt>
+                      <dd class="mt-0.5 leading-relaxed text-ink-muted">{t.consideration}</dd>
+                    </div>
+                  </dl>
+                </div>
+              </article>
+            ))
+          }
+        </div>
+      </div>
+
+      {/* Finishing details strip — Open 3-column composition */}
+      <div class="border-t border-line pt-10">
+        <h3 class="text-xl font-extrabold text-navy-900" data-reveal="heading">
+          Finishing details that keep a tiled roof watertight
+        </h3>
+        <p class="mt-1.5 max-w-2xl text-sm text-ink-muted sm:text-base" data-reveal="support" data-reveal-delay="75">
+          Most leaks on tiled roofs happen at edges and junctions rather than through the tiles
+          themselves. Every DS Roofing installation pays close attention to these three areas:
+        </p>
+        <div class="mt-8 grid gap-8 md:grid-cols-3" data-reveal="support" data-reveal-delay="110">
+          {
+            finishingDetails.map((d) => (
+              <div class="border-t border-line pt-4">
+                <h4 class="text-base font-extrabold text-navy-900">{d.title}</h4>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{d.body}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</ServiceDetailLayout>

@@ -1,0 +1,193 @@
+---
+import ServiceDetailLayout from '../components/ServiceDetailLayout.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+
+import newSlateHero from '../assets/photos/gallery/DS-ROOFING-4.jpg';
+import reclaimedSlatePhoto from '../assets/photos/gallery/DS-ROOFING-5.jpg';
+import stripRelayPhoto from '../assets/photos/gallery/DS-ROOFING-1.jpg';
+
+import slateJobJuly from '../assets/photos/gallery/Slate-roofing-job-july-19-2-1000x800.jpg';
+import slateHippedPhoto from '../assets/photos/gallery/DS-ROOFING-2.jpg';
+import slateVeluxPhoto from '../assets/photos/gallery/Slate-roofing-velux-windows-2019-after-1000x800.jpg';
+
+const slateApproaches = [
+  {
+    tag: 'New natural slate',
+    title: 'Welsh, Spanish & Burlington slate',
+    lifespan: '60–100+ years guidance',
+    body: 'Brand-new riven natural slate graded by thickness and fixed with corrosion-resistant nails or hooks over breathable membrane. Ideal when existing slates have delaminated or softened.',
+    photo: newSlateHero,
+    alt: 'Newly laid uniform blue-grey natural slate roof slope and ventilated ridge',
+    crop: 'object-[center_35%]',
+  },
+  {
+    tag: 'Reclaimed & heritage slate',
+    title: 'Traditional weathered stone courses',
+    lifespan: 'Matches period character',
+    body: 'Sorted reclaimed and local stone slates laid in traditional coursing to blend seamlessly with Cumbrian cottages, farmhouses, stone terraces and conservation streetscapes.',
+    photo: reclaimedSlatePhoto,
+    alt: 'Traditional weathered reclaimed stone slate roof courses beside a stone chimney stack',
+    crop: 'object-center',
+  },
+  {
+    tag: 'Strip & relay',
+    title: 'Re-using your sound existing slates',
+    lifespan: 'Cost-saving renewal',
+    body: 'Often old slate roofs leak only because the original iron nails have rusted ("nail sickness"). Where the slates themselves remain solid, we strip, re-felt, re-batten and relay your sound slates, making up natural wastage with matching reclaimed slates.',
+    photo: stripRelayPhoto,
+    alt: 'Scaffolding in place during a natural slate strip-and-relay renewal on a Cumbrian house',
+    crop: 'object-[center_22%]',
+  },
+];
+---
+
+<ServiceDetailLayout
+  title="Slate Roofing in Carlisle & Cumbria | DS Roofing Cumbria"
+  description="Natural Welsh, Spanish, reclaimed and strip-and-relay slate roofing across Carlisle and Cumbria from DS Roofing Cumbria Ltd. Free inspections, no upfront payment."
+  heading="Slate Roofing"
+  kicker="Traditional & Modern Slating"
+  lede="From traditional Cumbrian cottages and Victorian terraces to modern extensions, we lay, salvage and repair natural and fibre-cement slate roofs built to stand up to heavy northern weather."
+  preselect="Slate roofing"
+  currentSlug="slate-roofing"
+  heroPhoto={newSlateHero}
+  heroAlt="Completed blue-grey natural slate roof slope and ventilated ridge installed by DS Roofing Cumbria"
+  heroCaption="Completed natural slate roof slope and neatly aligned ridge"
+  heroCrop="object-[40%_28%]"
+  overviewHeading="Crafted slating suited to Cumbrian homes"
+  overviewParagraphs={[
+    'Natural slate has protected homes across Carlisle, Brampton, Penrith, Keswick and West Cumbria for generations because stone absorbs almost no water and shrugs off frost and gale-force wind when properly fixed.',
+    'Before recommending a full new slate purchase, we always check whether your existing slates are suffering from nail fatigue rather than stone decay — giving you honest advice on new slate, reclaimed slate, lighter man-made fibre-cement slate, or a targeted repair.',
+  ]}
+  featuresHeading="Slate roofing work we carry out"
+  features={[
+    {
+      title: 'Full Natural Re-Slating',
+      body: 'Supply and installation of quality Welsh, Spanish and local-style natural slates over breathable felt and treated battens.',
+    },
+    {
+      title: 'Strip & Relay Existing Slate',
+      body: 'Careful stripping, sorting and re-fixing of sound existing slates with non-corrosive fixings and matching salvage replacements.',
+    },
+    {
+      title: 'Fibre-Cement Slates',
+      body: 'Uniform, lighter-weight man-made slates suited to modern extensions or roofs where structural timber load must stay low.',
+    },
+    {
+      title: 'Lead Valleys, Soakers & Ridges',
+      body: 'Individual lead soakers, step flashings, valley linings and dry or mortar-bedded ridges around stone and brick chimneys.',
+    },
+  ]}
+  noteBox="Individual slates can crack if walked on carelessly. Our roofers use proper roof ladders, cat ladders and scaffolding access to protect surrounding courses on every repair and re-slate."
+  projectHeading="Completed slate roofing projects"
+  projectIntro="Examples of full slate renewals, hipped roofs and roof-window flashings completed by our team."
+  projectPhotos={[
+    {
+      src: slateJobJuly,
+      alt: 'Completed natural slate roof slope and ridge on a detached property by DS Roofing Cumbria',
+      caption: 'Full natural slate roof with crisp coursing and mechanically secured ridge tiles.',
+      crop: 'object-[center_35%]',
+    },
+    {
+      src: slateHippedPhoto,
+      alt: 'Hipped natural slate roof replacement and dry hip detailing by DS Roofing Cumbria',
+      caption: 'Hipped slate re-roof showing closely mitred slate courses along the hip ridge.',
+      crop: 'object-[center_30%]',
+    },
+    {
+      src: slateVeluxPhoto,
+      alt: 'Completed slate roof with twin Velux windows and white chimney stack by DS Roofing Cumbria',
+      caption: 'Natural slate replacement integrated cleanly around twin Velux skylights and chimney flashing.',
+      crop: 'object-[center_28%]',
+    },
+  ]}
+  processSteps={[
+    {
+      title: 'Slate & fixing check',
+      body: 'We inspect the slates, headlap, loft underfelt and nail condition to see if slates can be repaired, relayed or replaced.',
+    },
+    {
+      title: 'Sample & written quote',
+      body: 'Where new or matching slates are needed, we talk through slate options and provide a clear written quotation.',
+    },
+    {
+      title: 'Sorted, gauged slating',
+      body: 'Slates are graded, holed and fixed cleanly with proper headlap, lead soakers and weatherproof ridge detailing.',
+    },
+    {
+      title: 'Pay on completion',
+      body: 'Site and gutters are left tidy, and you pay nothing until the slate work is complete and inspected.',
+    },
+  ]}
+  faqs={[
+    {
+      q: 'How do I know if my slate roof has "nail sickness" rather than bad slates?',
+      a: 'When slates start slipping down the roof whole and unbroken, it usually means the old iron nails have rusted through while the stone slates themselves still have decades of life left. We check both during our free inspection.',
+    },
+    {
+      q: 'What is the difference in lifespan between natural slate and fibre-cement slate?',
+      a: 'As general guidance, quality natural slate routinely lasts 60 to 100+ years, whereas lighter fibre-cement slates are a lower-cost option with a shorter service life. We explain weight and cost options clearly for your roof.',
+    },
+    {
+      q: 'Can you replace just a few slipped or cracked slates?',
+      a: 'Yes. For isolated storm damage or odd slipped slates, we carry out straightforward repairs using matching reclaimed slates and copper straps or hooks without pushing unnecessary re-roofs.',
+    },
+    {
+      q: 'Do you cover conservation or traditional stone properties in Cumbria?',
+      a: 'Yes — we work across Carlisle, Penrith, Keswick, Brampton and surrounding villages, matching traditional slate thicknesses, diminishing courses and leadwork details.',
+    },
+  ]}
+>
+  {/* Tailored Feature: New, Reclaimed & Strip-and-Relay Slate Examples */}
+  <section class="border-t border-line bg-mist py-12 sm:py-16">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <div data-reveal="heading">
+          <p class="eyebrow mb-2">
+            Three ways to approach a slate roof
+          </p>
+          <h2 class="mt-2">New, reclaimed &amp; strip-and-relay slate options</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <p class="mt-3.5 text-base text-ink-muted" data-reveal="support" data-reveal-delay="80">
+          Not every older slate roof needs brand-new stone. Here is how we match the right approach
+          to the condition of your slates and property.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-x-8 gap-y-10 lg:grid-cols-3" data-reveal-group data-reveal-step="70">
+        {
+          slateApproaches.map((item) => (
+            <article class="flex flex-col" data-reveal="photo-card">
+              <div class="slate-frame">
+                <div class="slate-frame-inner aspect-[16/10]">
+                  <div class="reveal-photo h-full w-full">
+                    <ImageSlot
+                      src={item.photo}
+                      alt={item.alt}
+                      label={item.title}
+                      class={item.crop}
+                      sizes="(min-width: 1024px) 30vw, 100vw"
+                      tone="dark"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="reveal-caption flex flex-col">
+                <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-extrabold uppercase tracking-widest text-van">
+                    {item.tag}
+                  </span>
+                  <span class="rounded-sm border border-line bg-white px-2.5 py-0.5 text-xs font-bold text-navy-900">
+                    {item.lifespan}
+                  </span>
+                </div>
+                <h3 class="mt-2 text-lg font-extrabold text-navy-900">{item.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-ink-muted">{item.body}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</ServiceDetailLayout>

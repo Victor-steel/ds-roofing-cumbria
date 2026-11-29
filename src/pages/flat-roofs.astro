@@ -1,0 +1,257 @@
+---
+import ServiceDetailLayout from '../components/ServiceDetailLayout.astro';
+
+import flatRoofHero from '../assets/photos/gallery/Flat-roofingServices1000x800.jpg';
+import grpDeckPhoto from '../assets/photos/gallery/AAA-new-roofing-pic-5.JPG';
+import smoothLeadFlatPhoto from '../assets/photos/homepage/Slider-flat-roof-800-x400_1.jpg';
+import feltFlatPhoto from '../assets/photos/homepage/Felt-Flat-roofing-1000x600.jpg';
+
+const flatSystems = [
+  {
+    name: 'GRP fibreglass',
+    badge: 'Approved installers',
+    lifespan: '25–35 years',
+    cost: '££',
+    weight: 'Light',
+    finish: 'Seamless rigid glass-fibre laminate & preformed edge trims',
+    bestFor: 'Dormers, bay windows, porches & extensions',
+    limitation: 'Requires dry weather while curing; less suited to very wide roof spans.',
+    pickValue: 'GRP fibreglass flat roof',
+  },
+  {
+    name: 'EPDM rubber',
+    badge: '10-yr product warranty',
+    lifespan: '30–50 years',
+    cost: '££',
+    weight: 'Very light',
+    finish: 'Cold-bonded single-ply synthetic rubber membrane',
+    bestFor: 'Home extensions, garages & larger flat roofs',
+    limitation: 'Sharp falling debris can puncture if unprotected; complex upstands need neat detailing.',
+    pickValue: 'EPDM rubber flat roof',
+  },
+  {
+    name: 'Torch-on felt',
+    badge: 'Approved installers',
+    lifespan: '15–25 years',
+    cost: '£',
+    weight: 'Light–medium',
+    finish: 'Multi-layer SBS bitumen underlay & mineral cap sheet',
+    bestFor: 'Garages, outbuildings & budget-conscious replacements',
+    limitation: 'Shorter typical lifespan than EPDM or GRP; lap joints weather sooner in strong sun.',
+    pickValue: 'Torch-on felt flat roof',
+  },
+];
+---
+
+<ServiceDetailLayout
+  title="Flat Roofing in Carlisle — GRP, EPDM & Felt | DS Roofing Cumbria"
+  description="Flat roof replacements and repairs in Carlisle & Cumbria from DS Roofing Cumbria Ltd. Approved installers of GRP fibreglass and felt systems, plus EPDM rubber with a 10-year product warranty."
+  heading="Flat Roofs"
+  kicker="Approved Flat Roof Installers"
+  lede="Flat roofing is one of our core specialisms. As approved installers of GRP fibreglass and multi-layer felt — alongside cold-applied EPDM rubber — we build clean, free-draining flat roofs across Cumbria and South West Scotland."
+  preselect="Flat roof (GRP, felt or EPDM)"
+  currentSlug="flat-roofs"
+  heroPhoto={flatRoofHero}
+  heroAlt="Completed seamless grey GRP fibreglass flat roof with preformed drip trims and stepped brickwork lead flashing by DS Roofing Cumbria"
+  heroCaption="Completed seamless GRP fibreglass flat roof, perimeter trims and stepped wall flashing"
+  heroCrop="object-[center_48%]"
+  overviewHeading="Built to drain cleanly and stay watertight"
+  overviewParagraphs={[
+    'Old flat roofs usually fail where ponding water, split felt laps or rotten timber decking let moisture creep beneath the covering. Patching over wet boards rarely lasts through a Cumbrian winter.',
+    'We strip failed coverings back to inspect the joists and boarding, renew damp OSB3 decking, check drainage falls and install the system that genuinely suits your roof size and budget — whether for a kitchen extension, garage, dormer, bay window or porch.',
+  ]}
+  featuresHeading="Flat roofing work included"
+  features={[
+    {
+      title: 'GRP Fibreglass (Approved)',
+      body: 'Seamless glass-fibre laminate laid over dry OSB3 decking with preformed perimeter drip trims and tough topcoat.',
+    },
+    {
+      title: 'EPDM Rubber (10-Yr Warranty)',
+      body: 'Flexible cold-bonded single-ply rubber sheets that cope effortlessly with frost, sun and thermal movement.',
+    },
+    {
+      title: 'Multi-Layer Felt (Approved)',
+      body: 'Modern SBS-modified bitumen underlays and mineral-surfaced cap sheets for durable, cost-effective protection.',
+    },
+    {
+      title: 'Decking, Fillets & Leadwork',
+      body: 'Replacement OSB3 boarding, timber firrings where needed, rainwater outlets and dressed lead wall flashings.',
+    },
+  ]}
+  noteBox="EPDM rubber products carry a 10-year manufacturer’s warranty, and all DS Roofing installation work is backed by our own satisfaction guarantee — with zero payment up front."
+  projectHeading="Completed flat roofing work"
+  projectIntro="GRP fibreglass, smooth membrane and multi-layer torch-on felt installations by DS Roofing."
+  projectPhotos={[
+    {
+      src: grpDeckPhoto,
+      alt: 'Freshly top-coated grey GRP fibreglass flat roof deck and perimeter upstands by DS Roofing Cumbria',
+      caption: 'Seamless grey GRP fibreglass flat roof finished with preformed edge trims and sealed upstands.',
+      crop: 'object-center',
+    },
+    {
+      src: smoothLeadFlatPhoto,
+      alt: 'Smooth dark grey flat roof covering with dressed code lead brickwork flashing by DS Roofing Cumbria',
+      caption: 'Dark grey flat roof installation paired with neatly stepped code lead flashing into brickwork.',
+      crop: 'object-center',
+    },
+    {
+      src: feltFlatPhoto,
+      alt: 'Multi-layer Pluvitec mineral cap sheet torch-on felt flat roof laid by DS Roofing Cumbria',
+      caption: 'Multi-layer mineral-surfaced torch-on felt flat roof laid cleanly across laps and edges.',
+      crop: 'object-center',
+    },
+  ]}
+  processSteps={[
+    {
+      title: 'Free deck & fall check',
+      body: 'We inspect your existing flat roof, outlets, wall flashings and ceiling below to check if timber boarding needs renewing.',
+    },
+    {
+      title: 'System advice & quote',
+      body: 'We compare GRP, EPDM rubber and torch-on felt for your roof shape and give you a clear written quotation.',
+    },
+    {
+      title: 'Dry deck & clean install',
+      body: 'Worn layers are stripped, sound OSB3 decking and trims are fixed, and the new waterproof membrane or laminate is laid.',
+    },
+    {
+      title: 'Inspection & sign-off',
+      body: 'All old felt and waste are removed from site, and you pay nothing until the finished flat roof is signed off.',
+    },
+  ]}
+  faqs={[
+    {
+      q: 'Which is better for my extension or garage: GRP fibreglass, EPDM rubber or felt?',
+      a: 'Each suits different roofs. GRP fibreglass forms a rigid, joint-free shell ideal for dormers, bays and porches. EPDM rubber comes in large flexible sheets with a 10-year product warranty, making it ideal for wider extensions and garages. Modern multi-layer torch-on felt keeps upfront costs lower while still providing dependable weatherproofing.',
+    },
+    {
+      q: 'Can you lay a new flat roof straight over old leaking felt?',
+      a: 'If water has soaked into the timber boards underneath, trapping moisture beneath a new layer leads to rot and blistering. We inspect the deck properly and replace wet or soft boards with fresh OSB3 decking so the new roof lasts.',
+    },
+    {
+      q: 'Do you fit roof lanterns, skylights or lead wall flashings on flat roofs?',
+      a: 'Yes. Kerb upstands for skylights and roof lanterns, rainwater outlets, fascia trims and dressed lead abutment flashings are all completed by our own roofers.',
+    },
+    {
+      q: 'How long does a typical domestic garage or extension flat roof take?',
+      a: 'Most single garages, porches and standard domestic extensions are stripped, re-decked and made watertight within one to three days, depending on size and weather.',
+    },
+  ]}
+>
+  {/* Tailored Feature: Compact GRP / EPDM / Felt Comparison */}
+  <section class="border-t border-line bg-mist py-12 sm:py-16">
+    <div class="wrap">
+      <div class="max-w-2xl">
+        <div data-reveal="heading">
+          <p class="eyebrow">Side-by-side guide</p>
+          <h2 class="mt-2">GRP vs EPDM vs torch-on felt</h2>
+          <div class="ridge-line"></div>
+        </div>
+        <p class="mt-3.5 text-base text-ink-muted" data-reveal="support" data-reveal-delay="80">
+          We install all three flat roof systems, so our advice is based on your roof size, access
+          and budget rather than pushing a single product.
+        </p>
+      </div>
+
+      {/* Desktop Compact Table */}
+      <div class="mt-8 hidden overflow-hidden rounded-md border border-line bg-white shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)] md:block" data-reveal data-reveal-delay="90">
+        <table class="w-full border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-line bg-navy-900 text-xs font-extrabold uppercase tracking-wider text-white">
+              <th scope="col" class="px-5 py-3.5">System</th>
+              <th scope="col" class="px-4 py-3.5">Typical lifespan</th>
+              <th scope="col" class="px-4 py-3.5">Relative cost</th>
+              <th scope="col" class="px-4 py-3.5">Best suited to</th>
+              <th scope="col" class="px-4 py-3.5">Main consideration</th>
+              <th scope="col" class="px-5 py-3.5 text-right">Enquire</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              flatSystems.map((sys) => (
+                <tr class="align-top transition-colors hover:bg-mist/65">
+                  <th scope="row" class="px-5 py-4 font-extrabold text-navy-900">
+                    <div class="text-base">{sys.name}</div>
+                    <span class="mt-1 inline-block rounded-sm bg-van-soft px-2 py-0.5 text-[0.7rem] font-extrabold uppercase tracking-wide text-van">
+                      {sys.badge}
+                    </span>
+                  </th>
+                  <td class="px-4 py-4 font-extrabold text-navy-900 whitespace-nowrap">
+                    {sys.lifespan}
+                    <div class="mt-0.5 text-xs font-medium text-ink-muted">Weight: {sys.weight}</div>
+                  </td>
+                  <td class="px-4 py-4 font-extrabold text-navy-900">{sys.cost}</td>
+                  <td class="px-4 py-4 text-ink">
+                    <div class="font-semibold text-navy-900">{sys.bestFor}</div>
+                    <div class="mt-0.5 text-xs text-ink-muted">{sys.finish}</div>
+                  </td>
+                  <td class="px-4 py-4 text-ink-muted max-w-xs">{sys.limitation}</td>
+                  <td class="px-5 py-4 text-right whitespace-nowrap">
+                    <a
+                      href="#quote-form"
+                      data-quote-pick={sys.pickValue}
+                      class="inline-flex items-center gap-1 font-extrabold text-van hover:text-van-deep hover:underline"
+                    >
+                      Select <span aria-hidden="true">&rarr;</span>
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      {/* Mobile Non-Scrolling Compact Cards */}
+      <div class="mt-6 grid gap-4 md:hidden" data-reveal-group data-reveal-step="65">
+        {
+          flatSystems.map((sys) => (
+            <article class="rounded-md border border-line bg-white p-5 shadow-[0_2px_10px_-2px_rgb(11_23_57_/_0.06)]" data-reveal>
+              <div class="flex items-start justify-between gap-2 border-b border-line pb-2.5">
+                <div>
+                  <h3 class="text-lg font-extrabold text-navy-900">{sys.name}</h3>
+                  <span class="mt-0.5 inline-block rounded-sm bg-van-soft px-2 py-0.5 text-[0.68rem] font-extrabold uppercase tracking-wide text-van">
+                    {sys.badge}
+                  </span>
+                </div>
+                <span class="rounded-sm bg-mist px-2.5 py-1 text-xs font-extrabold text-navy-900">
+                  {sys.cost}
+                </span>
+              </div>
+              <dl class="mt-3 space-y-2 text-sm">
+                <div class="flex justify-between gap-2">
+                  <dt class="font-bold text-ink-muted">Typical lifespan</dt>
+                  <dd class="font-extrabold text-navy-900">{sys.lifespan}</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="font-bold text-ink-muted">Weight</dt>
+                  <dd class="font-semibold text-ink">{sys.weight}</dd>
+                </div>
+                <div>
+                  <dt class="font-bold text-navy-900">Best suited to</dt>
+                  <dd class="text-ink-muted">{sys.bestFor}</dd>
+                </div>
+                <div>
+                  <dt class="font-bold text-navy-900">Main consideration</dt>
+                  <dd class="text-ink-muted">{sys.limitation}</dd>
+                </div>
+              </dl>
+              <a
+                href="#quote-form"
+                data-quote-pick={sys.pickValue}
+                class="mt-3.5 inline-flex items-center gap-1.5 text-sm font-extrabold text-van underline hover:text-van-deep"
+              >
+                Ask about {sys.name} <span aria-hidden="true">&rarr;</span>
+              </a>
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="mt-3 text-xs text-ink-muted">
+        <strong>Guidance note:</strong> Lifespan ranges and relative cost (<strong class="text-navy-900">&pound;</strong> lower upfront cost to <strong class="text-navy-900">&pound;&pound;</strong> mid-range) are general industry guidance and depend on roof fall, exposure and deck condition.
+      </p>
+    </div>
+  </section>
+</ServiceDetailLayout>

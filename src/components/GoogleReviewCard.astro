@@ -1,0 +1,116 @@
+---
+/**
+ * Google-style review card.
+ * Usage: <GoogleReviewCard review={review} />
+ *
+ * Shows the Google "G" and gold stars only when the review in src/data/site.ts
+ * has source: 'google' and a stars value. Long reviews are cut to 6 lines with a
+ * "Read more" button (with JavaScript off, the full review is always shown).
+ */
+import type { Review } from '../data/site';
+
+interface Props {
+  review: Review;
+  class?: string;
+}
+
+const { review, class: className = '' } = Astro.props;
+
+// Google-like avatar colours, picked from the name so each person keeps the same colour
+const avatarColours = ['#1a73e8', '#188038', '#e37400', '#8430ce', '#d93025', '#007b83'];
+const colourIndex = [...review.name].reduce((sum, ch) => sum + ch.charCodeAt(0), 0) % avatarColours.length;
+const avatarColour = avatarColours[colourIndex];
+
+const isGoogle = review.source === 'google';
+const stars = review.stars ?? 0;
+const starIndices = [0, 1, 2, 3, 4];
+---
+
+<figure
+  class={`review-card flex h-full flex-col rounded-md bg-white p-5 text-ink ring-1 ring-black/8 shadow-[0_10px_24px_-12px_rgb(7_16_40_/_0.38)] transition duration-200 ease-out motion-safe:hover:-translate-y-0.5 hover:shadow-[0_16px_30px_-12px_rgb(7_16_40_/_0.48)] sm:p-6 ${className}`}
+  data-review-card
+>
+  <figcaption class="flex items-center gap-3">
+    <span
+      class="grid size-10 shrink-0 place-items-center rounded-full text-base font-bold text-white"
+      style={`background-color: ${avatarColour}`}
+      aria-hidden="true"
+    >
+      {review.name.charAt(0).toUpperCase()}
+    </span>
+    <span class="min-w-0 flex-1">
+      <span class="block truncate text-[15px] font-bold leading-tight text-navy-900">{review.name}</span>
+      <span class="mt-0.5 block text-xs text-ink-muted">
+        {review.area}{isGoogle && <> &middot; Google review</>}
+      </span>
+    </span>
+    {
+      isGoogle && (
+        <svg class="size-5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+          <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+          <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+          <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+        </svg>
+      )
+    }
+  </figcaption>
+
+  {
+    stars > 0 && (
+      <div class="mt-4 flex items-center gap-0.5" role="img" aria-label={`Rated ${stars} out of 5`}>
+        {starIndices.map((i) => (
+          <svg
+            class={`size-[18px] ${i < stars ? 'text-[#FBBC05]' : 'text-line'}`}
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.957a1 1 0 00.95.69h4.162c.969 0 1.371 1.24.588 1.81l-3.368 2.448a1 1 0 00-.364 1.118l1.287 3.957c.3.921-.755 1.688-1.54 1.118l-3.368-2.448a1 1 0 00-1.175 0l-3.368 2.448c-.784.57-1.838-.197-1.539-1.118l1.287-3.957a1 1 0 00-.364-1.118L2.098 9.384c-.783-.57-.38-1.81.588-1.81h4.162a1 1 0 00.95-.69l1.286-3.957z" />
+          </svg>
+        ))}
+      </div>
+    )
+  }
+
+  <blockquote class="mt-3 flex-1">
+    <p class="text-[15px] leading-relaxed text-ink" data-review-text>{review.quote}</p>
+  </blockquote>
+
+  <button
+    type="button"
+    class="mt-3 hidden self-start rounded-sm text-sm font-bold text-[#1a73e8] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1a73e8]"
+    aria-expanded="false"
+    data-review-toggle
+  >
+    Read more
+  </button>
+</figure>
+
+<script>
+  const MAX_LINES = 6;
+
+  function setUpReviewCards() {
+    document.querySelectorAll<HTMLElement>('[data-review-card]').forEach((card) => {
+      if (card.dataset.reviewReady) return;
+      card.dataset.reviewReady = 'true';
+
+      const text = card.querySelector<HTMLElement>('[data-review-text]');
+      const toggle = card.querySelector<HTMLButtonElement>('[data-review-toggle]');
+      if (!text || !toggle) return;
+
+      const lineHeight = parseFloat(getComputedStyle(text).lineHeight) || 24;
+      if (text.scrollHeight <= lineHeight * MAX_LINES + 2) return;
+
+      text.classList.add('line-clamp-6');
+      toggle.classList.remove('hidden');
+      toggle.addEventListener('click', () => {
+        const isOpen = text.classList.toggle('line-clamp-6') === false;
+        toggle.textContent = isOpen ? 'Show less' : 'Read more';
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+    });
+  }
+
+  setUpReviewCards();
+</script>
