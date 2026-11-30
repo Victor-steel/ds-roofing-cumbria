@@ -3,37 +3,65 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { business } from '../data/site';
 
-const { mobile, office } = business.phones;
+const { mobile } = business.phones;
 ---
 
 <BaseLayout
   title="Thank you | DS Roofing Cumbria Ltd"
-  description="Your quote request has been sent to DS Roofing Cumbria Ltd."
+  description="Your roofing enquiry has been received by DS Roofing Cumbria Ltd."
   noindex
 >
-  <section class="py-20 sm:py-28">
+  <section class="relative isolate overflow-hidden bg-navy-900 py-14 text-white sm:py-20">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
     <div class="wrap max-w-3xl">
       <span
-        class="grid size-14 place-items-center rounded-full bg-van text-white"
+        class="grid size-12 place-items-center rounded-full bg-van text-white"
         aria-hidden="true"
       >
-        <Icon name="check" class="size-7" strokeWidth={3} />
+        <Icon name="check" class="size-6" strokeWidth={3} />
       </span>
-      <h1 class="mt-6 text-[clamp(2.25rem,6vw,3.75rem)]">Thanks, your quote request has been sent</h1>
-      <p class="mt-6 max-w-[38rem] text-xl text-ink-muted">
-        We'll be in touch about your job. If it's urgent, call us now. We're available 24/7.
+
+      <h1 class="mt-5 text-white">Thanks for your enquiry</h1>
+      <div class="ridge-line"></div>
+
+      <p class="mt-5 max-w-2xl text-base leading-relaxed text-navy-100 sm:text-lg">
+        We&rsquo;ve received your roofing enquiry. The DS Roofing team will review your details and
+        get in touch to discuss the next steps.
       </p>
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-        <a href={mobile.href} class="btn btn-primary btn-lg"
-          ><Icon name="phone" class="size-5" /> Call {mobile.display}</a
+
+      <div class="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+        <a href="/gallery/" class="btn btn-primary btn-lg whitespace-nowrap">
+          View our completed work
+        </a>
+        <a
+          href="/"
+          class="inline-flex items-center gap-1.5 text-sm font-extrabold text-white underline decoration-van decoration-2 underline-offset-4 transition-colors hover:text-[#ff858e] sm:text-base"
         >
-        <a href={office.href} class="btn btn-outline-dark btn-lg"
-          ><Icon name="phone" class="size-5" /> Office {office.display}</a
-        >
+          Back to homepage <span aria-hidden="true">&rarr;</span>
+        </a>
       </div>
-      <p class="mt-10">
-        <a href="/" class="font-bold underline decoration-van decoration-[3px]">Back to the home page</a>
-      </p>
+
+      <div class="mt-10 rounded-md border border-white/15 bg-navy-950/75 p-5 sm:p-6">
+        <div class="flex items-start gap-3.5 sm:items-center">
+          <span
+            class="grid size-10 shrink-0 place-items-center rounded-sm bg-van text-white"
+            aria-hidden="true"
+          >
+            <Icon name="phone" class="size-5" />
+          </span>
+          <p class="text-sm leading-relaxed text-navy-100 sm:text-base">
+            <strong class="font-extrabold text-white">Roof leaking right now?</strong> For urgent
+            help, call us directly on{' '}
+            <a
+              href={mobile.href}
+              class="font-extrabold whitespace-nowrap text-white underline decoration-van decoration-2 underline-offset-4 transition-colors hover:text-[#ff858e]"
+            >
+              {mobile.display}
+            </a>
+            .
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 </BaseLayout>

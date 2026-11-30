@@ -8,6 +8,7 @@ import ImageSlot from '../components/ImageSlot.astro';
 import CoverageMap from '../components/CoverageMap.astro';
 import QuoteBand from '../components/QuoteBand.astro';
 import ProjectViewer from '../components/ProjectViewer.astro';
+import ServicesShowcase from '../components/ServicesShowcase.astro';
 import { homepageProjects } from '../data/projects';
 import {
   business,
@@ -27,10 +28,7 @@ import heroRoofPhoto from '../assets/photos/gallery/Slate-roofing-velux-windows-
 import newRoofsPhoto from '../assets/photos/homepage/Slate-job-cover-2019.jpg';
 import hippedSlateHeroPhoto from '../assets/photos/gallery/DS-ROOFING-2.jpg';
 import slatePhoto from '../assets/photos/gallery/DS-ROOFING-4.jpg';
-import tiledPhoto from '../assets/photos/homepage/Tiling-from-fb1000x600.jpg';
 import flatRoofPhoto from '../assets/photos/gallery/Flat-roofingServices1000x800.jpg';
-import repairsPhoto from '../assets/photos/gallery/DS-ROOFING-3.jpg';
-import rooflinePhoto from '../assets/photos/homepage/UPVC-ROOFLINE-2000x1200.jpg';
 
 import matClayPhoto from '../assets/photos/homepage/terracotta-roof-tiles-roofshieldLightbox-initial-800x600.jpg';
 import matConcretePhoto from '../assets/photos/gallery/AFTER-Gallery1000x800.jpg';
@@ -52,15 +50,6 @@ const materialPhotos: Record<string, { src: ImageMetadata; crop?: string }> = {
 
 const pitchedMaterials = roofingMaterials.filter((m) => m.category === 'pitched');
 const flatMaterials = roofingMaterials.filter((m) => m.category === 'flat');
-
-const servicePhotos: Record<string, { src: ImageMetadata; crop: string }> = {
-  'new-roofs': { src: newRoofsPhoto, crop: 'object-[center_45%]' },
-  'slate-roofing': { src: slatePhoto, crop: 'object-[42%_26%]' },
-  'tiled-roofing': { src: tiledPhoto, crop: 'object-[center_40%]' },
-  'flat-roofs': { src: flatRoofPhoto, crop: 'object-[center_36%]' },
-  'roof-repairs': { src: repairsPhoto, crop: 'object-[center_36%]' },
-  roofline: { src: rooflinePhoto, crop: 'object-[38%_28%]' },
-};
 
 const accreditationLogos: Record<string, ImageMetadata> = {
   'City & Guilds': cityGuildsLogo,
@@ -431,145 +420,7 @@ const heroPreloadImg = await getImage({
   </section>
 
   {/* Services — Full-Width Enlarged 3x2 Angled Slate Roof Showcase (fills ~1 desktop viewport beneath sticky header) */}
-  <section
-    id="services"
-    class="services-showcase w-full border-t border-navy-950 border-b border-b-navy-950 bg-navy-950 text-white"
-  >
-    {/* Compact Section Header Bar */}
-    <div class="relative isolate shrink-0 overflow-hidden border-b border-white/15 bg-navy-900 py-3.5 lg:py-4">
-      <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
-      <div class="wrap flex flex-col gap-1.5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
-        <div data-reveal="heading">
-          <h2 class="text-white lg:text-[1.95rem]">Roofing services</h2>
-          <div class="ridge-line !mt-2"></div>
-        </div>
-        <p class="max-w-xl text-sm text-navy-100 sm:text-base" data-reveal="support" data-reveal-delay="75">
-          From a missing slate to a complete re-roof, we work on homes and commercial buildings
-          across Cumbria and South West Scotland.
-        </p>
-      </div>
-    </div>
-
-    {/* Cohesive 2-Course Angled Slate Stage */}
-    <div class="roof-deck">
-      {/* Upper Overlapping Course — 3 Angled Roof Slopes */}
-      <div class="roof-course-row roof-course-row--upper" data-reveal-group data-reveal-step="70">
-        {
-          services.slice(0, 3).map((s, idx) => {
-            const focusPolys = [
-              '0,0 34.2,0 32.85,100 0,100',
-              '34.2,0 65.8,0 67.15,100 32.85,100',
-              '65.8,0 100,0 100,100 67.15,100',
-            ];
-            return (
-              <a href={s.href} class={`slate-portal slate-portal--${idx + 1} group`} data-reveal="slate">
-                <div class="slate-portal__media" aria-hidden="true">
-                  <div class="slate-portal__photo">
-                    <ImageSlot
-                      src={servicePhotos[s.slug].src}
-                      label={s.image.label}
-                      alt=""
-                      class={servicePhotos[s.slug].crop}
-                      sizes="(min-width: 1024px) 37vw, (min-width: 640px) 50vw, 100vw"
-                      tone="dark"
-                    />
-                  </div>
-                  <div class="slate-portal__veil"></div>
-                </div>
-                <svg
-                  class="slate-portal__focus"
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <polygon
-                    points={focusPolys[idx]}
-                    fill="none"
-                    stroke="#c81e2b"
-                    stroke-width="6"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-
-                <div class="slate-portal__content max-w-[26rem]">
-                  <span
-                    class="mb-2.5 block h-0.5 w-7 origin-left bg-van transition-transform duration-200 group-hover:scale-x-[1.65]"
-                    aria-hidden="true"
-                  ></span>
-                  <h3 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-[1.45rem] xl:text-[1.65rem]">
-                    {s.name}
-                  </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-navy-100 lg:text-[0.95rem] xl:text-base">{s.summary}</p>
-                  <span class="mt-3.5 inline-flex items-center gap-2 text-sm font-extrabold text-white underline decoration-van decoration-2 underline-offset-4 transition-colors duration-200 group-hover:text-[#ff858e] lg:text-[0.95rem]">
-                    View service <span aria-hidden="true">&rarr;</span>
-                  </span>
-                </div>
-              </a>
-            );
-          })
-        }
-      </div>
-
-      {/* Lower Overlapping Course — Continues Pitch Seams Cleanly */}
-      <div class="roof-course-row roof-course-row--lower" data-reveal-group data-reveal-step="70" data-reveal-base="60">
-        {
-          services.slice(3, 6).map((s, i) => {
-            const idx = i + 3;
-            const focusPolys = [
-              '0,0 32.85,0 31.5,100 0,100',
-              '32.85,0 67.15,0 68.5,100 31.5,100',
-              '67.15,0 100,0 100,100 68.5,100',
-            ];
-            return (
-              <a href={s.href} class={`slate-portal slate-portal--${idx + 1} group`} data-reveal="slate">
-                <div class="slate-portal__media" aria-hidden="true">
-                  <div class="slate-portal__photo">
-                    <ImageSlot
-                      src={servicePhotos[s.slug].src}
-                      label={s.image.label}
-                      alt=""
-                      class={servicePhotos[s.slug].crop}
-                      sizes="(min-width: 1024px) 37vw, (min-width: 640px) 50vw, 100vw"
-                      tone="dark"
-                    />
-                  </div>
-                  <div class="slate-portal__veil"></div>
-                </div>
-                <svg
-                  class="slate-portal__focus"
-                  viewBox="0 0 100 100"
-                  preserveAspectRatio="none"
-                  aria-hidden="true"
-                >
-                  <polygon
-                    points={focusPolys[i]}
-                    fill="none"
-                    stroke="#c81e2b"
-                    stroke-width="6"
-                    vector-effect="non-scaling-stroke"
-                  />
-                </svg>
-
-                <div class="slate-portal__content max-w-[26rem]">
-                  <span
-                    class="mb-2.5 block h-0.5 w-7 origin-left bg-van transition-transform duration-200 group-hover:scale-x-[1.65]"
-                    aria-hidden="true"
-                  ></span>
-                  <h3 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-[1.45rem] xl:text-[1.65rem]">
-                    {s.name}
-                  </h3>
-                  <p class="mt-2 text-sm leading-relaxed text-navy-100 lg:text-[0.95rem] xl:text-base">{s.summary}</p>
-                  <span class="mt-3.5 inline-flex items-center gap-2 text-sm font-extrabold text-white underline decoration-van decoration-2 underline-offset-4 transition-colors duration-200 group-hover:text-[#ff858e] lg:text-[0.95rem]">
-                    View service <span aria-hidden="true">&rarr;</span>
-                  </span>
-                </div>
-              </a>
-            );
-          })
-        }
-      </div>
-    </div>
-  </section>
+  <ServicesShowcase />
 
   {/* Why choose DS Roofing — Open typographic composition */}
   <section class="bg-white py-12 sm:py-16">
@@ -997,7 +848,7 @@ const heroPreloadImg = await getImage({
               return (
                 <li>
                   <a
-                    href={`/areas-covered/#${slug}`}
+                    href={town === 'Penrith' ? '/roofers-penrith/' : `/areas-covered/#${slug}`}
                     data-town-pill={slug}
                     data-town-label={town}
                     class={`town-pill flex items-center justify-between rounded-md px-3.5 py-2.5 text-base font-extrabold ${idx === 0 ? 'is-active' : ''}`}

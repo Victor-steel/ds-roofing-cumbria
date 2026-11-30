@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import QuoteBand from '../components/QuoteBand.astro';
+import ServicesShowcase from '../components/ServicesShowcase.astro';
 import { business, services } from '../data/site';
 
 import heroPhoto from '../assets/photos/gallery/DS-ROOFING-2.jpg';
@@ -12,77 +13,43 @@ import leadPhoto from '../assets/photos/gallery/Lead-work-before-and-after-1000x
 
 const { mobile, office } = business.phones;
 
-const penrithServices = [
-  {
-    title: 'Roof repairs & leak investigations',
-    body: 'We trace where rainwater is actually getting in — whether from a slipped slate, split valley lining, perished flashing or wind-lifted ridge — and carry out lasting repairs with 24/7 emergency call-outs.',
-    links: [{ label: 'Roof repairs service', href: '/roof-repairs/' }],
-  },
-  {
-    title: 'New roofs & full re-roofing',
-    body: 'When older felt, battens or roof coverings are beyond patch repair, we strip back cleanly, inspect timbers, fit breathable membrane and install a complete new roof built for Cumbria weather.',
-    links: [{ label: 'New roofs & re-roofs', href: '/new-roofs/' }],
-  },
-  {
-    title: 'Slate & tiled roofing',
-    body: 'Natural slate work for period stone homes and cottages alongside concrete and clay tiling with mechanical dry-ridge and dry-verge systems that resist frost and high winds.',
-    links: [
-      { label: 'Slate roofing', href: '/slate-roofing/' },
-      { label: 'Tiled roofing', href: '/tiled-roofing/' },
-    ],
-  },
-  {
-    title: 'Flat roofing (GRP, felt & EPDM)',
-    body: 'Watertight flat roof replacements and repairs for extensions, garages, dormers and porches. We are approved installers of GRP fibreglass and built-up felt systems, plus EPDM rubber.',
-    links: [{ label: 'Flat roofing service', href: '/flat-roofs/' }],
-  },
-  {
-    title: 'Chimneys, leadwork & roofline',
-    body: 'Hand-dressed code lead step flashings and back gutters, chimney re-pointing and upper stack rebuilds, plus UPVC fascias, soffits, bargeboards and rainwater guttering.',
-    links: [
-      { label: 'Roofline & guttering', href: '/roofline/' },
-      { label: 'Chimney & lead repairs', href: '/roof-repairs/' },
-    ],
-  },
-];
-
 const examplePhotos = [
   {
     src: repairPhoto,
     alt: 'Hand-dressed code lead valley, stepped brickwork flashing and natural slate repair by DS Roofing Cumbria',
-    caption: 'Example of DS Roofing work: hand-dressed code lead valley, brickwork step flashings and natural slate repair.',
+    caption: 'Lead valley and slate repairs',
     crop: 'object-[center_42%]',
   },
   {
     src: flatPhoto,
     alt: 'Completed grey GRP fibreglass flat roof with neat perimeter trims by DS Roofing Cumbria',
-    caption: 'Example of DS Roofing work: seamless grey GRP fibreglass flat roof with neat perimeter edge trims.',
+    caption: 'GRP flat roof installation',
     crop: 'object-center',
   },
   {
     src: leadPhoto,
     alt: 'Before and after chimney lead flashing repair showing split old lead replaced with dressed code lead',
-    caption: 'Example of DS Roofing work: split chimney lead flashing stripped and replaced with freshly dressed code lead.',
+    caption: 'Chimney lead flashing replacement',
     crop: 'object-center',
   },
 ];
 
 const processSteps = [
   {
-    title: '1. Call or send your details',
+    title: 'Call or send your details',
     body: `Call ${mobile.display} (24/7) or ${office.display}, or use the quote form below to tell us what you have noticed.`,
   },
   {
-    title: '2. Roof-level inspection',
+    title: 'Roof-level inspection',
     body: 'We visit your property in Penrith or the surrounding area with no call-out fee and inspect the roof properly rather than guessing from the ground.',
   },
   {
-    title: '3. Clear, written quote',
+    title: 'Clear, written quote',
     body: 'You get an honest explanation of what needs doing — whether a targeted repair will solve it or a replacement makes more sense — with a free written quote.',
   },
   {
-    title: '4. Tidy work & pay on completion',
-    body: 'All work is completed cleanly and waste is cleared. There is no money up front on repairs (10% deposit only on full new roofs), with payment on completion.',
+    title: 'Tidy work & completion',
+    body: 'All work is completed cleanly and waste is cleared. Repairs require no upfront payment (10% deposit only on full new roofs), with the balance paid on completion.',
   },
 ];
 
@@ -109,7 +76,7 @@ const faqs = [
   },
   {
     q: 'How do deposits and payments work?',
-    a: 'There is no money up front on roof repairs — you pay only on completion by Visa, Mastercard, debit card or cash. Full new roofs require only a 10% deposit, with the balance paid when the job is finished.',
+    a: 'Repairs require no upfront payment — you pay on completion by Visa, Mastercard, debit card or cash. Full new roofs require a 10% deposit, with the balance on completion.',
   },
 ];
 ---
@@ -144,10 +111,8 @@ const faqs = [
           </p>
           <h1 class="mt-2.5">Roofers in Penrith</h1>
           <p class="mt-4 max-w-[36rem] text-base leading-relaxed text-navy-100 sm:text-lg">
-            Carlisle-based DS Roofing Cumbria Ltd carries out roof repairs, leak investigations,
-            full re-roofs, slate and tiled roofing, flat roofs, chimney repairs and roofline work for
-            homeowners in Penrith and the surrounding area &mdash; with no call-out fee and free
-            written quotes.
+            Roof repairs, new roofs and flat roofing for homes across Penrith and the Eden Valley.
+            Carlisle-based roofers offering free inspections and written quotes.
           </p>
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -166,7 +131,7 @@ const faqs = [
               {office.display}
             </a>
             <span class="mx-2 text-white/40" aria-hidden="true">&bull;</span>
-            No call-out fee &bull; Pay only on completion
+            No call-out fee &bull; No upfront payment on repairs
           </p>
         </div>
 
@@ -216,39 +181,21 @@ const faqs = [
         </div>
       </div>
 
-      <div class="mt-12 border-t border-line pt-8">
-        <p class="eyebrow mb-6" data-reveal="heading">Roofing services available</p>
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-reveal-group data-reveal-step="65" data-reveal-cap="3">
-          {
-            penrithServices.map((item) => (
-              <article
-                class="flex flex-col justify-between rounded-md border border-line bg-mist/40 p-6 transition-colors hover:border-navy-900"
-                data-reveal
-              >
-                <div>
-                  <h3 class="text-lg font-extrabold leading-snug text-navy-900">{item.title}</h3>
-                  <p class="mt-2.5 text-sm leading-relaxed text-ink-muted">{item.body}</p>
-                </div>
-                <div class="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 border-t border-line/70 pt-3">
-                  {item.links.map((l) => (
-                    <a href={l.href} class="text-sm font-extrabold text-van hover:underline">
-                      {l.label} &rarr;
-                    </a>
-                  ))}
-                </div>
-              </article>
-            ))
-          }
-        </div>
-      </div>
-
       <p class="mt-10 max-w-3xl border-t border-line/60 pt-6 text-sm leading-relaxed text-ink-muted sm:text-base" data-reveal="support">
         <strong class="font-extrabold text-navy-900">Clear pricing &amp; payment terms:</strong> We never
-        charge a call-out fee and never ask for money up front on repairs. Full new roofs require only
-        a 10% deposit, with the balance paid on completion by Visa, Mastercard, debit card or cash.
+        charge a call-out fee. Repairs require no upfront payment (you pay on completion), and full
+        new roofs require a 10% deposit with the balance paid on completion by Visa, Mastercard,
+        debit card or cash.
       </p>
     </div>
   </section>
+
+  {/* 2b. Homepage Roofing Services Component (All 6 Services) */}
+  <ServicesShowcase
+    id="penrith-services"
+    heading="Roofing services in Penrith"
+    intro="From a slipped slate to a complete re-roof, we carry out all six core services for homes in Penrith and the Eden Valley."
+  />
 
   {/* 3. Examples of DS Roofing's Work */}
   <section class="border-t border-line bg-mist py-12 sm:py-16">

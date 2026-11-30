@@ -1,0 +1,187 @@
+---
+import type { ImageMetadata } from 'astro';
+import ImageSlot from './ImageSlot.astro';
+import { services } from '../data/site';
+
+import newRoofsPhoto from '../assets/photos/homepage/Slate-job-cover-2019.jpg';
+import slatePhoto from '../assets/photos/gallery/DS-ROOFING-4.jpg';
+import tiledPhoto from '../assets/photos/homepage/Tiling-from-fb1000x600.jpg';
+import flatRoofPhoto from '../assets/photos/gallery/Flat-roofingServices1000x800.jpg';
+import repairsPhoto from '../assets/photos/gallery/DS-ROOFING-3.jpg';
+import rooflinePhoto from '../assets/photos/homepage/UPVC-ROOFLINE-2000x1200.jpg';
+
+interface Props {
+  id?: string;
+  heading?: string;
+  intro?: string;
+}
+
+const {
+  id = 'services',
+  heading = 'Roofing services',
+  intro = 'From a missing slate to a complete re-roof, we work on homes and commercial buildings across Cumbria and South West Scotland.',
+} = Astro.props;
+
+const servicePhotos: Record<string, { src: ImageMetadata; crop: string }> = {
+  'new-roofs': { src: newRoofsPhoto, crop: 'object-[center_45%]' },
+  'slate-roofing': { src: slatePhoto, crop: 'object-[42%_26%]' },
+  'tiled-roofing': { src: tiledPhoto, crop: 'object-[center_40%]' },
+  'flat-roofs': { src: flatRoofPhoto, crop: 'object-[center_36%]' },
+  'roof-repairs': { src: repairsPhoto, crop: 'object-[center_36%]' },
+  roofline: { src: rooflinePhoto, crop: 'object-[38%_28%]' },
+};
+
+const upperFocusPolys = [
+  '0,0 34.2,0 32.85,100 0,100',
+  '34.2,0 65.8,0 67.15,100 32.85,100',
+  '65.8,0 100,0 100,100 67.15,100',
+];
+
+const lowerFocusPolys = [
+  '0,0 32.85,0 31.5,100 0,100',
+  '32.85,0 67.15,0 68.5,100 31.5,100',
+  '67.15,0 100,0 100,100 68.5,100',
+];
+---
+
+<section
+  id={id}
+  class="services-showcase w-full border-t border-navy-950 border-b border-b-navy-950 bg-navy-950 text-white"
+>
+  {/* Compact Section Header Bar */}
+  <div class="relative isolate shrink-0 overflow-hidden border-b border-white/15 bg-navy-900 py-3.5 lg:py-4">
+    <div class="slate-texture absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div class="wrap flex flex-col gap-1.5 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
+      <div data-reveal="heading">
+        <h2 class="text-white lg:text-[1.95rem]">{heading}</h2>
+        <div class="ridge-line !mt-2"></div>
+      </div>
+      <p class="max-w-xl text-sm text-navy-100 sm:text-base" data-reveal="support" data-reveal-delay="75">
+        {intro}
+      </p>
+    </div>
+  </div>
+
+  {/* Cohesive 2-Course Angled Slate Stage */}
+  <div class="roof-deck">
+    {/* Upper Overlapping Course — 3 Angled Roof Slopes */}
+    <div class="roof-course-row roof-course-row--upper" data-reveal-group data-reveal-step="70">
+      {
+        services.slice(0, 3).map((s, idx) => (
+          <a href={s.href} class={`slate-portal slate-portal--${idx + 1} group`} data-reveal="slate">
+            <div class="slate-portal__media" aria-hidden="true">
+              <div class="slate-portal__photo">
+                <ImageSlot
+                  src={servicePhotos[s.slug].src}
+                  label={s.image.label}
+                  alt=""
+                  class={servicePhotos[s.slug].crop}
+                  sizes="(min-width: 1024px) 37vw, (min-width: 640px) 50vw, 100vw"
+                  tone="dark"
+                />
+              </div>
+              <div class="slate-portal__veil"></div>
+            </div>
+            <svg
+              class="slate-portal__focus"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <polygon
+                points={upperFocusPolys[idx]}
+                fill="none"
+                stroke="#c81e2b"
+                stroke-width="6"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+
+            <div class="slate-portal__content max-w-[26rem]">
+              <span
+                class="mb-2.5 block h-0.5 w-7 origin-left bg-van transition-transform duration-200 group-hover:scale-x-[1.65]"
+                aria-hidden="true"
+              ></span>
+              <h3 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-[1.45rem] xl:text-[1.65rem]">
+                {s.name}
+              </h3>
+              <p class="mt-2 text-sm leading-relaxed text-navy-100 lg:text-[0.95rem] xl:text-base">{s.summary}</p>
+              <span class="mt-3.5 inline-flex items-center gap-2 text-sm font-extrabold text-white underline decoration-van decoration-2 underline-offset-4 transition-colors duration-200 group-hover:text-[#ff858e] lg:text-[0.95rem]">
+                View service <span aria-hidden="true">&rarr;</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+
+    {/* Lower Overlapping Course — Continues Pitch Seams Cleanly */}
+    <div class="roof-course-row roof-course-row--lower" data-reveal-group data-reveal-step="70" data-reveal-base="60">
+      {
+        services.slice(3, 6).map((s, i) => {
+          const idx = i + 3;
+          return (
+            <a href={s.href} class={`slate-portal slate-portal--${idx + 1} group`} data-reveal="slate">
+              <div class="slate-portal__media" aria-hidden="true">
+                <div class="slate-portal__photo">
+                  <ImageSlot
+                    src={servicePhotos[s.slug].src}
+                    label={s.image.label}
+                    alt=""
+                    class={servicePhotos[s.slug].crop}
+                    sizes="(min-width: 1024px) 37vw, (min-width: 640px) 50vw, 100vw"
+                    tone="dark"
+                  />
+                </div>
+                <div class="slate-portal__veil"></div>
+              </div>
+              <svg
+                class="slate-portal__focus"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+                aria-hidden="true"
+              >
+                <polygon
+                  points={lowerFocusPolys[i]}
+                  fill="none"
+                  stroke="#c81e2b"
+                  stroke-width="6"
+                  vector-effect="non-scaling-stroke"
+                />
+              </svg>
+
+              <div class="slate-portal__content max-w-[26rem]">
+                <span
+                  class="mb-2.5 block h-0.5 w-7 origin-left bg-van transition-transform duration-200 group-hover:scale-x-[1.65]"
+                  aria-hidden="true"
+                ></span>
+                <h3 class="text-xl font-extrabold tracking-tight text-white sm:text-2xl lg:text-[1.45rem] xl:text-[1.65rem]">
+                  {s.name}
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-navy-100 lg:text-[0.95rem] xl:text-base">{s.summary}</p>
+                <span class="mt-3.5 inline-flex items-center gap-2 text-sm font-extrabold text-white underline decoration-van decoration-2 underline-offset-4 transition-colors duration-200 group-hover:text-[#ff858e] lg:text-[0.95rem]">
+                  View service <span aria-hidden="true">&rarr;</span>
+                </span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const stickyHeader = document.querySelector('header');
+  const showcases = Array.from(document.querySelectorAll<HTMLElement>('.services-showcase'));
+  if (stickyHeader && showcases.length > 0) {
+    const syncStickyHeight = () => {
+      const h = Math.round(stickyHeader.getBoundingClientRect().height);
+      if (h > 0) {
+        showcases.forEach((el) => el.style.setProperty('--sticky-h', `${h}px`));
+      }
+    };
+    syncStickyHeight();
+    window.addEventListener('resize', syncStickyHeight, { passive: true });
+  }
+</script>
