@@ -53,6 +53,7 @@ interface Props {
   heroAlt: string;
   heroCaption: string;
   heroCrop?: string;
+  heroPaymentNote?: string;
   emergencyBanner?: boolean;
   overviewHeading: string;
   overviewParagraphs: string[];
@@ -81,6 +82,7 @@ const {
   heroAlt,
   heroCaption,
   heroCrop = 'object-center',
+  heroPaymentNote = 'Pay only on completion',
   emergencyBanner = false,
   overviewHeading,
   overviewParagraphs,
@@ -144,7 +146,7 @@ const relatedServices = services.filter((s) => s.slug !== currentSlug);
               {office.display}
             </a>
             <span class="mx-2 text-white/40" aria-hidden="true">&bull;</span>
-            No call-out fee &bull; Pay only on completion
+            No call-out fee &bull; {heroPaymentNote}
           </p>
         </div>
 
@@ -333,6 +335,8 @@ const relatedServices = services.filter((s) => s.slug !== currentSlug);
       </ol>
     </div>
   </section>
+
+  <slot name="before-faqs" />
 
   {/* 6. Service-Specific FAQs + Compact Related Services Strip (Light Surface) */}
   <section class="bg-white py-12 sm:py-16">
