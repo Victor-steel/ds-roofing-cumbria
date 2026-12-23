@@ -1,6 +1,7 @@
 ---
 import ServiceDetailLayout from '../components/ServiceDetailLayout.astro';
 import ImageSlot from '../components/ImageSlot.astro';
+import MaterialsComparison from '../components/MaterialsComparison.astro';
 
 import newRoofHero from '../assets/photos/homepage/Slate-job-cover-2019.jpg';
 import step1Strip from '../assets/photos/homepage/Roof-repairs-from-fb1000x600.jpg';
@@ -60,6 +61,7 @@ const replacementStages = [
   heroAlt="Completed full natural slate roof replacement on a stone property with skylights, chimneys and lead valleys by DS Roofing Cumbria"
   heroCaption="Completed multi-pitch slate roof replacement, skylights and chimney leadwork"
   heroCrop="object-[center_45%]"
+  heroPaymentNote="Free written quotes"
   overviewHeading="Built properly from the rafters up"
   overviewParagraphs={[
     'Older roofs across Cumbria eventually suffer from perished underfelt, rusted fixings or porous tiles that let driving rain into the loft. Keep patching isolated leaks and the repair bills quickly add up without fixing the underlying roof deck.',
@@ -192,4 +194,6 @@ const replacementStages = [
       </ol>
     </div>
   </section>
+
+  <MaterialsComparison slot="before-faqs" />
 </ServiceDetailLayout>

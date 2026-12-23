@@ -14,12 +14,14 @@ interface Props {
   id?: string;
   heading?: string;
   intro?: string;
+  showMaterialsLink?: boolean;
 }
 
 const {
   id = 'services',
   heading = 'Roofing services',
   intro = 'From a missing slate to a complete re-roof, we work on homes and commercial buildings across Cumbria and South West Scotland.',
+  showMaterialsLink = false,
 } = Astro.props;
 
 const servicePhotos: Record<string, { src: ImageMetadata; crop: string }> = {
@@ -169,6 +171,22 @@ const lowerFocusPolys = [
       }
     </div>
   </div>
+
+  {
+    showMaterialsLink && (
+      <div class="border-t border-white/15 bg-navy-900 py-3">
+        <div class="wrap flex justify-end">
+          <a
+            href="/new-roofs/#materials"
+            class="inline-flex items-center gap-1.5 text-sm font-bold text-navy-100 underline decoration-van decoration-2 underline-offset-4 transition-colors hover:text-white"
+          >
+            <span>Compare roofing materials</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    )
+  }
 </section>
 
 <script>

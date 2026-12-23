@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { business, services, companyLinks, tradingAddress } from '../data/site';
 import Icon from './Icon.astro';
-import logoImg from '../assets/logos/ds-logo-trimmed.png';
+import roofMarkImg from '../assets/logos/ds-roof-mark.png';
 
 const year = new Date().getFullYear();
 const { mobile, office } = business.phones;
@@ -14,15 +14,21 @@ const { mobile, office } = business.phones;
   >
     {/* Brand mark, one-sentence intro & Facebook */}
     <div>
-      <a href="/" class="inline-flex items-center gap-2.5 text-white no-underline">
+      <a
+        href="/"
+        aria-label="DS Roofing Cumbria Ltd — Home"
+        class="inline-flex w-[150px] flex-col items-center rounded-md bg-white px-3.5 py-2.5 text-center text-navy-900 no-underline shadow-sm"
+      >
         <Image
-          src={logoImg}
-          alt="DS Roofing Cumbria Ltd logo"
-          class="h-10 w-auto rounded-sm bg-white p-1 object-contain"
+          src={roofMarkImg}
+          alt=""
+          class="h-7 w-auto object-contain"
         />
-        <span class="leading-none">
-          <span class="block text-lg font-extrabold tracking-tight">DS Roofing</span>
-          <span class="mt-0.5 block text-xs font-semibold text-navy-100">Cumbria Ltd</span>
+        <span class="mt-1 block text-[0.75rem] font-extrabold uppercase leading-none tracking-[0.14em] text-navy-900">
+          DS Roofing
+        </span>
+        <span class="mt-[0.2rem] block text-[0.55rem] font-semibold uppercase leading-none tracking-[0.2em] text-ink-muted">
+          Cumbria Ltd
         </span>
       </a>
       <p class="mt-3 max-w-xs text-[0.9375rem] leading-relaxed">

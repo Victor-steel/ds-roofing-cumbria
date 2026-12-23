@@ -1,0 +1,330 @@
+---
+import type { ImageMetadata } from 'astro';
+import ImageSlot from './ImageSlot.astro';
+import Icon from './Icon.astro';
+import { roofingMaterials } from '../data/site';
+
+import slatePhoto from '../assets/photos/gallery/DS-ROOFING-4.jpg';
+import matClayPhoto from '../assets/photos/homepage/terracotta-roof-tiles-roofshieldLightbox-initial-800x600.jpg';
+import matConcretePhoto from '../assets/photos/gallery/AFTER-Gallery1000x800.jpg';
+import matEpdmPhoto from '../assets/photos/homepage/Slider-flat-roof-800-x400_1.jpg';
+import flatRoofPhoto from '../assets/photos/gallery/Flat-roofingServices1000x800.jpg';
+import matFeltPhoto from '../assets/photos/homepage/Felt-Flat-roofing-1000x600.jpg';
+
+const materialPhotos: Record<string, { src: ImageMetadata; crop?: string }> = {
+  'natural-slate': { src: slatePhoto, crop: 'object-center' },
+  'clay-tiles': { src: matClayPhoto, crop: 'object-center' },
+  'concrete-tiles': { src: matConcretePhoto, crop: 'object-[center_42%]' },
+  'epdm-rubber': { src: matEpdmPhoto, crop: 'object-[center_55%]' },
+  'grp-fibreglass': { src: flatRoofPhoto, crop: 'object-[center_55%]' },
+  'torch-on-felt': { src: matFeltPhoto, crop: 'object-[center_45%]' },
+};
+
+const pitchedMaterials = roofingMaterials.filter((m) => m.category === 'pitched');
+const flatMaterials = roofingMaterials.filter((m) => m.category === 'flat');
+---
+
+{/* Roofing Materials Comparison — Pitched & Flat Tabs + Expandable Material Details */}
+<section id="materials" class="scroll-mt-24 border-y border-line bg-mist py-12 sm:py-16" data-materials-tabs>
+  <div class="wrap">
+    <div class="max-w-2xl">
+      <div data-reveal="heading">
+        <p class="eyebrow">Material comparison</p>
+        <h2 class="mt-2">Compare roofing materials</h2>
+        <div class="ridge-line"></div>
+      </div>
+      <p class="mt-3.5 text-base text-ink-muted sm:text-lg" data-reveal="support" data-reveal-delay="80">
+        Compare pitched and flat systems DS Roofing installs. Expand any row for weight, durability
+        and practical limitations.
+      </p>
+    </div>
+
+    <div class="mat-shell mt-7" data-reveal data-reveal-delay="100">
+      {/* Category Tabs */}
+      <div class="mat-tabs" role="tablist" aria-label="Roofing material categories">
+        <button
+          type="button"
+          id="mat-tab-pitched"
+          class="mat-tab"
+          role="tab"
+          aria-selected="true"
+          aria-controls="mat-panel-pitched"
+          tabindex="0"
+          data-mat-tab="pitched"
+        >
+          Pitched roofs
+        </button>
+        <button
+          type="button"
+          id="mat-tab-flat"
+          class="mat-tab"
+          role="tab"
+          aria-selected="false"
+          aria-controls="mat-panel-flat"
+          tabindex="-1"
+          data-mat-tab="flat"
+        >
+          Flat roofs
+        </button>
+      </div>
+
+      {/* Panels for Pitched & Flat Roofs */}
+      {
+        [
+          { key: 'pitched', list: pitchedMaterials, active: true },
+          { key: 'flat', list: flatMaterials, active: false },
+        ].map((group) => (
+          <div
+            id={`mat-panel-${group.key}`}
+            role="tabpanel"
+            aria-labelledby={`mat-tab-${group.key}`}
+            hidden={!group.active}
+            data-mat-panel={group.key}
+          >
+            {/* Desktop 4-Column Header + Details Action */}
+            <div class="mat-col-head hidden px-5 py-3.5 md:grid md:grid-cols-[1.55fr_1fr_0.7fr_1.45fr_6.5rem] md:items-center md:gap-4 lg:px-6">
+              <span>Material</span>
+              <span>Typical lifespan</span>
+              <span>Relative cost</span>
+              <span>Best suited to</span>
+              <span class="sr-only">Details</span>
+            </div>
+
+            <ul class="divide-y divide-line">
+              {
+                group.list.map((mat) => {
+                  const photo = materialPhotos[mat.id];
+                  const detailId = `mat-detail-${mat.id}`;
+                  return (
+                    <li class="mat-row">
+                      {/* Main Row: Responsive Grid on Desktop / Compact Scannable Stack on Mobile */}
+                      <div class="px-4 py-4 sm:px-5 lg:px-6">
+                        {/* Desktop View */}
+                        <div class="hidden md:grid md:grid-cols-[1.55fr_1fr_0.7fr_1.45fr_6.5rem] md:items-center md:gap-4">
+                          <div class="flex items-center gap-3.5">
+                            <div class="aspect-[4/3] w-16 shrink-0 overflow-hidden rounded-sm border border-line bg-navy-950">
+                              <ImageSlot
+                                src={photo.src}
+                                label={mat.name}
+                                alt={mat.imageAlt}
+                                class={photo.crop ?? 'object-center'}
+                                sizes="80px"
+                                tone="dark"
+                              />
+                            </div>
+                            <span class="text-base font-extrabold text-navy-900 lg:text-[1.0625rem]">
+                              {mat.name}
+                            </span>
+                          </div>
+
+                          <span class="text-base font-extrabold text-navy-900 tabular-nums lg:text-[1.0625rem]">
+                            {mat.lifespan}
+                          </span>
+
+                          <span class="text-base font-extrabold tracking-wide text-navy-900">
+                            {mat.cost}
+                          </span>
+
+                          <span class="text-sm font-medium text-ink-muted">{mat.bestFor}</span>
+
+                          <div class="flex justify-end">
+                            <button
+                              type="button"
+                              class="mat-details-btn"
+                              aria-expanded="false"
+                              aria-controls={detailId}
+                              data-mat-toggle={detailId}
+                            >
+                              Details
+                              <Icon name="chevron-down" class="size-3.5 transition-transform duration-150" />
+                            </button>
+                          </div>
+                        </div>
+
+                        {/* Mobile View: Compact Rows with Labelled Values (Zero Horizontal Scrolling) */}
+                        <div class="space-y-3 md:hidden">
+                          <div class="flex items-center justify-between gap-3">
+                            <div class="flex min-w-0 items-center gap-3">
+                              <div class="aspect-[4/3] w-14 shrink-0 overflow-hidden rounded-sm border border-line bg-navy-950">
+                                <ImageSlot
+                                  src={photo.src}
+                                  label={mat.name}
+                                  alt={mat.imageAlt}
+                                  class={photo.crop ?? 'object-center'}
+                                  sizes="70px"
+                                  tone="dark"
+                                />
+                              </div>
+                              <span class="text-base font-extrabold text-navy-900">
+                                {mat.name}
+                              </span>
+                            </div>
+                            <button
+                              type="button"
+                              class="mat-details-btn shrink-0"
+                              aria-expanded="false"
+                              aria-controls={detailId}
+                              data-mat-toggle={detailId}
+                            >
+                              Details
+                              <Icon name="chevron-down" class="size-3.5 transition-transform duration-150" />
+                            </button>
+                          </div>
+
+                          <dl class="grid grid-cols-2 gap-x-4 gap-y-2 border-t border-line/70 pt-2.5 text-sm">
+                            <div>
+                              <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-ink-muted">
+                                Typical lifespan
+                              </dt>
+                              <dd class="mt-0.5 text-base font-extrabold text-navy-900 tabular-nums">
+                                {mat.lifespan}
+                              </dd>
+                            </div>
+                            <div>
+                              <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-ink-muted">
+                                Relative cost
+                              </dt>
+                              <dd class="mt-0.5 text-base font-extrabold text-navy-900">
+                                {mat.cost}
+                              </dd>
+                            </div>
+                            <div class="col-span-2">
+                              <dt class="text-[0.7rem] font-bold uppercase tracking-wider text-ink-muted">
+                                Best suited to
+                              </dt>
+                              <dd class="mt-0.5 font-medium text-ink">{mat.bestFor}</dd>
+                            </div>
+                          </dl>
+                        </div>
+                      </div>
+
+                      {/* Expandable Details Drawer: Weight, Durability & Main Limitation */}
+                      <div
+                        id={detailId}
+                        hidden
+                        class="border-t border-line bg-[#f8fafc] px-4 py-4 sm:px-6"
+                        data-mat-detail
+                      >
+                        <dl class="grid gap-4 text-sm sm:grid-cols-3">
+                          <div>
+                            <dt class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+                              Weight
+                            </dt>
+                            <dd class="mt-1 font-bold text-ink">{mat.weight}</dd>
+                          </div>
+
+                          <div>
+                            <dt class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+                              Durability
+                            </dt>
+                            <dd class="mt-1 space-y-1">
+                              <div class="flex items-center gap-2">
+                                <span class="dur-ticks" aria-hidden="true">
+                                  {
+                                    [1, 2, 3, 4].map((step) => (
+                                      <span
+                                        class={`dur-tick ${step <= mat.durabilityTicks ? 'is-filled' : ''}`}
+                                      />
+                                    ))
+                                  }
+                                </span>
+                                <span class="font-extrabold text-navy-900">
+                                  {mat.durabilityLevel}
+                                </span>
+                              </div>
+                              <p class="text-xs leading-snug text-ink-muted">{mat.durabilityNote}</p>
+                            </dd>
+                          </div>
+
+                          <div>
+                            <dt class="text-xs font-extrabold uppercase tracking-wider text-navy-900">
+                              Main limitation
+                            </dt>
+                            <dd class="mt-1 leading-snug text-ink-muted">{mat.limitation}</dd>
+                          </div>
+                        </dl>
+                      </div>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    {/* Cost Key, General Guidance Disclaimer & Help Me Choose CTA */}
+    <div class="mt-5 flex flex-col gap-4 border-t border-line/80 pt-5 sm:flex-row sm:items-center sm:justify-between">
+      <p class="max-w-3xl text-xs leading-relaxed text-ink-muted sm:text-sm">
+        <strong class="font-extrabold text-navy-900">Cost guide:</strong>{' '}
+        <span class="font-bold text-navy-900">&pound;</span> Budget-friendly &middot;{' '}
+        <span class="font-bold text-navy-900">&pound;&pound;</span> Mid-range &middot;{' '}
+        <span class="font-bold text-navy-900">&pound;&pound;&pound;</span> Higher investment. Lifespans,
+        weights and relative costs are general guidance rather than guarantees &mdash; suitability
+        depends on roof pitch, deck condition and specification.
+      </p>
+
+      <a
+        href="#quote-form"
+        class="btn btn-primary shrink-0 self-start whitespace-nowrap sm:self-auto"
+      >
+        Help me choose <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const matRoot = document.querySelector('[data-materials-tabs]');
+  if (matRoot) {
+    const tabs = Array.from(matRoot.querySelectorAll<HTMLButtonElement>('[data-mat-tab]'));
+    const panels = Array.from(matRoot.querySelectorAll<HTMLElement>('[data-mat-panel]'));
+    const toggles = Array.from(matRoot.querySelectorAll<HTMLButtonElement>('[data-mat-toggle]'));
+
+    function selectTab(key: string, moveFocus = false) {
+      tabs.forEach((tab) => {
+        const isMatch = tab.dataset.matTab === key;
+        tab.setAttribute('aria-selected', String(isMatch));
+        tab.tabIndex = isMatch ? 0 : -1;
+        if (isMatch && moveFocus) tab.focus();
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.matPanel !== key;
+      });
+      document.dispatchEvent(new CustomEvent('ds:reveal-refresh', { detail: { root: matRoot } }));
+    }
+
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('click', () => {
+        if (tab.dataset.matTab) selectTab(tab.dataset.matTab);
+      });
+      tab.addEventListener('keydown', (e) => {
+        let nextIdx: number | null = null;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = tabs.length - 1;
+        if (nextIdx !== null) {
+          e.preventDefault();
+          const key = tabs[nextIdx]?.dataset.matTab;
+          if (key) selectTab(key, true);
+        }
+      });
+    });
+
+    toggles.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.dataset.matToggle;
+        if (!targetId) return;
+        const panel = document.getElementById(targetId);
+        if (!panel) return;
+        const nextOpen = panel.hidden;
+        panel.hidden = !nextOpen;
+        matRoot
+          .querySelectorAll<HTMLButtonElement>(`[data-mat-toggle="${targetId}"]`)
+          .forEach((pairBtn) => pairBtn.setAttribute('aria-expanded', String(nextOpen)));
+      });
+    });
+  }
+</script>

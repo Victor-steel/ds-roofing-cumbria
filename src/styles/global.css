@@ -1110,6 +1110,29 @@
     transition: background-color 0.2s ease;
   }
 
+  @media (max-width: 639px) {
+    .slate-portal {
+      padding: 2.25rem 1.25rem 1rem;
+      min-height: 10.625rem;
+    }
+
+    .slate-portal__content > span:first-child {
+      margin-bottom: 0.35rem;
+    }
+
+    .slate-portal__content > p {
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-top: 0.25rem;
+    }
+
+    .slate-portal__content > span:last-child {
+      margin-top: 0.45rem;
+    }
+  }
+
   .slate-portal__focus {
     display: none;
   }
